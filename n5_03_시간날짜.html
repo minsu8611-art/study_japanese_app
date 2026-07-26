@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>여행바구니 일본어 단어 공부 | N5 03 시간·날짜·요일·숫자</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Serif+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e17;--surface:#1a1828;--card:#22203a;--accent:#ff6b6b;--accent2:#ffd166;--accent3:#06d6a0;--text:#fffffe;--text-muted:#a7a9be;--border:#2e2b4a;--correct:#06d6a0;--wrong:#ef233c;--shadow:0 8px 32px rgba(0,0,0,0.4);}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+body{background:var(--bg);color:var(--text);font-family:'Noto Sans KR','Noto Sans JP',sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:-200px;right:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(255,107,107,0.08) 0%,transparent 70%);pointer-events:none;z-index:0;}
+header{width:100%;max-width:680px;padding:20px 16px 6px;position:relative;z-index:1;}
+.logo-main{font-family:'Noto Serif JP',serif;font-size:18px;font-weight:700;color:var(--accent);letter-spacing:1px;}
+.logo-sub{font-size:12px;color:var(--text-muted);margin-top:3px;letter-spacing:.5px;}
+nav{width:100%;max-width:680px;padding:12px 16px 0;display:grid;grid-template-columns:repeat(5,1fr);gap:3px;position:relative;z-index:1;}
+.tab{padding:9px 2px;border-radius:8px 8px 0 0;border:1px solid var(--border);border-bottom:none;background:var(--surface);color:var(--text-muted);cursor:pointer;font-size:11px;font-weight:400;transition:all .2s;font-family:'Noto Sans KR',sans-serif;text-align:center;white-space:nowrap;}
+.tab.active{background:var(--card);color:var(--accent);font-weight:700;}
+.tab.review-tab{position:relative;}
+.tab.review-tab .badge{position:absolute;top:4px;right:4px;background:var(--accent);color:#fff;font-size:9px;font-weight:700;border-radius:99px;padding:1px 5px;line-height:1.4;display:none;}
+.tab.review-tab .badge.show{display:inline-block;}
+main{width:100%;max-width:680px;background:var(--card);border:1px solid var(--border);border-radius:0 0 12px 12px;padding:20px 16px;position:relative;z-index:1;margin-bottom:32px;min-height:480px;}
+.section{display:none;}.section.active{display:block;}
+.fc-controls{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+.category-select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:8px 12px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'Noto Sans KR',sans-serif;flex-shrink:0;}
+.progress-wrap{flex:1;min-width:80px;}
+.progress-bar-bg{height:6px;background:var(--surface);border-radius:99px;overflow:hidden;margin-bottom:4px;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s ease;}
+.progress-text{font-size:11px;color:var(--text-muted);text-align:right;}
+.flip-hint{text-align:center;font-size:12px;color:var(--text-muted);margin-bottom:12px;}
+.card-scene{perspective:1000px;width:100%;height:260px;margin:0 auto 20px;cursor:pointer;}
+.card-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);}
+.card-inner.flipped{transform:rotateY(180deg);}
+.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;border:1px solid var(--border);}
+.card-front{background:linear-gradient(135deg,#1e1c35 0%,#2a2548 100%);box-shadow:var(--shadow);}
+.card-back{background:linear-gradient(135deg,#1e2d35 0%,#1a3a32 100%);transform:rotateY(180deg);box-shadow:var(--shadow);}
+.card-front.review-front{background:linear-gradient(135deg,#2d1e1e 0%,#3a2020 100%);}
+.card-label{font-size:10px;letter-spacing:2px;color:var(--text-muted);margin-bottom:12px;text-transform:uppercase;}
+.card-badge{position:absolute;top:12px;right:12px;font-size:10px;background:rgba(255,107,107,0.15);color:var(--accent);padding:2px 8px;border-radius:99px;border:1px solid rgba(255,107,107,0.2);}
+.kanji{font-family:'Noto Serif JP',serif;font-size:48px;font-weight:700;line-height:1.1;}
+.hiragana{font-family:'Noto Sans JP',sans-serif;font-size:20px;color:var(--accent2);margin-top:8px;}
+.romaji{font-size:12px;color:var(--text-muted);margin-top:3px;}
+.meaning{font-size:26px;font-weight:700;color:var(--accent3);}
+.pos-tag{margin-top:10px;font-size:11px;background:rgba(6,214,160,0.12);color:var(--accent3);padding:2px 10px;border-radius:99px;border:1px solid rgba(6,214,160,0.2);}
+.example-jp{font-size:12px;color:var(--text-muted);margin-top:12px;font-family:'Noto Sans JP',sans-serif;text-align:center;}
+.example-kr{font-size:11px;color:rgba(167,169,190,0.7);margin-top:3px;text-align:center;}
+.card-actions{display:flex;gap:10px;justify-content:center;}
+.btn{padding:13px 24px;border-radius:12px;border:none;font-size:14px;font-weight:700;cursor:pointer;transition:all .15s;font-family:'Noto Sans KR',sans-serif;min-height:48px;}
+.btn:active{transform:scale(.96);}
+.btn-know{background:rgba(6,214,160,0.15);color:var(--correct);border:1px solid rgba(6,214,160,0.3);flex:1;}
+.btn-retry{background:rgba(255,107,107,0.15);color:var(--accent);border:1px solid rgba(255,107,107,0.3);flex:1;}
+.btn-next{background:linear-gradient(135deg,var(--accent),#ff8e53);color:#fff;border:none;}
+.btn-reset{background:rgba(239,35,60,0.1);border:1px solid rgba(239,35,60,0.2);color:var(--wrong);font-family:'Noto Sans KR',sans-serif;min-height:44px;border-radius:10px;font-size:13px;cursor:pointer;padding:10px 18px;}
+.empty-box{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:60px 20px;text-align:center;}
+.empty-icon{font-size:52px;}
+.empty-title{font-size:18px;font-weight:700;}
+.empty-sub{font-size:13px;color:var(--text-muted);line-height:1.6;}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:8px;}
+.quiz-type-tabs{display:flex;gap:6px;}
+.qtype-btn{padding:8px 14px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-size:13px;cursor:pointer;transition:all .2s;font-family:'Noto Sans KR',sans-serif;min-height:40px;}
+.qtype-btn.active{background:rgba(255,107,107,0.15);color:var(--accent);border-color:rgba(255,107,107,0.3);}
+.quiz-score{font-size:12px;color:var(--text-muted);}
+.quiz-score span{color:var(--accent2);font-weight:700;}
+.quiz-q-area{text-align:center;margin-bottom:24px;padding:0 8px;}
+.quiz-q-label{font-size:11px;color:var(--text-muted);letter-spacing:1px;margin-bottom:10px;}
+.quiz-q-kanji{font-family:'Noto Serif JP',serif;font-size:44px;font-weight:700;line-height:1.1;}
+.quiz-q-hira{font-size:18px;color:var(--accent2);margin-top:6px;font-family:'Noto Sans JP',sans-serif;}
+.quiz-q-romaji{font-size:12px;color:var(--text-muted);margin-top:3px;}
+.quiz-q-kr{font-size:24px;font-weight:700;color:var(--text);}
+.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quiz-opt{padding:14px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;text-align:left;transition:all .15s;font-family:'Noto Sans KR','Noto Sans JP',sans-serif;min-height:60px;}
+.quiz-opt:active:not(:disabled){transform:scale(.97);}
+.quiz-opt.correct{border-color:var(--correct);background:rgba(6,214,160,0.12);color:var(--correct);}
+.quiz-opt.wrong{border-color:var(--wrong);background:rgba(239,35,60,0.12);color:var(--wrong);}
+.quiz-opt:disabled{cursor:not-allowed;}
+.qopt-main{font-size:15px;font-weight:700;}
+.qopt-sub{font-size:11px;color:var(--text-muted);margin-top:2px;font-family:'Noto Sans JP',sans-serif;}
+.quiz-feedback{text-align:center;min-height:44px;margin-top:16px;font-size:14px;font-weight:700;line-height:1.4;}
+.fb-correct{color:var(--correct);}
+.fb-wrong{color:var(--wrong);}
+.quiz-next-wrap{display:flex;justify-content:center;margin-top:14px;}
+.complete-screen{text-align:center;padding:32px 16px;}
+.complete-emoji{font-size:56px;margin-bottom:12px;}
+.complete-title{font-size:24px;font-weight:700;margin-bottom:6px;}
+.complete-sub{color:var(--text-muted);margin-bottom:24px;font-size:13px;}
+.complete-stats{display:flex;gap:16px;justify-content:center;margin-bottom:24px;flex-wrap:wrap;}
+.cs-item{text-align:center;}
+.cs-num{font-size:30px;font-weight:700;}
+.cs-label{font-size:11px;color:var(--text-muted);}
+.wl-controls{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;}
+.search-input{width:100%;background:var(--surface);border:1px solid var(--border);color:var(--text);padding:11px 14px;border-radius:10px;font-size:14px;font-family:'Noto Sans KR',sans-serif;}
+.search-input:focus{outline:none;border-color:var(--accent);}
+.search-input::placeholder{color:var(--text-muted);}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;}
+.filter-btn{padding:7px 13px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-muted);font-size:12px;cursor:pointer;transition:all .2s;font-family:'Noto Sans KR',sans-serif;min-height:36px;}
+.filter-btn.active{background:rgba(255,107,107,0.12);color:var(--accent);border-color:rgba(255,107,107,0.3);}
+.word-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;}
+.word-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 14px;}
+.wc-kanji{font-family:'Noto Serif JP',serif;font-size:20px;font-weight:700;}
+.wc-hira{font-size:12px;color:var(--accent2);font-family:'Noto Sans JP',sans-serif;margin-top:2px;}
+.wc-romaji{font-size:10px;color:var(--text-muted);}
+.wc-meaning{font-size:13px;font-weight:700;color:var(--accent3);margin-top:4px;}
+.wc-badge{display:inline-block;margin-top:5px;font-size:10px;padding:1px 7px;border-radius:99px;border:1px solid var(--border);color:var(--text-muted);}
+.badge-숫자{border-color:rgba(255,209,102,0.3);color:var(--accent2);}
+.badge-시간{border-color:rgba(255,107,107,0.3);color:var(--accent);}
+.badge-날짜{border-color:rgba(6,214,160,0.3);color:var(--accent3);}
+.badge-요일{border-color:rgba(130,130,255,0.3);color:#9999ff;}
+.badge-기타{border-color:var(--border);color:var(--text-muted);}
+.stats-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:24px;}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;text-align:center;}
+.stat-num{font-size:32px;font-weight:700;color:var(--accent);line-height:1;margin-bottom:4px;}
+.stat-label{font-size:12px;color:var(--text-muted);}
+.section-title{font-size:12px;color:var(--text-muted);letter-spacing:2px;margin-bottom:10px;text-transform:uppercase;}
+.cat-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.cat-name{width:52px;font-size:12px;color:var(--text-muted);flex-shrink:0;}
+.cat-bar-bg{flex:1;height:7px;background:var(--bg);border-radius:99px;overflow:hidden;}
+.cat-bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.cat-count{font-size:12px;color:var(--text-muted);width:34px;text-align:right;flex-shrink:0;}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px) scale(.98);}to{opacity:1;transform:translateY(0) scale(1);}}
+.card-scene{animation:cardIn .35s ease;}
+@keyframes pulseOk{0%{box-shadow:0 0 0 0 rgba(6,214,160,0.4);}100%{box-shadow:0 0 0 12px rgba(6,214,160,0);}}
+.pulse-ok{animation:pulseOk .45s ease;}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo-main">여행바구니 일본어 단어 공부</div>
+  <div class="logo-sub">N5 · 03 · 시간 / 날짜 / 요일 / 숫자</div>
+</header>
+<nav>
+  <button class="tab active"     onclick="showSection('flashcard')">📖 전체</button>
+  <button class="tab review-tab" onclick="showSection('review')" id="reviewTab">🔁 복습<span class="badge" id="reviewBadge">0</span></button>
+  <button class="tab"            onclick="showSection('quiz')">🎯 퀴즈</button>
+  <button class="tab"            onclick="showSection('wordlist')">📚 단어</button>
+  <button class="tab"            onclick="showSection('stats')">📊 현황</button>
+</nav>
+<main>
+
+<!-- 전체 플래시카드 -->
+<div id="flashcard" class="section active">
+  <div class="fc-controls">
+    <select class="category-select" id="cardCat" onchange="changeCategory()">
+      <option value="all">전체</option>
+      <option value="숫자">숫자</option>
+      <option value="시간">시간</option>
+      <option value="날짜">날짜</option>
+      <option value="요일">요일</option>
+      <option value="기타">기타</option>
+    </select>
+    <div class="progress-wrap">
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="fc-progressFill" style="width:0%"></div></div>
+      <div class="progress-text" id="fc-progressText">0 / 0</div>
+    </div>
+  </div>
+  <div class="flip-hint">👆 카드를 탭하면 뒤집힙니다</div>
+  <div class="card-scene" id="fc-scene" onclick="fcFlip()">
+    <div class="card-inner" id="fc-inner">
+      <div class="card-face card-front">
+        <div class="card-label">일본어</div>
+        <div class="card-badge" id="fc-badge"></div>
+        <div class="kanji"    id="fc-kanji"></div>
+        <div class="hiragana" id="fc-hira"></div>
+        <div class="romaji"   id="fc-romaji"></div>
+      </div>
+      <div class="card-face card-back">
+        <div class="card-label">뜻</div>
+        <div class="meaning"    id="fc-meaning"></div>
+        <div class="pos-tag"    id="fc-pos"></div>
+        <div class="example-jp" id="fc-exJp"></div>
+        <div class="example-kr" id="fc-exKr"></div>
+      </div>
+    </div>
+  </div>
+  <div class="card-actions">
+    <button class="btn btn-retry" onclick="fcMark(false)">❌ 모르겠어</button>
+    <button class="btn btn-know"  onclick="fcMark(true)">✅ 알아!</button>
+  </div>
+</div>
+
+<!-- 복습 플래시카드 -->
+<div id="review" class="section">
+  <div id="rv-empty" style="display:none">
+    <div class="empty-box">
+      <div class="empty-icon">🎉</div>
+      <div class="empty-title">복습할 단어가 없습니다!</div>
+      <div class="empty-sub">❌ 모르겠어를 누른 단어가 없거나<br>모두 학습 완료했습니다.</div>
+    </div>
+  </div>
+  <div id="rv-main" style="display:none">
+    <div class="fc-controls">
+      <div style="font-size:13px;color:var(--accent);font-weight:700;">🔁 복습 모드</div>
+      <div class="progress-wrap">
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="rv-progressFill" style="width:0%;background:linear-gradient(90deg,var(--accent),#ff8e53)"></div></div>
+        <div class="progress-text" id="rv-progressText">0 / 0</div>
+      </div>
+    </div>
+    <div class="flip-hint">👆 카드를 탭하면 뒤집힙니다</div>
+    <div class="card-scene" id="rv-scene" onclick="rvFlip()">
+      <div class="card-inner" id="rv-inner">
+        <div class="card-face card-front review-front">
+          <div class="card-label" style="color:var(--accent)">복습 단어</div>
+          <div class="card-badge" id="rv-badge"></div>
+          <div class="kanji"    id="rv-kanji"></div>
+          <div class="hiragana" id="rv-hira"></div>
+          <div class="romaji"   id="rv-romaji"></div>
+        </div>
+        <div class="card-face card-back">
+          <div class="card-label">뜻</div>
+          <div class="meaning"    id="rv-meaning"></div>
+          <div class="pos-tag"    id="rv-pos"></div>
+          <div class="example-jp" id="rv-exJp"></div>
+          <div class="example-kr" id="rv-exKr"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="btn btn-retry" onclick="rvMark(false)">❌ 아직 모르겠어</button>
+      <button class="btn btn-know"  onclick="rvMark(true)">✅ 이제 알아!</button>
+    </div>
+  </div>
+</div>
+
+<!-- 퀴즈 -->
+<div id="quiz" class="section">
+  <div class="quiz-header">
+    <div class="quiz-type-tabs">
+      <button class="qtype-btn active" id="qtype-jp2kr" onclick="setQT('jp2kr')">日→한</button>
+      <button class="qtype-btn" id="qtype-kr2jp" onclick="setQT('kr2jp')">한→日</button>
+      <button class="qtype-btn" id="qtype-hira"  onclick="setQT('hira')">히라가나</button>
+    </div>
+    <div class="quiz-score">정답률 <span id="quizAcc">0</span>% (<span id="quizC">0</span>/<span id="quizT">0</span>)</div>
+  </div>
+  <div id="quizArea">
+    <div class="quiz-q-area">
+      <div class="quiz-q-label"  id="qLabel"></div>
+      <div class="quiz-q-kanji"  id="qKanji"></div>
+      <div class="quiz-q-hira"   id="qHira"></div>
+      <div class="quiz-q-romaji" id="qRomaji"></div>
+      <div class="quiz-q-kr"     id="qKr"></div>
+    </div>
+    <div class="quiz-options" id="quizOpts"></div>
+    <div class="quiz-feedback"  id="quizFB"></div>
+    <div class="quiz-next-wrap" id="quizNextWrap" style="display:none">
+      <button class="btn btn-next" onclick="nextQuiz()">다음 문제 →</button>
+    </div>
+  </div>
+  <div id="quizDone" style="display:none">
+    <div class="complete-screen">
+      <div class="complete-emoji">🎉</div>
+      <div class="complete-title">퀴즈 완료!</div>
+      <div class="complete-sub" id="doneMsg"></div>
+      <div class="complete-stats">
+        <div class="cs-item"><div class="cs-num" id="doneScore" style="color:var(--accent2)"></div><div class="cs-label">점수</div></div>
+        <div class="cs-item"><div class="cs-num" id="doneC" style="color:var(--correct)"></div><div class="cs-label">정답</div></div>
+        <div class="cs-item"><div class="cs-num" id="doneW" style="color:var(--wrong)"></div><div class="cs-label">오답</div></div>
+      </div>
+      <button class="btn btn-next" onclick="initQuiz()">다시 풀기</button>
+    </div>
+  </div>
+</div>
+
+<!-- 단어목록 -->
+<div id="wordlist" class="section">
+  <div class="wl-controls">
+    <input type="text" class="search-input" id="searchInput" placeholder="검색 (한국어, 일본어, 로마자...)" oninput="renderWL()">
+    <div class="filter-row">
+      <button class="filter-btn active" data-cat="all"   onclick="setCat(this)">전체</button>
+      <button class="filter-btn" data-cat="숫자"         onclick="setCat(this)">숫자</button>
+      <button class="filter-btn" data-cat="시간"         onclick="setCat(this)">시간</button>
+      <button class="filter-btn" data-cat="날짜"         onclick="setCat(this)">날짜</button>
+      <button class="filter-btn" data-cat="요일"         onclick="setCat(this)">요일</button>
+      <button class="filter-btn" data-cat="기타"         onclick="setCat(this)">기타</button>
+    </div>
+  </div>
+  <div class="word-grid" id="wordGrid"></div>
+</div>
+
+<!-- 학습현황 -->
+<div id="stats" class="section">
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" id="stTotal">0</div><div class="stat-label">전체 단어</div></div>
+    <div class="stat-card"><div class="stat-num" id="stKnown"     style="color:var(--correct)">0</div><div class="stat-label">아는 단어 ✅</div></div>
+    <div class="stat-card"><div class="stat-num" id="stRetry"     style="color:var(--accent)">0</div><div class="stat-label">복습 필요 ❌</div></div>
+    <div class="stat-card"><div class="stat-num" id="stUntouched" style="color:var(--text-muted)">0</div><div class="stat-label">아직 안 본</div></div>
+    <div class="stat-card"><div class="stat-num" id="stQTotal">0</div><div class="stat-label">퀴즈 풀이</div></div>
+    <div class="stat-card"><div class="stat-num" id="stAcc"       style="color:var(--accent2)">0%</div><div class="stat-label">퀴즈 정답률</div></div>
+    <div class="stat-card" style="grid-column:span 2"><div class="stat-num" id="stStreak" style="color:var(--accent3)">0</div><div class="stat-label">🔥 연속 정답</div></div>
+  </div>
+  <div class="section-title">카테고리별 단어 수</div>
+  <div id="catStats" style="margin-bottom:24px"></div>
+  <div id="resetConfirm" style="display:none;background:rgba(239,35,60,0.08);border:1px solid rgba(239,35,60,0.2);border-radius:12px;padding:16px;margin-top:8px;text-align:center;">
+    <div style="font-size:13px;color:var(--wrong);margin-bottom:12px;">정말 이 단어장의 모든 학습 기록을 초기화하시겠습니까?</div>
+    <div style="display:flex;gap:10px;justify-content:center;">
+      <button class="btn-reset" onclick="doReset()" style="flex:1;max-width:120px;">✅ 초기화</button>
+      <button class="btn-reset" onclick="document.getElementById('resetConfirm').style.display='none'" style="flex:1;max-width:120px;background:var(--surface);color:var(--text-muted);border-color:var(--border);">❌ 취소</button>
+    </div>
+  </div>
+  <button class="btn-reset" onclick="document.getElementById('resetConfirm').style.display='block'">⚠️ 학습 기록 초기화</button>
+</div>
+
+</main>
+<script>
+/* =========================================================
+   단어 데이터 — N5 · 01 · 기초 인사 / 대명사 / 감탄사
+   localStorage key 접두사: n5_01_
+========================================================= */
+const STORE_KEY = 'n5_03';
+
+const WORDS = [
+  /* ── 숫자 (20) ── */
+  {k:"一",h:"いち",r:"ichi",m:"1, 일",pos:"숫자",ex:"いち足すいちはに。",exK:"1 더하기 1은 2."},
+  {k:"二",h:"に",r:"ni",m:"2, 이",pos:"숫자",ex:"りんごがふたつあります。",exK:"사과가 두 개 있습니다."},
+  {k:"三",h:"さん",r:"san",m:"3, 삼",pos:"숫자",ex:"さんじにあいましょう。",exK:"3시에 만납시다."},
+  {k:"四",h:"し／よん",r:"shi / yon",m:"4, 사",pos:"숫자",ex:"よにんかぞくです。",exK:"4인 가족입니다."},
+  {k:"五",h:"ご",r:"go",m:"5, 오",pos:"숫자",ex:"ごふんまってください。",exK:"5분 기다려 주세요."},
+  {k:"六",h:"ろく",r:"roku",m:"6, 육",pos:"숫자",ex:"ろくじにおきます。",exK:"6시에 일어납니다."},
+  {k:"七",h:"しち／なな",r:"shichi / nana",m:"7, 칠",pos:"숫자",ex:"ななにんできました。",exK:"7명이 왔습니다."},
+  {k:"八",h:"はち",r:"hachi",m:"8, 팔",pos:"숫자",ex:"はちじのでんしゃです。",exK:"8시 전철입니다."},
+  {k:"九",h:"く／きゅう",r:"ku / kyuu",m:"9, 구",pos:"숫자",ex:"きゅうがつにたびします。",exK:"9월에 여행합니다."},
+  {k:"十",h:"じゅう",r:"juu",m:"10, 십",pos:"숫자",ex:"じゅうえんください。",exK:"10엔 주세요."},
+  {k:"百",h:"ひゃく",r:"hyaku",m:"100, 백",pos:"숫자",ex:"ひゃくえんです。",exK:"100엔입니다."},
+  {k:"千",h:"せん",r:"sen",m:"1000, 천",pos:"숫자",ex:"せんえんさつです。",exK:"1000엔 지폐입니다."},
+  {k:"万",h:"まん",r:"man",m:"10000, 만",pos:"숫자",ex:"いちまんえんです。",exK:"1만 엔입니다."},
+  {k:"何",h:"なん／なに",r:"nan / nani",m:"몇, 무엇",pos:"숫자",ex:"なんじですか。",exK:"몇 시입니까?"},
+  {k:"一つ",h:"ひとつ",r:"hitotsu",m:"하나 (개수)",pos:"숫자",ex:"りんごをひとつください。",exK:"사과 하나 주세요."},
+  {k:"二つ",h:"ふたつ",r:"futatsu",m:"둘 (개수)",pos:"숫자",ex:"ふたつおねがいします。",exK:"두 개 부탁합니다."},
+  {k:"三つ",h:"みっつ",r:"mittsu",m:"셋 (개수)",pos:"숫자",ex:"みっつあります。",exK:"세 개 있습니다."},
+  {k:"四つ",h:"よっつ",r:"yottsu",m:"넷 (개수)",pos:"숫자",ex:"よっつください。",exK:"네 개 주세요."},
+  {k:"五つ",h:"いつつ",r:"itsutsu",m:"다섯 (개수)",pos:"숫자",ex:"いつつかいました。",exK:"다섯 개 샀습니다."},
+  {k:"いくつ",h:"いくつ",r:"ikutsu",m:"몇 개, 몇 살",pos:"숫자",ex:"いくつですか。",exK:"몇 개입니까?"},
+
+  /* ── 시간 (20) ── */
+  {k:"時間",h:"じかん",r:"jikan",m:"시간",pos:"시간",ex:"じかんがありません。",exK:"시간이 없습니다."},
+  {k:"時",h:"じ",r:"ji",m:"~시 (시각)",pos:"시간",ex:"さんじにあいます。",exK:"3시에 만납니다."},
+  {k:"分",h:"ふん／ぷん",r:"fun / pun",m:"~분",pos:"시간",ex:"ごふんまってください。",exK:"5분 기다려 주세요."},
+  {k:"半",h:"はん",r:"han",m:"반, 30분",pos:"시간",ex:"さんじはんです。",exK:"3시 반입니다."},
+  {k:"午前",h:"ごぜん",r:"gozen",m:"오전",pos:"시간",ex:"ごぜんじゅうじです。",exK:"오전 10시입니다."},
+  {k:"午後",h:"ごご",r:"gogo",m:"오후",pos:"시간",ex:"ごごさんじにきます。",exK:"오후 3시에 옵니다."},
+  {k:"朝",h:"あさ",r:"asa",m:"아침",pos:"시간",ex:"あさごはんをたべます。",exK:"아침밥을 먹습니다."},
+  {k:"昼",h:"ひる",r:"hiru",m:"낮, 점심",pos:"시간",ex:"ひるごはんはなんですか。",exK:"점심밥은 무엇입니까?"},
+  {k:"夜",h:"よる",r:"yoru",m:"밤",pos:"시간",ex:"よるおそくかえりました。",exK:"밤 늦게 돌아왔습니다."},
+  {k:"今",h:"いま",r:"ima",m:"지금",pos:"시간",ex:"いまなんじですか。",exK:"지금 몇 시입니까?"},
+  {k:"前",h:"まえ",r:"mae",m:"전, 앞",pos:"시간",ex:"しょくじのまえにてをあらいます。",exK:"식사 전에 손을 씻습니다."},
+  {k:"後",h:"あと／ご",r:"ato / go",m:"후, 뒤",pos:"시간",ex:"ごふんごにきます。",exK:"5분 후에 옵니다."},
+  {k:"毎日",h:"まいにち",r:"mainichi",m:"매일",pos:"시간",ex:"まいにちにほんごをべんきょうします。",exK:"매일 일본어를 공부합니다."},
+  {k:"毎朝",h:"まいあさ",r:"maiasa",m:"매일 아침",pos:"시간",ex:"まいあさろっじにおきます。",exK:"매일 아침 6시에 일어납니다."},
+  {k:"毎晩",h:"まいばん",r:"maiban",m:"매일 밤",pos:"시간",ex:"まいばんほんをよみます。",exK:"매일 밤 책을 읽습니다."},
+  {k:"いつ",h:"いつ",r:"itsu",m:"언제",pos:"시간",ex:"いつかえりますか。",exK:"언제 돌아옵니까?"},
+  {k:"早い",h:"はやい",r:"hayai",m:"빠르다, 이르다",pos:"시간",ex:"あさはやくおきます。",exK:"아침 일찍 일어납니다."},
+  {k:"遅い",h:"おそい",r:"osoi",m:"늦다, 느리다",pos:"시간",ex:"きょうはおそくなりました。",exK:"오늘은 늦어졌습니다."},
+  {k:"長い",h:"ながい",r:"nagai",m:"길다 (시간·길이)",pos:"시간",ex:"なつやすみはながいです。",exK:"여름방학은 깁니다."},
+  {k:"短い",h:"みじかい",r:"mijikai",m:"짧다",pos:"시간",ex:"ふゆやすみはみじかいです。",exK:"겨울방학은 짧습니다."},
+
+  /* ── 날짜 (20) ── */
+  {k:"今日",h:"きょう",r:"kyou",m:"오늘",pos:"날짜",ex:"きょうはなんにちですか。",exK:"오늘은 며칠입니까?"},
+  {k:"明日",h:"あした",r:"ashita",m:"내일",pos:"날짜",ex:"あしたあいましょう。",exK:"내일 만납시다."},
+  {k:"昨日",h:"きのう",r:"kinou",m:"어제",pos:"날짜",ex:"きのうなにをしましたか。",exK:"어제 무엇을 했습니까?"},
+  {k:"明後日",h:"あさって",r:"asatte",m:"모레",pos:"날짜",ex:"あさってしけんです。",exK:"모레 시험입니다."},
+  {k:"一昨日",h:"おととい",r:"ototoi",m:"그저께",pos:"날짜",ex:"おとといかいました。",exK:"그저께 샀습니다."},
+  {k:"今週",h:"こんしゅう",r:"konshuu",m:"이번 주",pos:"날짜",ex:"こんしゅうはいそがしいです。",exK:"이번 주는 바쁩니다."},
+  {k:"先週",h:"せんしゅう",r:"senshuu",m:"지난주",pos:"날짜",ex:"せんしゅうえいがをみました。",exK:"지난주에 영화를 봤습니다."},
+  {k:"来週",h:"らいしゅう",r:"raishuu",m:"다음 주",pos:"날짜",ex:"らいしゅうあいましょう。",exK:"다음 주에 만납시다."},
+  {k:"今月",h:"こんげつ",r:"kongetsu",m:"이번 달",pos:"날짜",ex:"こんげつはいそがしいです。",exK:"이번 달은 바쁩니다."},
+  {k:"先月",h:"せんげつ",r:"sengetsu",m:"지난달",pos:"날짜",ex:"せんげつにほんにいきました。",exK:"지난달에 일본에 갔습니다."},
+  {k:"来月",h:"らいげつ",r:"raigetsu",m:"다음 달",pos:"날짜",ex:"らいげつたんじょうびです。",exK:"다음 달이 생일입니다."},
+  {k:"今年",h:"ことし",r:"kotoshi",m:"올해",pos:"날짜",ex:"ことしなんさいですか。",exK:"올해 몇 살입니까?"},
+  {k:"去年",h:"きょねん",r:"kyonen",m:"작년",pos:"날짜",ex:"きょねんにほんごをはじめました。",exK:"작년에 일본어를 시작했습니다."},
+  {k:"来年",h:"らいねん",r:"rainen",m:"내년",pos:"날짜",ex:"らいねんにほんにいきます。",exK:"내년에 일본에 갑니다."},
+  {k:"日",h:"にち／か",r:"nichi / ka",m:"~일 (날짜)",pos:"날짜",ex:"いつかにあいましょう。",exK:"5일에 만납시다."},
+  {k:"月",h:"つき／がつ",r:"tsuki / gatsu",m:"달, ~월",pos:"날짜",ex:"なんがつですか。",exK:"몇 월입니까?"},
+  {k:"年",h:"ねん",r:"nen",m:"~년",pos:"날짜",ex:"にせんにじゅうごねんです。",exK:"2025년입니다."},
+  {k:"誕生日",h:"たんじょうび",r:"tanjoubi",m:"생일",pos:"날짜",ex:"たんじょうびはいつですか。",exK:"생일은 언제입니까?"},
+  {k:"春",h:"はる",r:"haru",m:"봄",pos:"날짜",ex:"はるはあたたかいです。",exK:"봄은 따뜻합니다."},
+  {k:"夏",h:"なつ",r:"natsu",m:"여름",pos:"날짜",ex:"なつはあついです。",exK:"여름은 덥습니다."},
+  {k:"秋",h:"あき",r:"aki",m:"가을",pos:"날짜",ex:"あきはすずしいです。",exK:"가을은 시원합니다."},
+  {k:"冬",h:"ふゆ",r:"fuyu",m:"겨울",pos:"날짜",ex:"ふゆはさむいです。",exK:"겨울은 춥습니다."},
+
+  /* ── 요일 (9) ── */
+  {k:"月曜日",h:"げつようび",r:"getsuyoubi",m:"월요일",pos:"요일",ex:"げつようびにがっこうがあります。",exK:"월요일에 학교가 있습니다."},
+  {k:"火曜日",h:"かようび",r:"kayoubi",m:"화요일",pos:"요일",ex:"かようびはにほんごのじゅぎょうです。",exK:"화요일은 일본어 수업입니다."},
+  {k:"水曜日",h:"すいようび",r:"suiyoubi",m:"수요일",pos:"요일",ex:"すいようびにかいぎがあります。",exK:"수요일에 회의가 있습니다."},
+  {k:"木曜日",h:"もくようび",r:"mokuyoubi",m:"목요일",pos:"요일",ex:"もくようびはひまです。",exK:"목요일은 한가합니다."},
+  {k:"金曜日",h:"きんようび",r:"kinyoubi",m:"금요일",pos:"요일",ex:"きんようびがすきです。",exK:"금요일을 좋아합니다."},
+  {k:"土曜日",h:"どようび",r:"doyoubi",m:"토요일",pos:"요일",ex:"どようびにかいものをします。",exK:"토요일에 쇼핑을 합니다."},
+  {k:"日曜日",h:"にちようび",r:"nichiyoubi",m:"일요일",pos:"요일",ex:"にちようびはやすみです。",exK:"일요일은 쉽니다."},
+  {k:"何曜日",h:"なんようび",r:"nanyoubi",m:"무슨 요일",pos:"요일",ex:"きょうはなんようびですか。",exK:"오늘은 무슨 요일입니까?"},
+  {k:"週末",h:"しゅうまつ",r:"shuumatsu",m:"주말",pos:"요일",ex:"しゅうまつなにをしますか。",exK:"주말에 무엇을 합니까?"},
+]
+
+/* ─────────────────────────────────────────
+   상태 관리 (localStorage key: n5_01_*)
+───────────────────────────────────────── */
+function loadS(){
+  return{
+    known: JSON.parse(localStorage.getItem(STORE_KEY+'_known')||'[]'),
+    retry: JSON.parse(localStorage.getItem(STORE_KEY+'_retry')||'[]'),
+    seen:  JSON.parse(localStorage.getItem(STORE_KEY+'_seen') ||'[]'),
+    qc:    parseInt(localStorage.getItem(STORE_KEY+'_qc') ||'0'),
+    qt:    parseInt(localStorage.getItem(STORE_KEY+'_qt') ||'0'),
+    streak:parseInt(localStorage.getItem(STORE_KEY+'_str')||'0'),
+  };
+}
+function saveS(s){
+  localStorage.setItem(STORE_KEY+'_known', JSON.stringify(s.known));
+  localStorage.setItem(STORE_KEY+'_retry', JSON.stringify(s.retry));
+  localStorage.setItem(STORE_KEY+'_seen',  JSON.stringify(s.seen));
+  localStorage.setItem(STORE_KEY+'_qc', s.qc);
+  localStorage.setItem(STORE_KEY+'_qt', s.qt);
+  localStorage.setItem(STORE_KEY+'_str',s.streak);
+}
+let S=loadS();
+const wKey=w=>w.k+'|'+w.h;
+
+function updateReviewBadge(){
+  const n=S.retry.length;
+  const b=document.getElementById('reviewBadge');
+  b.textContent=n; b.classList.toggle('show',n>0);
+}
+function updateStats(){
+  const total=WORDS.length;
+  document.getElementById('stTotal').textContent=total;
+  document.getElementById('stKnown').textContent=S.known.length;
+  document.getElementById('stRetry').textContent=S.retry.length;
+  document.getElementById('stUntouched').textContent=total-S.seen.length;
+  document.getElementById('stQTotal').textContent=S.qt;
+  const acc=S.qt?Math.round(S.qc/S.qt*100):0;
+  document.getElementById('stAcc').textContent=acc+'%';
+  document.getElementById('stStreak').textContent=S.streak;
+  const cats=['숫자','시간','날짜','요일','기타'];
+  const maxC=Math.max(...cats.map(c=>WORDS.filter(w=>w.pos===c).length));
+  document.getElementById('catStats').innerHTML=cats.map(c=>{
+    const cnt=WORDS.filter(w=>w.pos===c).length;
+    const pct=maxC?(cnt/maxC*100).toFixed(0):0;
+    return`<div class="cat-row"><div class="cat-name">${c}</div><div class="cat-bar-bg"><div class="cat-bar-fill" style="width:${pct}%"></div></div><div class="cat-count">${cnt}개</div></div>`;
+  }).join('');
+  updateReviewBadge();
+}
+
+/* 탭 전환 */
+const SECS=['flashcard','review','quiz','wordlist','stats'];
+function showSection(id){
+  SECS.forEach((s,i)=>{
+    document.getElementById(s).classList.toggle('active',s===id);
+    document.querySelectorAll('.tab')[i].classList.toggle('active',s===id);
+  });
+  if(id==='review')   initReview();
+  if(id==='wordlist') renderWL();
+  if(id==='stats')    updateStats();
+  if(id==='quiz')     initQuiz();
+}
+
+/* 카드 공통 헬퍼 */
+function renderCardTo(p,w){
+  document.getElementById(p+'-kanji').textContent  =w.k;
+  document.getElementById(p+'-hira').textContent   =w.h;
+  document.getElementById(p+'-romaji').textContent =w.r;
+  document.getElementById(p+'-meaning').textContent=w.m;
+  document.getElementById(p+'-badge').textContent  =w.pos;
+  document.getElementById(p+'-pos').textContent    =w.pos;
+  document.getElementById(p+'-exJp').textContent   =w.ex;
+  document.getElementById(p+'-exKr').textContent   =w.exK;
+}
+function resetFlip(inn,sc){
+  document.getElementById(inn).classList.remove('flipped');
+  const s=document.getElementById(sc);
+  s.style.animation='none'; requestAnimationFrame(()=>{s.style.animation='';});
+}
+
+/* 전체 플래시카드 */
+let fcDeck=[],fcIdx=0,fcFlipped=false,fcCat='all';
+function buildFcDeck(){
+  // 카테고리 필터
+  const base = fcCat==='all' ? [...WORDS] : WORDS.filter(w=>w.pos===fcCat);
+  // known 제외 (✅ 알아! 표시한 단어)
+  const unknown = base.filter(w => !S.known.includes(wKey(w)));
+  // retry(❌ 모르겠어) 먼저, 나머지는 랜덤
+  const retryCards  = unknown.filter(w =>  S.retry.includes(wKey(w))).sort(()=>Math.random()-.5);
+  const normalCards = unknown.filter(w => !S.retry.includes(wKey(w))).sort(()=>Math.random()-.5);
+  fcDeck = [...retryCards, ...normalCards];
+  fcIdx = 0;
+}
+function changeCategory(){fcCat=document.getElementById('cardCat').value;buildFcDeck();fcRender();}
+function fcRender(){
+  if(!fcDeck.length)return;
+  renderCardTo('fc',fcDeck[fcIdx]);
+  const pct=((fcIdx+1)/fcDeck.length*100).toFixed(0);
+  document.getElementById('fc-progressFill').style.width=pct+'%';
+  document.getElementById('fc-progressText').textContent=(fcIdx+1)+' / '+fcDeck.length;
+  fcFlipped=false; resetFlip('fc-inner','fc-scene');
+}
+function fcFlip(){fcFlipped=!fcFlipped;document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped);}
+function fcMark(know){
+  const w=fcDeck[fcIdx],key=wKey(w);
+  if(!S.seen.includes(key)) S.seen.push(key);
+  if(know){
+    if(!S.known.includes(key)) S.known.push(key);
+    S.retry = S.retry.filter(x=>x!==key);
+    // ✅ 알아! → 덱에서 즉시 제거
+    fcDeck.splice(fcIdx,1);
+    if(fcDeck.length===0){
+      saveS(S);updateStats();
+      // 모두 완료 시 완료 메시지 표시
+      showFcComplete();
+      return;
+    }
+    if(fcIdx>=fcDeck.length) fcIdx=0;
+  } else {
+    if(!S.retry.includes(key)) S.retry.push(key);
+    // ❌ 모르겠어 → 덱 맨 뒤로 순환
+    const card=fcDeck.splice(fcIdx,1)[0];
+    fcDeck.push(card);
+    if(fcIdx>=fcDeck.length) fcIdx=0;
+  }
+  saveS(S);updateStats();
+  fcRender();
+}
+
+function showFcComplete(){
+  // 전체 완료 토스트
+  const t=document.createElement('div');
+  t.innerHTML='🎉 이 세션의 모든 단어를 학습했습니다!<br><small style="opacity:.8">초기화하려면 현황 탭 → 초기화</small>';
+  t.style.cssText='position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#22203a;color:#fffffe;padding:14px 22px;border-radius:14px;font-size:13px;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,0.4);text-align:center;line-height:1.6;min-width:240px;';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),3500);
+  // 덱 재구성 (복습 단어만 남아있으면 그것으로)
+  buildFcDeck();
+  if(fcDeck.length>0) fcRender();
+}
+
+/* 복습 플래시카드 */
+let rvDeck=[],rvIdx=0,rvFlipped=false,rvTotal=0;
+function initReview(){
+  rvDeck=WORDS.filter(w=>S.retry.includes(wKey(w))).sort(()=>Math.random()-.5);
+  rvIdx=0; rvTotal=rvDeck.length;
+  const has=rvDeck.length>0;
+  document.getElementById('rv-empty').style.display=has?'none':'block';
+  document.getElementById('rv-main').style.display=has?'block':'none';
+  if(has)rvRender();
+}
+function rvRender(){
+  if(!rvDeck.length){
+    document.getElementById('rv-empty').style.display='block';
+    document.getElementById('rv-main').style.display='none'; return;
+  }
+  renderCardTo('rv',rvDeck[rvIdx]);
+  const done=rvTotal-rvDeck.length;
+  const pct=rvTotal?(done/rvTotal*100).toFixed(0):0;
+  document.getElementById('rv-progressFill').style.width=pct+'%';
+  document.getElementById('rv-progressText').textContent=done+' / '+rvTotal+' 완료 (남은 '+rvDeck.length+'개)';
+  rvFlipped=false; resetFlip('rv-inner','rv-scene');
+}
+function rvFlip(){rvFlipped=!rvFlipped;document.getElementById('rv-inner').classList.toggle('flipped',rvFlipped);}
+function rvMark(know){
+  const w=rvDeck[rvIdx],key=wKey(w);
+  if(know){
+    S.retry=S.retry.filter(x=>x!==key);
+    if(!S.known.includes(key))S.known.push(key);
+    rvDeck.splice(rvIdx,1);
+    if(rvIdx>=rvDeck.length)rvIdx=0;
+  }else{
+    const c=rvDeck.splice(rvIdx,1)[0]; rvDeck.push(c);
+    if(rvIdx>=rvDeck.length)rvIdx=0;
+  }
+  saveS(S);updateStats();rvRender();
+}
+
+/* 퀴즈 */
+let qType='jp2kr',qQueue=[],qIdx=0,qSesC=0,qSesT=0;
+function setQT(t){
+  qType=t;
+  document.querySelectorAll('.qtype-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('qtype-'+t).classList.add('active');
+  initQuiz();
+}
+function initQuiz(){
+  qQueue=[...WORDS].sort(()=>Math.random()-.5);
+  qIdx=0;qSesC=0;qSesT=0;
+  document.getElementById('quizArea').style.display='block';
+  document.getElementById('quizDone').style.display='none';
+  renderQuiz();
+}
+function renderQuiz(){
+  if(qIdx>=qQueue.length){showDone();return;}
+  const w=qQueue[qIdx];
+  document.getElementById('quizFB').textContent='';
+  document.getElementById('quizNextWrap').style.display='none';
+  const qK=document.getElementById('qKanji'),qH=document.getElementById('qHira'),
+        qR=document.getElementById('qRomaji'),qKr=document.getElementById('qKr'),
+        qL=document.getElementById('qLabel');
+  [qK,qH,qR,qKr].forEach(el=>el.textContent='');
+  if(qType==='jp2kr'){qL.textContent='다음 일본어의 뜻은?';qK.textContent=w.k;qH.textContent=w.h;qR.textContent=w.r;}
+  else if(qType==='kr2jp'){qL.textContent='다음 한국어를 일본어로?';qKr.textContent=w.m;}
+  else{qL.textContent='다음 히라가나의 읽기(로마자)는?';qH.textContent=w.h;}
+  const wrongs=WORDS.filter(x=>x.k!==w.k).sort(()=>Math.random()-.5).slice(0,3);
+  const opts=[...wrongs,w].sort(()=>Math.random()-.5);
+  const cont=document.getElementById('quizOpts');
+  cont.innerHTML='';
+  opts.forEach(opt=>{
+    const btn=document.createElement('button');btn.className='quiz-opt';
+    if(qType==='jp2kr')      btn.innerHTML=`<div class="qopt-main">${opt.m}</div>`;
+    else if(qType==='kr2jp') btn.innerHTML=`<div class="qopt-main">${opt.k}</div><div class="qopt-sub">${opt.h} · ${opt.r}</div>`;
+    else                     btn.innerHTML=`<div class="qopt-main">${opt.r}</div><div class="qopt-sub">${opt.m}</div>`;
+    btn.addEventListener('click',()=>checkAns(btn,opt,w));
+    cont.appendChild(btn);
+  });
+  refreshQScore();
+}
+function checkAns(btn,sel,correct){
+  const ok=sel.k===correct.k&&sel.h===correct.h;
+  qSesT++;S.qt++;
+  if(ok){btn.classList.add('correct','pulse-ok');qSesC++;S.qc++;S.streak++;
+    document.getElementById('quizFB').innerHTML=`<span class="fb-correct">✅ 정답! 「${correct.k}」= ${correct.m}</span>`;}
+  else{btn.classList.add('wrong');S.streak=0;
+    document.querySelectorAll('.quiz-opt').forEach(b=>{
+      const main=b.querySelector('.qopt-main').textContent;
+      const right=qType==='jp2kr'?main===correct.m:qType==='kr2jp'?main===correct.k:main===correct.r;
+      if(right)b.classList.add('correct');
+    });
+    document.getElementById('quizFB').innerHTML=`<span class="fb-wrong">❌ 오답! 정답: 「${correct.k}」(${correct.h}) = ${correct.m}</span>`;}
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
+  document.getElementById('quizNextWrap').style.display='flex';
+  saveS(S);updateStats();refreshQScore();
+}
+function nextQuiz(){qIdx++;renderQuiz();}
+function refreshQScore(){
+  const acc=S.qt?Math.round(S.qc/S.qt*100):0;
+  document.getElementById('quizAcc').textContent=acc;
+  document.getElementById('quizC').textContent=S.qc;
+  document.getElementById('quizT').textContent=S.qt;
+}
+function showDone(){
+  document.getElementById('quizArea').style.display='none';
+  document.getElementById('quizDone').style.display='block';
+  const acc=qSesT?Math.round(qSesC/qSesT*100):0;
+  document.getElementById('doneMsg').textContent=`이번 세션: ${qSesT}문제 중 ${qSesC}개 정답 (${acc}%)`;
+  document.getElementById('doneScore').textContent=acc+'%';
+  document.getElementById('doneC').textContent=qSesC;
+  document.getElementById('doneW').textContent=qSesT-qSesC;
+}
+
+/* 단어목록 */
+let wlCat='all';
+function setCat(btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');wlCat=btn.dataset.cat;renderWL();
+}
+function renderWL(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  let f=WORDS;
+  if(wlCat!=='all')f=f.filter(w=>w.pos===wlCat);
+  if(q)f=f.filter(w=>w.k.includes(q)||w.h.includes(q)||w.r.includes(q)||w.m.includes(q));
+  document.getElementById('wordGrid').innerHTML=f.map(w=>`
+    <div class="word-card">
+      <div class="wc-kanji">${w.k}</div>
+      <div class="wc-hira">${w.h!==w.k?w.h:''}</div>
+      <div class="wc-romaji">${w.r}</div>
+      <div class="wc-meaning">${w.m}</div>
+      <span class="wc-badge badge-${w.pos}">${w.pos}</span>
+    </div>`).join('');
+}
+
+/* 초기화 */
+function doReset(){
+  S={known:[],retry:[],seen:[],qc:0,qt:0,streak:0};
+  saveS(S);updateStats();
+  document.getElementById('resetConfirm').style.display='none';
+  // 완료 표시 (토스트)
+  const t=document.createElement('div');
+  t.textContent='✅ 학습 기록이 초기화되었습니다';
+  t.style.cssText='position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#22203a;color:#fffffe;padding:12px 22px;border-radius:99px;font-size:13px;z-index:999;box-shadow:0 4px 16px rgba(0,0,0,0.4);';
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2200);
+}
+
+/* 시작 */
+buildFcDeck();fcRender();updateStats();
+</script>
+</body>
+</html>
