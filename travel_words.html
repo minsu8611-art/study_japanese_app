@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>여행 일본어 단어장</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Hiragino Sans', 'Noto Sans JP', 'Noto Sans KR', sans-serif;
+    background: #0f1117;
+    color: #e8e8e8;
+    min-height: 100vh;
+  }
+
+  /* 헤더 */
+  header {
+    background: #0f1117;
+    padding: 14px 16px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a3a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { font-size: 17px; color: #fff; letter-spacing: 0.05em; }
+  header p { font-size: 11px; color: #666; margin-top: 2px; }
+
+  /* 검색바 */
+  .search-bar {
+    padding: 10px 14px;
+    background: #13141c;
+    border-bottom: 1px solid #2a2a3a;
+    position: sticky;
+    top: 53px;
+    z-index: 98;
+  }
+  .search-input {
+    width: 100%;
+    padding: 9px 12px;
+    background: #1a1d28;
+    border: 1px solid #2a2a3a;
+    border-radius: 8px;
+    color: #e8e8e8;
+    font-size: 14px;
+    outline: none;
+  }
+  .search-input::placeholder { color: #555; }
+  .search-input:focus { border-color: #7eb8f7; }
+
+  .search-results {
+    margin-top: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .search-results.active { display: flex; }
+  .search-empty {
+    font-size: 12px;
+    color: #555;
+    padding: 8px 4px;
+  }
+
+  /* 필터바 (즐겨찾기) */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    background: #13141c;
+    border-bottom: 1px solid #2a2a3a;
+  }
+  .fav-filter-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 12px;
+    background: #1a1d28;
+    border: 1px solid #2a2a3a;
+    border-radius: 20px;
+    color: #999;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .fav-filter-btn.active {
+    background: #2a2410;
+    border-color: #f0c060;
+    color: #f0c060;
+  }
+  .tab-total-count {
+    font-size: 11px;
+    color: #555;
+    margin-left: auto;
+  }
+
+  /* 즐겨찾기 별 */
+  .fav-star {
+    margin-left: auto;
+    font-size: 18px;
+    cursor: pointer;
+    color: #3a3d4a;
+    transition: color 0.15s, transform 0.15s;
+    user-select: none;
+    line-height: 1;
+  }
+  .fav-star.active { color: #f0c060; }
+  .fav-star:active { transform: scale(1.3); }
+
+  /* 카드 토글 (뜻/예문 가리기) */
+  .word-card.hidden-mode .word-meaning,
+  .word-card.hidden-mode .example {
+    filter: blur(6px);
+    user-select: none;
+    transition: filter 0.2s;
+  }
+  .word-card.hidden-mode.revealed .word-meaning,
+  .word-card.hidden-mode.revealed .example {
+    filter: none;
+  }
+  .word-card { cursor: pointer; }
+  .reveal-hint {
+    font-size: 10px;
+    color: #444;
+    margin-top: 6px;
+    text-align: center;
+    display: none;
+  }
+  .word-card.hidden-mode:not(.revealed) .reveal-hint { display: block; }
+
+  .word-card.fav-hidden { display: none; }
+
+  /* 탭바 */
+  .tab-bar {
+    display: flex;
+    overflow-x: auto;
+    background: #13141c;
+    border-bottom: 1px solid #2a2a3a;
+    scrollbar-width: none;
+    position: sticky;
+    top: 145px;
+    z-index: 99;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 11px 15px;
+    font-size: 13px;
+    background: none;
+    border: none;
+    color: #666;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .tab-btn.active { color: #7eb8f7; border-bottom-color: #7eb8f7; font-weight: 600; }
+
+  /* 활용 규칙 박스 */
+  .rule-box {
+    background: #141720;
+    border-left: 3px solid #7eb8f7;
+    margin: 14px 14px 6px;
+    padding: 12px 14px;
+    border-radius: 0 8px 8px 0;
+  }
+  .rule-box h3 { font-size: 12px; color: #7eb8f7; margin-bottom: 8px; letter-spacing: 0.03em; }
+  .rule-item { font-size: 12px; color: #aaa; line-height: 2; }
+  .rule-item .form { color: #f0c060; font-weight: 600; }
+
+  /* 그룹 구분선 */
+  .group-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 14px 8px;
+  }
+  .group-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #7eb8f7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .group-line {
+    flex: 1;
+    height: 1px;
+    background: #2a2a3a;
+  }
+  .group-count {
+    font-size: 11px;
+    color: #444;
+    white-space: nowrap;
+  }
+
+  /* 단어 목록 */
+  .word-list {
+    padding: 0 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  /* 단어 카드 */
+  .word-card {
+    background: #141720;
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid #1e2030;
+  }
+
+  .word-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+
+  .word-jp {
+    font-size: 20px;
+    color: #fff;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  ruby rt {
+    font-size: 9px;
+    color: #7eb8f7;
+    letter-spacing: 0;
+  }
+
+  .word-pos {
+    font-size: 10px;
+    background: #1e2030;
+    color: #888;
+    padding: 2px 7px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .word-meaning {
+    font-size: 14px;
+    color: #f0c060;
+    font-weight: 600;
+    margin-bottom: 9px;
+  }
+
+  .example {
+    background: #0d0f18;
+    border-radius: 7px;
+    padding: 9px 11px;
+  }
+
+  .example-jp {
+    font-size: 13px;
+    color: #ccc;
+    line-height: 1.9;
+    margin-bottom: 3px;
+  }
+
+  .example-kr {
+    font-size: 12px;
+    color: #666;
+    line-height: 1.6;
+  }
+
+  /* 탭 콘텐츠 */
+  .tab-content { display: none; padding-bottom: 40px; }
+  .tab-content.active { display: block; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" style="position:absolute;left:12px;top:50%;transform:translateY(-50%);padding:8px 4px;font-size:13px;color:inherit;opacity:.72;text-decoration:none;">← 목록</a>
+  <h1>🇯🇵 여행 일본어 단어장</h1>
+  <p>여행에서 자주 쓰는 핵심 단어</p>
+</header>
+
+<div class="search-bar">
+  <input type="text" id="searchInput" class="search-input" placeholder="🔍 단어 또는 뜻 검색 (예: 역, えき, 역)" oninput="handleSearch(this.value)">
+  <div id="searchResults" class="search-results"></div>
+</div>
+
+<div class="filter-bar">
+  <button id="favFilterBtn" class="fav-filter-btn" onclick="toggleFavFilter()">⭐ 즐겨찾기만 보기</button>
+  <button id="hideFilterBtn" class="fav-filter-btn" onclick="toggleHideMode()">🙈 뜻 가리기</button>
+  <span class="tab-total-count" id="tabTotalCount"></span>
+</div>
+
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="showTab('noun',this)">명사 <span class="tcount" data-tab="noun"></span></button>
+  <button class="tab-btn" onclick="showTab('iadj',this)">い형용사 <span class="tcount" data-tab="iadj"></span></button>
+  <button class="tab-btn" onclick="showTab('naadj',this)">な형용사 <span class="tcount" data-tab="naadj"></span></button>
+  <button class="tab-btn" onclick="showTab('uverb',this)">う동사 <span class="tcount" data-tab="uverb"></span></button>
+  <button class="tab-btn" onclick="showTab('ruverb',this)">る동사 <span class="tcount" data-tab="ruverb"></span></button>
+  <button class="tab-btn" onclick="showTab('irrverb',this)">불규칙동사 <span class="tcount" data-tab="irrverb"></span></button>
+</div>
+
+<!-- 명사 탭 -->
+<div id="noun" class="tab-content active">
+  <div class="rule-box">
+    <h3>📌 명사 활용 규칙</h3>
+    <div class="rule-item">
+      명사 자체는 형태가 변하지 않고, 뒤에 붙는 말이 바뀝니다.<br><br>
+      <span class="form">정중체 (です체) — 여행에서 주로 사용</span><br>
+      · 현재 긍정: <span class="form">명사 + です</span>　예) 駅です（역입니다）<br>
+      · 현재 부정: <span class="form">명사 + じゃないです</span>　예) 駅じゃないです（역이 아닙니다）<br>
+      · 과거 긍정: <span class="form">명사 + でした</span>　예) 駅でした（역이었습니다）<br>
+      · 과거 부정: <span class="form">명사 + じゃなかったです</span>　예) 駅じゃなかったです<br><br>
+      <span class="form">의문문</span>: 문장 끝에 <span class="form">か</span>를 붙이면 됩니다.<br>
+      예) ここは駅ですか？（여기는 역입니까?）
+    </div>
+  </div>
+
+  <!-- 교통 -->
+  <div class="group-header">
+    <span class="group-label">🚃 교통</span>
+    <div class="group-line"></div>
+    <span class="group-count">12개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w1" data-word="駅" data-meaning="역" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>駅<rt>えき</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w1" onclick="toggleFav(event, 'w1')">☆</span></div>
+      <div class="word-meaning">역</div>
+      <div class="example"><div class="example-jp"><ruby>駅<rt>えき</rt></ruby>はどこですか？</div><div class="example-kr">역은 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w2" data-word="空港" data-meaning="공항" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>空港<rt>くうこう</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w2" onclick="toggleFav(event, 'w2')">☆</span></div>
+      <div class="word-meaning">공항</div>
+      <div class="example"><div class="example-jp"><ruby>空港<rt>くうこう</rt></ruby>まで<ruby>何分<rt>なんぷん</rt></ruby>かかりますか？</div><div class="example-kr">공항까지 몇 분 걸립니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w3" data-word="バス" data-meaning="버스" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">バス</div><span class="word-pos">명사</span><span class="fav-star" data-id="w3" onclick="toggleFav(event, 'w3')">☆</span></div>
+      <div class="word-meaning">버스</div>
+      <div class="example"><div class="example-jp">バスはどこで<ruby>乗<rt>の</rt></ruby>りますか？</div><div class="example-kr">버스는 어디서 탑니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w4" data-word="電車" data-meaning="전철" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>電車<rt>でんしゃ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w4" onclick="toggleFav(event, 'w4')">☆</span></div>
+      <div class="word-meaning">전철</div>
+      <div class="example"><div class="example-jp"><ruby>電車<rt>でんしゃ</rt></ruby>で<ruby>行<rt>い</rt></ruby>けますか？</div><div class="example-kr">전철로 갈 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w5" data-word="タクシー" data-meaning="택시" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">タクシー</div><span class="word-pos">명사</span><span class="fav-star" data-id="w5" onclick="toggleFav(event, 'w5')">☆</span></div>
+      <div class="word-meaning">택시</div>
+      <div class="example"><div class="example-jp">タクシーを<ruby>呼<rt>よ</rt></ruby>んでください。</div><div class="example-kr">택시를 불러 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w6" data-word="切符" data-meaning="표, 티켓" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>切符<rt>きっぷ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w6" onclick="toggleFav(event, 'w6')">☆</span></div>
+      <div class="word-meaning">표, 티켓</div>
+      <div class="example"><div class="example-jp"><ruby>切符<rt>きっぷ</rt></ruby>を<ruby>一枚<rt>いちまい</rt></ruby>ください。</div><div class="example-kr">표 한 장 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w7" data-word="出口" data-meaning="출구" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>出口<rt>でぐち</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w7" onclick="toggleFav(event, 'w7')">☆</span></div>
+      <div class="word-meaning">출구</div>
+      <div class="example"><div class="example-jp"><ruby>出口<rt>でぐち</rt></ruby>はどこですか？</div><div class="example-kr">출구는 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w8" data-word="入口" data-meaning="입구" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>入口<rt>いりぐち</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w8" onclick="toggleFav(event, 'w8')">☆</span></div>
+      <div class="word-meaning">입구</div>
+      <div class="example"><div class="example-jp"><ruby>入口<rt>いりぐち</rt></ruby>はあちらです。</div><div class="example-kr">입구는 저쪽입니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w9" data-word="乗り換え" data-meaning="환승" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>え</div><span class="word-pos">명사</span><span class="fav-star" data-id="w9" onclick="toggleFav(event, 'w9')">☆</span></div>
+      <div class="word-meaning">환승</div>
+      <div class="example"><div class="example-jp">どこで<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えますか？</div><div class="example-kr">어디서 환승합니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w10" data-word="終電" data-meaning="막차" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>終電<rt>しゅうでん</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w10" onclick="toggleFav(event, 'w10')">☆</span></div>
+      <div class="word-meaning">막차</div>
+      <div class="example"><div class="example-jp"><ruby>終電<rt>しゅうでん</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>ですか？</div><div class="example-kr">막차는 몇 시입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w11" data-word="地図" data-meaning="지도" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>地図<rt>ちず</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w11" onclick="toggleFav(event, 'w11')">☆</span></div>
+      <div class="word-meaning">지도</div>
+      <div class="example"><div class="example-jp"><ruby>地図<rt>ちず</rt></ruby>を<ruby>見<rt>み</rt></ruby>せてください。</div><div class="example-kr">지도를 보여 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w12" data-word="道" data-meaning="길" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>道<rt>みち</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w12" onclick="toggleFav(event, 'w12')">☆</span></div>
+      <div class="word-meaning">길</div>
+      <div class="example"><div class="example-jp">この<ruby>道<rt>みち</rt></ruby>でいいですか？</div><div class="example-kr">이 길이 맞습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+
+  <!-- 숙소 -->
+  <div class="group-header">
+    <span class="group-label">🏨 숙소</span>
+    <div class="group-line"></div>
+    <span class="group-count">8개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w13" data-word="ホテル" data-meaning="호텔" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">ホテル</div><span class="word-pos">명사</span><span class="fav-star" data-id="w13" onclick="toggleFav(event, 'w13')">☆</span></div>
+      <div class="word-meaning">호텔</div>
+      <div class="example"><div class="example-jp">ホテルを<ruby>予約<rt>よやく</rt></ruby>しました。</div><div class="example-kr">호텔을 예약했습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w14" data-word="部屋" data-meaning="방" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>部屋<rt>へや</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w14" onclick="toggleFav(event, 'w14')">☆</span></div>
+      <div class="word-meaning">방</div>
+      <div class="example"><div class="example-jp"><ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="example-kr">조용한 방을 부탁드립니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w15" data-word="フロント" data-meaning="프런트" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">フロント</div><span class="word-pos">명사</span><span class="fav-star" data-id="w15" onclick="toggleFav(event, 'w15')">☆</span></div>
+      <div class="word-meaning">프런트</div>
+      <div class="example"><div class="example-jp">フロントに<ruby>電話<rt>でんわ</rt></ruby>してください。</div><div class="example-kr">프런트에 전화해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w16" data-word="チェックイン" data-meaning="체크인" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">チェックイン</div><span class="word-pos">명사</span><span class="fav-star" data-id="w16" onclick="toggleFav(event, 'w16')">☆</span></div>
+      <div class="word-meaning">체크인</div>
+      <div class="example"><div class="example-jp">チェックインは<ruby>何時<rt>なんじ</rt></ruby>からですか？</div><div class="example-kr">체크인은 몇 시부터입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w17" data-word="チェックアウト" data-meaning="체크아웃" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">チェックアウト</div><span class="word-pos">명사</span><span class="fav-star" data-id="w17" onclick="toggleFav(event, 'w17')">☆</span></div>
+      <div class="word-meaning">체크아웃</div>
+      <div class="example"><div class="example-jp">チェックアウトは<ruby>何時<rt>なんじ</rt></ruby>までですか？</div><div class="example-kr">체크아웃은 몇 시까지입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w18" data-word="鍵" data-meaning="열쇠, 카드키" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>鍵<rt>かぎ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w18" onclick="toggleFav(event, 'w18')">☆</span></div>
+      <div class="word-meaning">열쇠, 카드키</div>
+      <div class="example"><div class="example-jp"><ruby>鍵<rt>かぎ</rt></ruby>をなくしました。</div><div class="example-kr">열쇠를 잃어버렸습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w19" data-word="タオル" data-meaning="수건" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">タオル</div><span class="word-pos">명사</span><span class="fav-star" data-id="w19" onclick="toggleFav(event, 'w19')">☆</span></div>
+      <div class="word-meaning">수건</div>
+      <div class="example"><div class="example-jp">タオルをもう<ruby>一枚<rt>いちまい</rt></ruby>ください。</div><div class="example-kr">수건을 한 장 더 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w20" data-word="朝食" data-meaning="조식" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>朝食<rt>ちょうしょく</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w20" onclick="toggleFav(event, 'w20')">☆</span></div>
+      <div class="word-meaning">조식</div>
+      <div class="example"><div class="example-jp"><ruby>朝食<rt>ちょうしょく</rt></ruby>はつきますか？</div><div class="example-kr">조식은 포함됩니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+
+  <!-- 음식 -->
+  <div class="group-header">
+    <span class="group-label">🍜 음식</span>
+    <div class="group-line"></div>
+    <span class="group-count">9개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w21" data-word="レストラン" data-meaning="레스토랑" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">レストラン</div><span class="word-pos">명사</span><span class="fav-star" data-id="w21" onclick="toggleFav(event, 'w21')">☆</span></div>
+      <div class="word-meaning">레스토랑</div>
+      <div class="example"><div class="example-jp"><ruby>近<rt>ちか</rt></ruby>くにレストランはありますか？</div><div class="example-kr">근처에 레스토랑이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w22" data-word="メニュー" data-meaning="메뉴" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">メニュー</div><span class="word-pos">명사</span><span class="fav-star" data-id="w22" onclick="toggleFav(event, 'w22')">☆</span></div>
+      <div class="word-meaning">메뉴</div>
+      <div class="example"><div class="example-jp">メニューをください。</div><div class="example-kr">메뉴를 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w23" data-word="注文" data-meaning="주문" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>注文<rt>ちゅうもん</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w23" onclick="toggleFav(event, 'w23')">☆</span></div>
+      <div class="word-meaning">주문</div>
+      <div class="example"><div class="example-jp"><ruby>注文<rt>ちゅうもん</rt></ruby>してもいいですか？</div><div class="example-kr">주문해도 될까요?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w24" data-word="おすすめ" data-meaning="추천" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">おすすめ</div><span class="word-pos">명사</span><span class="fav-star" data-id="w24" onclick="toggleFav(event, 'w24')">☆</span></div>
+      <div class="word-meaning">추천</div>
+      <div class="example"><div class="example-jp">おすすめは<ruby>何<rt>なに</rt></ruby>ですか？</div><div class="example-kr">추천 메뉴는 무엇입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w25" data-word="会計" data-meaning="계산" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>会計<rt>かいけい</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w25" onclick="toggleFav(event, 'w25')">☆</span></div>
+      <div class="word-meaning">계산</div>
+      <div class="example"><div class="example-jp"><ruby>会計<rt>かいけい</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="example-kr">계산 부탁드립니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w26" data-word="食事" data-meaning="식사" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>食事<rt>しょくじ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w26" onclick="toggleFav(event, 'w26')">☆</span></div>
+      <div class="word-meaning">식사</div>
+      <div class="example"><div class="example-jp"><ruby>食事<rt>しょくじ</rt></ruby>はおいしかったです。</div><div class="example-kr">식사는 맛있었습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w27" data-word="お水" data-meaning="물" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">お<ruby>水<rt>みず</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w27" onclick="toggleFav(event, 'w27')">☆</span></div>
+      <div class="word-meaning">물</div>
+      <div class="example"><div class="example-jp">お<ruby>水<rt>みず</rt></ruby>をください。</div><div class="example-kr">물을 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w28" data-word="お箸" data-meaning="젓가락" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">お<ruby>箸<rt>はし</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w28" onclick="toggleFav(event, 'w28')">☆</span></div>
+      <div class="word-meaning">젓가락</div>
+      <div class="example"><div class="example-jp">お<ruby>箸<rt>はし</rt></ruby>はありますか？</div><div class="example-kr">젓가락이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w29" data-word="アレルギー" data-meaning="알레르기" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">アレルギー</div><span class="word-pos">명사</span><span class="fav-star" data-id="w29" onclick="toggleFav(event, 'w29')">☆</span></div>
+      <div class="word-meaning">알레르기</div>
+      <div class="example"><div class="example-jp">アレルギーがあります。</div><div class="example-kr">알레르기가 있습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+
+  <!-- 쇼핑 -->
+  <div class="group-header">
+    <span class="group-label">🛍️ 쇼핑</span>
+    <div class="group-line"></div>
+    <span class="group-count">8개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w30" data-word="店" data-meaning="가게" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>店<rt>みせ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w30" onclick="toggleFav(event, 'w30')">☆</span></div>
+      <div class="word-meaning">가게</div>
+      <div class="example"><div class="example-jp">この<ruby>店<rt>みせ</rt></ruby>は<ruby>何時<rt>なんじ</rt></ruby>まで<ruby>開<rt>あ</rt></ruby>いていますか？</div><div class="example-kr">이 가게는 몇 시까지 열려 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w31" data-word="値段" data-meaning="가격" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>値段<rt>ねだん</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w31" onclick="toggleFav(event, 'w31')">☆</span></div>
+      <div class="word-meaning">가격</div>
+      <div class="example"><div class="example-jp"><ruby>値段<rt>ねだん</rt></ruby>はいくらですか？</div><div class="example-kr">가격은 얼마입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w32" data-word="レジ" data-meaning="계산대" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">レジ</div><span class="word-pos">명사</span><span class="fav-star" data-id="w32" onclick="toggleFav(event, 'w32')">☆</span></div>
+      <div class="word-meaning">계산대</div>
+      <div class="example"><div class="example-jp">レジはどこですか？</div><div class="example-kr">계산대는 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w33" data-word="袋" data-meaning="봉투" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>袋<rt>ふくろ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w33" onclick="toggleFav(event, 'w33')">☆</span></div>
+      <div class="word-meaning">봉투</div>
+      <div class="example"><div class="example-jp"><ruby>袋<rt>ふくろ</rt></ruby>はいりますか？</div><div class="example-kr">봉투는 필요합니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w34" data-word="おみやげ" data-meaning="기념품" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">おみやげ</div><span class="word-pos">명사</span><span class="fav-star" data-id="w34" onclick="toggleFav(event, 'w34')">☆</span></div>
+      <div class="word-meaning">기념품</div>
+      <div class="example"><div class="example-jp">おみやげを<ruby>買<rt>か</rt></ruby>いたいです。</div><div class="example-kr">기념품을 사고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w35" data-word="免税" data-meaning="면세" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>免税<rt>めんぜい</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w35" onclick="toggleFav(event, 'w35')">☆</span></div>
+      <div class="word-meaning">면세</div>
+      <div class="example"><div class="example-jp"><ruby>免税<rt>めんぜい</rt></ruby>はできますか？</div><div class="example-kr">면세 됩니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w36" data-word="クレジットカード" data-meaning="신용카드" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">クレジットカード</div><span class="word-pos">명사</span><span class="fav-star" data-id="w36" onclick="toggleFav(event, 'w36')">☆</span></div>
+      <div class="word-meaning">신용카드</div>
+      <div class="example"><div class="example-jp">クレジットカードは<ruby>使<rt>つか</rt></ruby>えますか？</div><div class="example-kr">신용카드를 사용할 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w37" data-word="サイズ" data-meaning="사이즈" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">サイズ</div><span class="word-pos">명사</span><span class="fav-star" data-id="w37" onclick="toggleFav(event, 'w37')">☆</span></div>
+      <div class="word-meaning">사이즈</div>
+      <div class="example"><div class="example-jp">もう<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>きいサイズはありますか？</div><div class="example-kr">조금 더 큰 사이즈가 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+
+  <!-- 관광 -->
+  <div class="group-header">
+    <span class="group-label">📸 관광</span>
+    <div class="group-line"></div>
+    <span class="group-count">6개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w38" data-word="観光" data-meaning="관광" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>観光<rt>かんこう</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w38" onclick="toggleFav(event, 'w38')">☆</span></div>
+      <div class="word-meaning">관광</div>
+      <div class="example"><div class="example-jp"><ruby>観光<rt>かんこう</rt></ruby>スポットを<ruby>教<rt>おし</rt></ruby>えてください。</div><div class="example-kr">관광 명소를 알려 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w39" data-word="写真" data-meaning="사진" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>写真<rt>しゃしん</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w39" onclick="toggleFav(event, 'w39')">☆</span></div>
+      <div class="word-meaning">사진</div>
+      <div class="example"><div class="example-jp"><ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか？</div><div class="example-kr">사진을 찍어도 됩니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w40" data-word="入場料" data-meaning="입장료" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>入場料<rt>にゅうじょうりょう</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w40" onclick="toggleFav(event, 'w40')">☆</span></div>
+      <div class="word-meaning">입장료</div>
+      <div class="example"><div class="example-jp"><ruby>入場料<rt>にゅうじょうりょう</rt></ruby>はいくらですか？</div><div class="example-kr">입장료는 얼마입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w41" data-word="ツアー" data-meaning="투어" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">ツアー</div><span class="word-pos">명사</span><span class="fav-star" data-id="w41" onclick="toggleFav(event, 'w41')">☆</span></div>
+      <div class="word-meaning">투어</div>
+      <div class="example"><div class="example-jp">ツアーに<ruby>参加<rt>さんか</rt></ruby>したいです。</div><div class="example-kr">투어에 참가하고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w42" data-word="案内所" data-meaning="안내소" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>案内所<rt>あんないじょ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w42" onclick="toggleFav(event, 'w42')">☆</span></div>
+      <div class="word-meaning">안내소</div>
+      <div class="example"><div class="example-jp"><ruby>案内所<rt>あんないじょ</rt></ruby>はどこですか？</div><div class="example-kr">안내소는 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w43" data-word="休み" data-meaning="휴일, 휴무" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>休<rt>やす</rt></ruby>み</div><span class="word-pos">명사</span><span class="fav-star" data-id="w43" onclick="toggleFav(event, 'w43')">☆</span></div>
+      <div class="word-meaning">휴일, 휴무</div>
+      <div class="example"><div class="example-jp">今日は<ruby>休<rt>やす</rt></ruby>みですか？</div><div class="example-kr">오늘은 휴무입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+
+  <!-- 응급·기타 -->
+  <div class="group-header">
+    <span class="group-label">🆘 응급·기타</span>
+    <div class="group-line"></div>
+    <span class="group-count">8개</span>
+  </div>
+  <div class="word-list">
+    <div class="word-card" id="w44" data-word="病院" data-meaning="병원" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>病院<rt>びょういん</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w44" onclick="toggleFav(event, 'w44')">☆</span></div>
+      <div class="word-meaning">병원</div>
+      <div class="example"><div class="example-jp"><ruby>病院<rt>びょういん</rt></ruby>はどこですか？</div><div class="example-kr">병원은 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w45" data-word="薬" data-meaning="약" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>薬<rt>くすり</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w45" onclick="toggleFav(event, 'w45')">☆</span></div>
+      <div class="word-meaning">약</div>
+      <div class="example"><div class="example-jp">この<ruby>薬<rt>くすり</rt></ruby>はありますか？</div><div class="example-kr">이 약이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w46" data-word="警察" data-meaning="경찰" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>警察<rt>けいさつ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w46" onclick="toggleFav(event, 'w46')">☆</span></div>
+      <div class="word-meaning">경찰</div>
+      <div class="example"><div class="example-jp"><ruby>警察<rt>けいさつ</rt></ruby>を<ruby>呼<rt>よ</rt></ruby>んでください。</div><div class="example-kr">경찰을 불러 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w47" data-word="財布" data-meaning="지갑" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>財布<rt>さいふ</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w47" onclick="toggleFav(event, 'w47')">☆</span></div>
+      <div class="word-meaning">지갑</div>
+      <div class="example"><div class="example-jp"><ruby>財布<rt>さいふ</rt></ruby>をなくしました。</div><div class="example-kr">지갑을 잃어버렸습니다.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w48" data-word="パスポート" data-meaning="여권" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">パスポート</div><span class="word-pos">명사</span><span class="fav-star" data-id="w48" onclick="toggleFav(event, 'w48')">☆</span></div>
+      <div class="word-meaning">여권</div>
+      <div class="example"><div class="example-jp">パスポートを<ruby>見<rt>み</rt></ruby>せてください。</div><div class="example-kr">여권을 보여 주세요.</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w49" data-word="トイレ" data-meaning="화장실" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">トイレ</div><span class="word-pos">명사</span><span class="fav-star" data-id="w49" onclick="toggleFav(event, 'w49')">☆</span></div>
+      <div class="word-meaning">화장실</div>
+      <div class="example"><div class="example-jp">トイレはどこですか？</div><div class="example-kr">화장실은 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w50" data-word="Wi-Fi" data-meaning="와이파이" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp">Wi-Fi</div><span class="word-pos">명사</span><span class="fav-star" data-id="w50" onclick="toggleFav(event, 'w50')">☆</span></div>
+      <div class="word-meaning">와이파이</div>
+      <div class="example"><div class="example-jp">Wi-Fiはありますか？</div><div class="example-kr">와이파이가 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+    <div class="word-card" id="w51" data-word="充電器" data-meaning="충전기" onclick="toggleReveal(event, this)">
+      <div class="word-top"><div class="word-jp"><ruby>充電器<rt>じゅうでんき</rt></ruby></div><span class="word-pos">명사</span><span class="fav-star" data-id="w51" onclick="toggleFav(event, 'w51')">☆</span></div>
+      <div class="word-meaning">충전기</div>
+      <div class="example"><div class="example-jp"><ruby>充電器<rt>じゅうでんき</rt></ruby>を<ruby>貸<rt>か</rt></ruby>してもらえますか？</div><div class="example-kr">충전기를 빌릴 수 있을까요?</div><div class="reveal-hint">탭하여 보기</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- い형용사 탭 -->
+<div id="iadj" class="tab-content">
+  <div class="rule-box">
+    <h3>📌 い형용사 활용 규칙</h3>
+    <div class="rule-item">
+      끝의 <span class="form">い</span>를 바꿔서 활용합니다. 정중하게 말할 때는 뒤에 です를 붙입니다.<br><br>
+      <span class="form">활용표 (高い 기준)</span><br>
+      · 현재 긍정: <span class="form">高い / 高いです</span>（비싸다 / 비쌉니다）<br>
+      · 현재 부정: <span class="form">高くない / 高くないです</span>（비싸지 않다 / 않습니다）<br>
+      · 과거 긍정: <span class="form">高かった / 高かったです</span>（비쌌다 / 비쌌습니다）<br>
+      · 과거 부정: <span class="form">高くなかった / 高くなかったです</span>（비싸지 않았다 / 않았습니다）<br><br>
+      <span class="form">명사 수식</span>: い형용사는 그대로 명사 앞에 붙입니다.<br>
+      예) <span class="form">高い</span>ホテル（비싼 호텔）、<span class="form">近い</span>駅（가까운 역）<br><br>
+      ⚠️ <span class="form">いい（좋다）</span>는 활용 시 형태가 바뀝니다:<br>
+      부정: <span class="form">よくない</span>　과거: <span class="form">よかった</span>　명사 수식: <span class="form">いい〇〇</span>（수식 시만 いい 그대로）
+    </div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🌡️ 온도·날씨</span><div class="group-line"></div><span class="group-count">4개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w52" data-word="暑い" data-meaning="덥다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>暑<rt>あつ</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w52" onclick="toggleFav(event, 'w52')">☆</span></div><div class="word-meaning">덥다</div><div class="example"><div class="example-jp">今日は<ruby>暑<rt>あつ</rt></ruby>いですね。</div><div class="example-kr">오늘은 덥네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w53" data-word="寒い" data-meaning="춥다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>寒<rt>さむ</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w53" onclick="toggleFav(event, 'w53')">☆</span></div><div class="word-meaning">춥다</div><div class="example"><div class="example-jp"><ruby>部屋<rt>へや</rt></ruby>が<ruby>寒<rt>さむ</rt></ruby>いです。</div><div class="example-kr">방이 춥습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w54" data-word="涼しい" data-meaning="시원하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>涼<rt>すず</rt></ruby>しい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w54" onclick="toggleFav(event, 'w54')">☆</span></div><div class="word-meaning">시원하다</div><div class="example"><div class="example-jp">ここは<ruby>涼<rt>すず</rt></ruby>しいですね。</div><div class="example-kr">여기는 시원하네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w55" data-word="温かい" data-meaning="따뜻하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>温<rt>あたた</rt></ruby>かい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w55" onclick="toggleFav(event, 'w55')">☆</span></div><div class="word-meaning">따뜻하다</div><div class="example"><div class="example-jp"><ruby>温<rt>あたた</rt></ruby>かいお<ruby>茶<rt>ちゃ</rt></ruby>をください。</div><div class="example-kr">따뜻한 차를 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">💴 가격</span><div class="group-line"></div><span class="group-count">2개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w56" data-word="高い" data-meaning="비싸다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>高<rt>たか</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w56" onclick="toggleFav(event, 'w56')">☆</span></div><div class="word-meaning">비싸다</div><div class="example"><div class="example-jp">これは<ruby>高<rt>たか</rt></ruby>いですね。</div><div class="example-kr">이건 비싸네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w57" data-word="安い" data-meaning="싸다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>安<rt>やす</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w57" onclick="toggleFav(event, 'w57')">☆</span></div><div class="word-meaning">싸다</div><div class="example"><div class="example-jp">もっと<ruby>安<rt>やす</rt></ruby>いものはありますか？</div><div class="example-kr">더 싼 것은 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">📏 거리·크기</span><div class="group-line"></div><span class="group-count">6개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w58" data-word="遠い" data-meaning="멀다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>遠<rt>とお</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w58" onclick="toggleFav(event, 'w58')">☆</span></div><div class="word-meaning">멀다</div><div class="example"><div class="example-jp"><ruby>駅<rt>えき</rt></ruby>から<ruby>遠<rt>とお</rt></ruby>いですか？</div><div class="example-kr">역에서 멉니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w59" data-word="近い" data-meaning="가깝다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>近<rt>ちか</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w59" onclick="toggleFav(event, 'w59')">☆</span></div><div class="word-meaning">가깝다</div><div class="example"><div class="example-jp">ホテルから<ruby>近<rt>ちか</rt></ruby>いですか？</div><div class="example-kr">호텔에서 가깝습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w60" data-word="大きい" data-meaning="크다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>大<rt>おお</rt></ruby>きい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w60" onclick="toggleFav(event, 'w60')">☆</span></div><div class="word-meaning">크다</div><div class="example"><div class="example-jp">もう<ruby>少<rt>すこ</rt></ruby>し<ruby>大<rt>おお</rt></ruby>きいサイズはありますか？</div><div class="example-kr">조금 더 큰 사이즈가 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w61" data-word="小さい" data-meaning="작다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>小<rt>ちい</rt></ruby>さい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w61" onclick="toggleFav(event, 'w61')">☆</span></div><div class="word-meaning">작다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>し<ruby>小<rt>ちい</rt></ruby>さいです。</div><div class="example-kr">조금 작습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w62" data-word="長い" data-meaning="길다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>長<rt>なが</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w62" onclick="toggleFav(event, 'w62')">☆</span></div><div class="word-meaning">길다</div><div class="example"><div class="example-jp"><ruby>待<rt>ま</rt></ruby>ち<ruby>時間<rt>じかん</rt></ruby>が<ruby>長<rt>なが</rt></ruby>いですね。</div><div class="example-kr">대기 시간이 기네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w63" data-word="短い" data-meaning="짧다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>短<rt>みじか</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w63" onclick="toggleFav(event, 'w63')">☆</span></div><div class="word-meaning">짧다</div><div class="example"><div class="example-jp"><ruby>乗車<rt>じょうしゃ</rt></ruby><ruby>時間<rt>じかん</rt></ruby>は<ruby>短<rt>みじか</rt></ruby>いです。</div><div class="example-kr">승차 시간은 짧습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🍽️ 맛</span><div class="group-line"></div><span class="group-count">4개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w64" data-word="おいしい" data-meaning="맛있다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">おいしい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w64" onclick="toggleFav(event, 'w64')">☆</span></div><div class="word-meaning">맛있다</div><div class="example"><div class="example-jp">とてもおいしいです。</div><div class="example-kr">매우 맛있습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w65" data-word="まずい" data-meaning="맛없다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">まずい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w65" onclick="toggleFav(event, 'w65')">☆</span></div><div class="word-meaning">맛없다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>しまずいです。</div><div class="example-kr">조금 맛이 없습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w66" data-word="辛い" data-meaning="맵다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>辛<rt>から</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w66" onclick="toggleFav(event, 'w66')">☆</span></div><div class="word-meaning">맵다</div><div class="example"><div class="example-jp"><ruby>辛<rt>から</rt></ruby>いものは<ruby>苦手<rt>にがて</rt></ruby>です。</div><div class="example-kr">매운 것은 잘 못 먹습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w67" data-word="甘い" data-meaning="달다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>甘<rt>あま</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w67" onclick="toggleFav(event, 'w67')">☆</span></div><div class="word-meaning">달다</div><div class="example"><div class="example-jp"><ruby>甘<rt>あま</rt></ruby>いデザートをください。</div><div class="example-kr">달콤한 디저트를 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">💭 상태</span><div class="group-line"></div><span class="group-count">6개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w68" data-word="いい" data-meaning="좋다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">いい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w68" onclick="toggleFav(event, 'w68')">☆</span></div><div class="word-meaning">좋다</div><div class="example"><div class="example-jp">この<ruby>部屋<rt>へや</rt></ruby>はいいですね。</div><div class="example-kr">이 방은 좋네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w69" data-word="忙しい" data-meaning="바쁘다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>忙<rt>いそが</rt></ruby>しい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w69" onclick="toggleFav(event, 'w69')">☆</span></div><div class="word-meaning">바쁘다</div><div class="example"><div class="example-jp">今は<ruby>忙<rt>いそが</rt></ruby>しいですか？</div><div class="example-kr">지금은 바쁩니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w70" data-word="難しい" data-meaning="어렵다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>難<rt>むずか</rt></ruby>しい</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w70" onclick="toggleFav(event, 'w70')">☆</span></div><div class="word-meaning">어렵다</div><div class="example"><div class="example-jp"><ruby>日本語<rt>にほんご</rt></ruby>は<ruby>難<rt>むずか</rt></ruby>しいですね。</div><div class="example-kr">일본어는 어렵네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w71" data-word="重い" data-meaning="무겁다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>重<rt>おも</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w71" onclick="toggleFav(event, 'w71')">☆</span></div><div class="word-meaning">무겁다</div><div class="example"><div class="example-jp"><ruby>荷物<rt>にもつ</rt></ruby>が<ruby>重<rt>おも</rt></ruby>いです。</div><div class="example-kr">짐이 무겁습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w72" data-word="痛い" data-meaning="아프다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>痛<rt>いた</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w72" onclick="toggleFav(event, 'w72')">☆</span></div><div class="word-meaning">아프다</div><div class="example"><div class="example-jp">お<ruby>腹<rt>なか</rt></ruby>が<ruby>痛<rt>いた</rt></ruby>いです。</div><div class="example-kr">배가 아픕니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w73" data-word="眠い" data-meaning="졸리다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>眠<rt>ねむ</rt></ruby>い</div><span class="word-pos">い형용사</span><span class="fav-star" data-id="w73" onclick="toggleFav(event, 'w73')">☆</span></div><div class="word-meaning">졸리다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>し<ruby>眠<rt>ねむ</rt></ruby>いです。</div><div class="example-kr">조금 졸립니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+</div>
+
+<!-- な형용사 탭 -->
+<div id="naadj" class="tab-content">
+  <div class="rule-box">
+    <h3>📌 な형용사 활용 규칙</h3>
+    <div class="rule-item">
+      い형용사와 달리 기본형 끝에 い가 없습니다. 활용 방식은 명사와 거의 같습니다.<br><br>
+      <span class="form">활용표 (便利 기준)</span><br>
+      · 현재 긍정: <span class="form">便利です</span>（편리합니다）<br>
+      · 현재 부정: <span class="form">便利じゃないです</span>（편리하지 않습니다）<br>
+      · 과거 긍정: <span class="form">便利でした</span>（편리했습니다）<br>
+      · 과거 부정: <span class="form">便利じゃなかったです</span>（편리하지 않았습니다）<br><br>
+      <span class="form">명사 수식</span>: 기본형 뒤에 <span class="form">な</span>를 붙이고 명사를 연결합니다.<br>
+      예) <span class="form">便利な</span>駅（편리한 역）、<span class="form">静かな</span>部屋（조용한 방）<br><br>
+      ⚠️ い형용사와 혼동 주의: きれい（예쁘다）는 끝에 い가 있지만 <span class="form">な형용사</span>입니다.<br>
+      → 부정: きれいじゃないです　✖ きれくない（이건 틀림）
+    </div>
+  </div>
+
+  <div class="group-header"><span class="group-label">⚙️ 상태·성질</span><div class="group-line"></div><span class="group-count">5개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w74" data-word="大丈夫" data-meaning="괜찮다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>大丈夫<rt>だいじょうぶ</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w74" onclick="toggleFav(event, 'w74')">☆</span></div><div class="word-meaning">괜찮다</div><div class="example"><div class="example-jp"><ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？</div><div class="example-kr">괜찮습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w75" data-word="大切" data-meaning="소중하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>大切<rt>たいせつ</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w75" onclick="toggleFav(event, 'w75')">☆</span></div><div class="word-meaning">소중하다</div><div class="example"><div class="example-jp"><ruby>大切<rt>たいせつ</rt></ruby>なものをなくしました。</div><div class="example-kr">소중한 것을 잃어버렸습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w76" data-word="必要" data-meaning="필요하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>必要<rt>ひつよう</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w76" onclick="toggleFav(event, 'w76')">☆</span></div><div class="word-meaning">필요하다</div><div class="example"><div class="example-jp"><ruby>予約<rt>よやく</rt></ruby>は<ruby>必要<rt>ひつよう</rt></ruby>ですか？</div><div class="example-kr">예약이 필요합니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w77" data-word="無理" data-meaning="무리다, 불가능하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>無理<rt>むり</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w77" onclick="toggleFav(event, 'w77')">☆</span></div><div class="word-meaning">무리다, 불가능하다</div><div class="example"><div class="example-jp">それは<ruby>無理<rt>むり</rt></ruby>です。</div><div class="example-kr">그것은 무리입니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w78" data-word="自由" data-meaning="자유롭다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>自由<rt>じゆう</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w78" onclick="toggleFav(event, 'w78')">☆</span></div><div class="word-meaning">자유롭다</div><div class="example"><div class="example-jp"><ruby>自由<rt>じゆう</rt></ruby>な<ruby>時間<rt>じかん</rt></ruby>はありますか？</div><div class="example-kr">자유 시간이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🏙️ 편의·환경</span><div class="group-line"></div><span class="group-count">5개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w79" data-word="便利" data-meaning="편리하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>便利<rt>べんり</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w79" onclick="toggleFav(event, 'w79')">☆</span></div><div class="word-meaning">편리하다</div><div class="example"><div class="example-jp">この<ruby>路線<rt>ろせん</rt></ruby>は<ruby>便利<rt>べんり</rt></ruby>ですね。</div><div class="example-kr">이 노선은 편리하네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w80" data-word="静か" data-meaning="조용하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>静<rt>しず</rt></ruby>か</div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w80" onclick="toggleFav(event, 'w80')">☆</span></div><div class="word-meaning">조용하다</div><div class="example"><div class="example-jp"><ruby>静<rt>しず</rt></ruby>かな<ruby>部屋<rt>へや</rt></ruby>をお<ruby>願<rt>ねが</rt></ruby>いします。</div><div class="example-kr">조용한 방을 부탁드립니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w81" data-word="にぎやか" data-meaning="번화하다, 시끌벅적하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">にぎやか</div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w81" onclick="toggleFav(event, 'w81')">☆</span></div><div class="word-meaning">번화하다, 시끌벅적하다</div><div class="example"><div class="example-jp">にぎやかな<ruby>場所<rt>ばしょ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。</div><div class="example-kr">번화한 곳을 좋아합니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w82" data-word="きれい" data-meaning="깨끗하다, 예쁘다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">きれい</div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w82" onclick="toggleFav(event, 'w82')">☆</span></div><div class="word-meaning">깨끗하다, 예쁘다</div><div class="example"><div class="example-jp"><ruby>部屋<rt>へや</rt></ruby>がきれいですね。</div><div class="example-kr">방이 깨끗하네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w83" data-word="複雑" data-meaning="복잡하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>複雑<rt>ふくざつ</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w83" onclick="toggleFav(event, 'w83')">☆</span></div><div class="word-meaning">복잡하다</div><div class="example"><div class="example-jp">この<ruby>路線<rt>ろせん</rt></ruby>は<ruby>複雑<rt>ふくざつ</rt></ruby>ですね。</div><div class="example-kr">이 노선은 복잡하네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">💬 감정·태도</span><div class="group-line"></div><span class="group-count">6개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w84" data-word="好き" data-meaning="좋아하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>好<rt>す</rt></ruby>き</div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w84" onclick="toggleFav(event, 'w84')">☆</span></div><div class="word-meaning">좋아하다</div><div class="example"><div class="example-jp"><ruby>日本<rt>にほん</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。</div><div class="example-kr">일본 요리를 좋아합니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w85" data-word="嫌い" data-meaning="싫어하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>嫌<rt>きら</rt></ruby>い</div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w85" onclick="toggleFav(event, 'w85')">☆</span></div><div class="word-meaning">싫어하다</div><div class="example"><div class="example-jp"><ruby>辛<rt>から</rt></ruby>いものが<ruby>嫌<rt>きら</rt></ruby>いです。</div><div class="example-kr">매운 것을 싫어합니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w86" data-word="得意" data-meaning="잘하다, 자신 있다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>得意<rt>とくい</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w86" onclick="toggleFav(event, 'w86')">☆</span></div><div class="word-meaning">잘하다, 자신 있다</div><div class="example"><div class="example-jp"><ruby>日本語<rt>にほんご</rt></ruby>は<ruby>得意<rt>とくい</rt></ruby>じゃないです。</div><div class="example-kr">일본어는 자신 없습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w87" data-word="苦手" data-meaning="잘 못하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>苦手<rt>にがて</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w87" onclick="toggleFav(event, 'w87')">☆</span></div><div class="word-meaning">잘 못하다</div><div class="example"><div class="example-jp"><ruby>辛<rt>から</rt></ruby>いものは<ruby>苦手<rt>にがて</rt></ruby>です。</div><div class="example-kr">매운 것은 잘 못 먹습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w88" data-word="有名" data-meaning="유명하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>有名<rt>ゆうめい</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w88" onclick="toggleFav(event, 'w88')">☆</span></div><div class="word-meaning">유명하다</div><div class="example"><div class="example-jp"><ruby>有名<rt>ゆうめい</rt></ruby>な<ruby>観光地<rt>かんこうち</rt></ruby>はどこですか？</div><div class="example-kr">유명한 관광지는 어디입니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w89" data-word="親切" data-meaning="친절하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>親切<rt>しんせつ</rt></ruby></div><span class="word-pos">な형용사</span><span class="fav-star" data-id="w89" onclick="toggleFav(event, 'w89')">☆</span></div><div class="word-meaning">친절하다</div><div class="example"><div class="example-jp">とても<ruby>親切<rt>しんせつ</rt></ruby>な<ruby>店員<rt>てんいん</rt></ruby>さんですね。</div><div class="example-kr">매우 친절한 점원이네요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+</div>
+
+<!-- う동사 탭 -->
+<div id="uverb" class="tab-content">
+  <div class="rule-box">
+    <h3>📌 う동사 활용 규칙</h3>
+    <div class="rule-item">
+      기본형이 う단（う·く·ぐ·す·つ·ぬ·ぶ·む·る）으로 끝납니다.<br>
+      활용할 때 어미 행이 바뀝니다.<br><br>
+      <span class="form">ます형 (정중체): う단 → い단 + ます</span><br>
+      書く→書きます、飲む→飲みます、話す→話します<br><br>
+      <span class="form">て형 (연결·요청): 어미에 따라 다름</span><br>
+      · く→いて、ぐ→いで　예) 書く→書いて、急ぐ→急いで<br>
+      · す→して　예) 話す→話して<br>
+      · つ·う·る→って　예) 買う→買って、帰る→帰って<br>
+      · ぬ·ぶ·む→んで　예) 飲む→飲んで<br>
+      ⚠️ 예외: 行く→行って（いいて가 아님）<br><br>
+      <span class="form">ない형 (부정): う단 → あ단 + ない</span><br>
+      書く→書かない、飲む→飲まない、話す→話さない<br>
+      ⚠️ う로 끝나는 동사: う→わ+ない　예) 買う→買わない<br><br>
+      <span class="form">た형 (과거): て형의 て→た、で→だ</span><br>
+      書いた、飲んだ、話した、買った
+    </div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🚶 이동</span><div class="group-line"></div><span class="group-count">6개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w90" data-word="行く" data-meaning="가다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>行<rt>い</rt></ruby>く</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w90" onclick="toggleFav(event, 'w90')">☆</span></div><div class="word-meaning">가다</div><div class="example"><div class="example-jp">どうやって<ruby>行<rt>い</rt></ruby>きますか？</div><div class="example-kr">어떻게 갑니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w91" data-word="帰る" data-meaning="돌아가다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>帰<rt>かえ</rt></ruby>る</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w91" onclick="toggleFav(event, 'w91')">☆</span></div><div class="word-meaning">돌아가다</div><div class="example"><div class="example-jp"><ruby>何時<rt>なんじ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>りますか？</div><div class="example-kr">몇 시에 돌아갑니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w92" data-word="乗る" data-meaning="타다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>乗<rt>の</rt></ruby>る</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w92" onclick="toggleFav(event, 'w92')">☆</span></div><div class="word-meaning">타다</div><div class="example"><div class="example-jp">どこでバスに<ruby>乗<rt>の</rt></ruby>りますか？</div><div class="example-kr">어디서 버스를 탑니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w93" data-word="歩く" data-meaning="걷다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>歩<rt>ある</rt></ruby>く</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w93" onclick="toggleFav(event, 'w93')">☆</span></div><div class="word-meaning">걷다</div><div class="example"><div class="example-jp"><ruby>歩<rt>ある</rt></ruby>いて<ruby>何分<rt>なんぷん</rt></ruby>ですか？</div><div class="example-kr">걸어서 몇 분입니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w94" data-word="曲がる" data-meaning="돌다, 꺾다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>曲<rt>ま</rt></ruby>がる</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w94" onclick="toggleFav(event, 'w94')">☆</span></div><div class="word-meaning">돌다, 꺾다</div><div class="example"><div class="example-jp"><ruby>角<rt>かど</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。</div><div class="example-kr">모퉁이에서 왼쪽으로 꺾어 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w95" data-word="急ぐ" data-meaning="서두르다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>急<rt>いそ</rt></ruby>ぐ</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w95" onclick="toggleFav(event, 'w95')">☆</span></div><div class="word-meaning">서두르다</div><div class="example"><div class="example-jp"><ruby>急<rt>いそ</rt></ruby>いでいます。</div><div class="example-kr">서두르고 있습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🛒 구매·결제</span><div class="group-line"></div><span class="group-count">3개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w96" data-word="買う" data-meaning="사다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>買<rt>か</rt></ruby>う</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w96" onclick="toggleFav(event, 'w96')">☆</span></div><div class="word-meaning">사다</div><div class="example"><div class="example-jp">おみやげを<ruby>買<rt>か</rt></ruby>いたいです。</div><div class="example-kr">기념품을 사고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w97" data-word="払う" data-meaning="지불하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>払<rt>はら</rt></ruby>う</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w97" onclick="toggleFav(event, 'w97')">☆</span></div><div class="word-meaning">지불하다</div><div class="example"><div class="example-jp">カードで<ruby>払<rt>はら</rt></ruby>えますか？</div><div class="example-kr">카드로 지불할 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w98" data-word="もらう" data-meaning="받다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">もらう</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w98" onclick="toggleFav(event, 'w98')">☆</span></div><div class="word-meaning">받다</div><div class="example"><div class="example-jp"><ruby>領収書<rt>りょうしゅうしょ</rt></ruby>をもらえますか？</div><div class="example-kr">영수증을 받을 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🍺 식사·음료</span><div class="group-line"></div><span class="group-count">5개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w99" data-word="飲む" data-meaning="마시다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>飲<rt>の</rt></ruby>む</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w99" onclick="toggleFav(event, 'w99')">☆</span></div><div class="word-meaning">마시다</div><div class="example"><div class="example-jp">お<ruby>水<rt>みず</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みたいです。</div><div class="example-kr">물을 마시고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w133" data-word="作る" data-meaning="만들다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>作<rt>つく</rt></ruby>る</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w133" onclick="toggleFav(event, 'w133')">☆</span></div><div class="word-meaning">만들다</div><div class="example"><div class="example-jp">これはどうやって<ruby>作<rt>つく</rt></ruby>りますか？</div><div class="example-kr">이건 어떻게 만듭니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w134" data-word="頼む" data-meaning="주문하다, 부탁하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>頼<rt>たの</rt></ruby>む</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w134" onclick="toggleFav(event, 'w134')">☆</span></div><div class="word-meaning">주문하다, 부탁하다</div><div class="example"><div class="example-jp">これを<ruby>頼<rt>たの</rt></ruby>んでもいいですか？</div><div class="example-kr">이거 주문해도 될까요?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w135" data-word="運ぶ" data-meaning="나르다, 가져다 주다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>運<rt>はこ</rt></ruby>ぶ</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w135" onclick="toggleFav(event, 'w135')">☆</span></div><div class="word-meaning">나르다, 가져다 주다</div><div class="example"><div class="example-jp">こちらに<ruby>運<rt>はこ</rt></ruby>んでもらえますか？</div><div class="example-kr">이쪽으로 가져다 주실 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w136" data-word="残す" data-meaning="남기다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>残<rt>のこ</rt></ruby>す</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w136" onclick="toggleFav(event, 'w136')">☆</span></div><div class="word-meaning">남기다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>し<ruby>残<rt>のこ</rt></ruby>してもいいですか？</div><div class="example-kr">조금 남겨도 될까요?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🗣️ 의사소통</span><div class="group-line"></div><span class="group-count">5개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w100" data-word="話す" data-meaning="말하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>話<rt>はな</rt></ruby>す</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w100" onclick="toggleFav(event, 'w100')">☆</span></div><div class="word-meaning">말하다</div><div class="example"><div class="example-jp">ゆっくり<ruby>話<rt>はな</rt></ruby>してください。</div><div class="example-kr">천천히 말해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w101" data-word="分かる" data-meaning="알다, 이해하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>分<rt>わ</rt></ruby>かる</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w101" onclick="toggleFav(event, 'w101')">☆</span></div><div class="word-meaning">알다, 이해하다</div><div class="example"><div class="example-jp"><ruby>日本語<rt>にほんご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>し<ruby>分<rt>わ</rt></ruby>かります。</div><div class="example-kr">일본어를 조금 압니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w102" data-word="聞く" data-meaning="듣다, 묻다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>聞<rt>き</rt></ruby>く</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w102" onclick="toggleFav(event, 'w102')">☆</span></div><div class="word-meaning">듣다, 묻다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>し<ruby>聞<rt>き</rt></ruby>いてもいいですか？</div><div class="example-kr">조금 여쭤봐도 될까요?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w103" data-word="書く" data-meaning="쓰다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>書<rt>か</rt></ruby>く</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w103" onclick="toggleFav(event, 'w103')">☆</span></div><div class="word-meaning">쓰다</div><div class="example"><div class="example-jp">ここに<ruby>名前<rt>なまえ</rt></ruby>を<ruby>書<rt>か</rt></ruby>いてください。</div><div class="example-kr">여기에 이름을 써 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w104" data-word="読む" data-meaning="읽다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>読<rt>よ</rt></ruby>む</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w104" onclick="toggleFav(event, 'w104')">☆</span></div><div class="word-meaning">읽다</div><div class="example"><div class="example-jp"><ruby>日本語<rt>にほんご</rt></ruby>が<ruby>読<rt>よ</rt></ruby>めません。</div><div class="example-kr">일본어를 읽지 못합니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🙋 확인·요청</span><div class="group-line"></div><span class="group-count">3개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w105" data-word="ある" data-meaning="있다 (사물)" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">ある</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w105" onclick="toggleFav(event, 'w105')">☆</span></div><div class="word-meaning">있다 (사물)</div><div class="example"><div class="example-jp"><ruby>近<rt>ちか</rt></ruby>くにコンビニはありますか？</div><div class="example-kr">근처에 편의점이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w106" data-word="困る" data-meaning="곤란하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>困<rt>こま</rt></ruby>る</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w106" onclick="toggleFav(event, 'w106')">☆</span></div><div class="word-meaning">곤란하다</div><div class="example"><div class="example-jp"><ruby>少<rt>すこ</rt></ruby>し<ruby>困<rt>こま</rt></ruby>っています。</div><div class="example-kr">조금 곤란한 상황입니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w107" data-word="手伝う" data-meaning="돕다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>手伝<rt>てつだ</rt></ruby>う</div><span class="word-pos">う동사</span><span class="fav-star" data-id="w107" onclick="toggleFav(event, 'w107')">☆</span></div><div class="word-meaning">돕다</div><div class="example"><div class="example-jp"><ruby>手伝<rt>てつだ</rt></ruby>ってもらえますか？</div><div class="example-kr">도와주실 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+</div>
+
+<!-- る동사 탭 -->
+<div id="ruverb" class="tab-content">
+  <div class="rule-box">
+    <h3>📌 る동사 활용 규칙</h3>
+    <div class="rule-item">
+      기본형이 る로 끝나고, る 앞 글자가 <span class="form">い단 또는 え단</span>인 동사입니다.<br>
+      활용 시 る만 떼고 뒤에 붙이면 됩니다. う동사보다 규칙이 단순합니다.<br><br>
+      <span class="form">활용표 (食べる 기준)</span><br>
+      · ます형: <span class="form">る 떼고 + ます</span>　食べる→食べます（먹습니다）<br>
+      · て형: <span class="form">る 떼고 + て</span>　食べる→食べて（먹고·먹어서）<br>
+      · ない형: <span class="form">る 떼고 + ない</span>　食べる→食べない（먹지 않다）<br>
+      · た형: <span class="form">る 떼고 + た</span>　食べる→食べた（먹었다）<br>
+      · ます형 과거: <span class="form">ます → ました</span>　食べました（먹었습니다）<br><br>
+      ⚠️ る로 끝나지만 <span class="form">う동사인 예외</span>가 있습니다:<br>
+      帰る（かえる·돌아가다）、切る（きる·자르다）、入る（はいる·들어가다）、走る（はしる·달리다）、知る（しる·알다）<br>
+      → る 앞이 い단·え단인데도 う동사로 활용하므로 따로 암기해야 합니다. (예: 帰る→帰ります、帰って)<br>
+      참고: 乗る·取る처럼 る 앞이 あ·う·お단이면 예외 없이 う동사입니다.
+    </div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🚶 이동·행동</span><div class="group-line"></div><span class="group-count">4개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w108" data-word="出る" data-meaning="나가다, 출발하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>出<rt>で</rt></ruby>る</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w108" onclick="toggleFav(event, 'w108')">☆</span></div><div class="word-meaning">나가다, 출발하다</div><div class="example"><div class="example-jp"><ruby>何時<rt>なんじ</rt></ruby>に<ruby>出<rt>で</rt></ruby>ますか？</div><div class="example-kr">몇 시에 출발합니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w109" data-word="起きる" data-meaning="일어나다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>起<rt>お</rt></ruby>きる</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w109" onclick="toggleFav(event, 'w109')">☆</span></div><div class="word-meaning">일어나다</div><div class="example"><div class="example-jp"><ruby>何時<rt>なんじ</rt></ruby>に<ruby>起<rt>お</rt></ruby>きますか？</div><div class="example-kr">몇 시에 일어납니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w110" data-word="寝る" data-meaning="자다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>寝<rt>ね</rt></ruby>る</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w110" onclick="toggleFav(event, 'w110')">☆</span></div><div class="word-meaning">자다</div><div class="example"><div class="example-jp"><ruby>早<rt>はや</rt></ruby>く<ruby>寝<rt>ね</rt></ruby>たいです。</div><div class="example-kr">일찍 자고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w111" data-word="乗り換える" data-meaning="환승하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>える</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w111" onclick="toggleFav(event, 'w111')">☆</span></div><div class="word-meaning">환승하다</div><div class="example"><div class="example-jp">どこで<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えますか？</div><div class="example-kr">어디서 환승합니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🍽️ 식사·쇼핑</span><div class="group-line"></div><span class="group-count">3개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w112" data-word="食べる" data-meaning="먹다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>食<rt>た</rt></ruby>べる</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w112" onclick="toggleFav(event, 'w112')">☆</span></div><div class="word-meaning">먹다</div><div class="example"><div class="example-jp">ラーメンを<ruby>食<rt>た</rt></ruby>べたいです。</div><div class="example-kr">라멘을 먹고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w113" data-word="見る" data-meaning="보다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>見<rt>み</rt></ruby>る</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w113" onclick="toggleFav(event, 'w113')">☆</span></div><div class="word-meaning">보다</div><div class="example"><div class="example-jp">メニューを<ruby>見<rt>み</rt></ruby>てもいいですか？</div><div class="example-kr">메뉴를 봐도 될까요?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w114" data-word="調べる" data-meaning="찾아보다, 조사하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>調<rt>しら</rt></ruby>べる</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w114" onclick="toggleFav(event, 'w114')">☆</span></div><div class="word-meaning">찾아보다, 조사하다</div><div class="example"><div class="example-jp">ネットで<ruby>調<rt>しら</rt></ruby>べてください。</div><div class="example-kr">인터넷으로 찾아봐 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🗣️ 의사소통</span><div class="group-line"></div><span class="group-count">3개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w115" data-word="教える" data-meaning="알려 주다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>教<rt>おし</rt></ruby>える</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w115" onclick="toggleFav(event, 'w115')">☆</span></div><div class="word-meaning">알려 주다</div><div class="example"><div class="example-jp"><ruby>道<rt>みち</rt></ruby>を<ruby>教<rt>おし</rt></ruby>えてください。</div><div class="example-kr">길을 알려 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w116" data-word="伝える" data-meaning="전달하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>伝<rt>つた</rt></ruby>える</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w116" onclick="toggleFav(event, 'w116')">☆</span></div><div class="word-meaning">전달하다</div><div class="example"><div class="example-jp">これを<ruby>伝<rt>つた</rt></ruby>えてもらえますか？</div><div class="example-kr">이것을 전달해 주실 수 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w117" data-word="答える" data-meaning="대답하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>答<rt>こた</rt></ruby>える</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w117" onclick="toggleFav(event, 'w117')">☆</span></div><div class="word-meaning">대답하다</div><div class="example"><div class="example-jp"><ruby>質問<rt>しつもん</rt></ruby>に<ruby>答<rt>こた</rt></ruby>えてください。</div><div class="example-kr">질문에 답해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🔑 확인·기타</span><div class="group-line"></div><span class="group-count">4개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w118" data-word="いる" data-meaning="있다 (사람·동물)" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp">いる</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w118" onclick="toggleFav(event, 'w118')">☆</span></div><div class="word-meaning">있다 (사람·동물)</div><div class="example"><div class="example-jp">スタッフはいますか？</div><div class="example-kr">직원이 있습니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w119" data-word="開ける" data-meaning="열다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>開<rt>あ</rt></ruby>ける</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w119" onclick="toggleFav(event, 'w119')">☆</span></div><div class="word-meaning">열다</div><div class="example"><div class="example-jp"><ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けてもいいですか？</div><div class="example-kr">창문을 열어도 됩니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w120" data-word="閉める" data-meaning="닫다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>閉<rt>し</rt></ruby>める</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w120" onclick="toggleFav(event, 'w120')">☆</span></div><div class="word-meaning">닫다</div><div class="example"><div class="example-jp">ドアを<ruby>閉<rt>し</rt></ruby>めてください。</div><div class="example-kr">문을 닫아 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w121" data-word="忘れる" data-meaning="잊다, 두고 오다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>忘<rt>わす</rt></ruby>れる</div><span class="word-pos">る동사</span><span class="fav-star" data-id="w121" onclick="toggleFav(event, 'w121')">☆</span></div><div class="word-meaning">잊다, 두고 오다</div><div class="example"><div class="example-jp"><ruby>部屋<rt>へや</rt></ruby>に<ruby>忘<rt>わす</rt></ruby>れ<ruby>物<rt>もの</rt></ruby>をしました。</div><div class="example-kr">방에 물건을 두고 왔습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+</div>
+
+<!-- 불규칙동사 탭 -->
+<div id="irrverb" class="tab-content">
+  <div class="rule-box">
+    <h3>📌 불규칙동사 활용 규칙</h3>
+    <div class="rule-item">
+      일본어 불규칙동사는 딱 <span class="form">2개</span>뿐입니다. 통째로 외워야 합니다.<br><br>
+      <span class="form">する（하다）</span><br>
+      · ます형: <span class="form">します</span>　· て형: <span class="form">して</span><br>
+      · ない형: <span class="form">しない</span>　· た형: <span class="form">した</span><br>
+      · ます형 과거: <span class="form">しました</span><br><br>
+      <span class="form">来る・くる（오다）</span><br>
+      · ます형: <span class="form">きます</span>　· て형: <span class="form">きて</span><br>
+      · ない형: <span class="form">こない</span>　· た형: <span class="form">きた</span><br>
+      · ます형 과거: <span class="form">きました</span><br><br>
+      💡 <span class="form">명사 + する</span> 패턴이 매우 많습니다.<br>
+      한자어 명사 뒤에 する를 붙이면 동사가 됩니다.<br>
+      예) 予約（예약）→ <span class="form">予約する</span>（예약하다）<br>
+      　　電話（전화）→ <span class="form">電話する</span>（전화하다）<br>
+      　　確認（확인）→ <span class="form">確認する</span>（확인하다）<br>
+      모두 する 활용 규칙을 그대로 적용합니다.
+    </div>
+  </div>
+
+  <div class="group-header"><span class="group-label">⚡ する계열</span><div class="group-line"></div><span class="group-count">9개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w122" data-word="予約する" data-meaning="예약하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>予約<rt>よやく</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w122" onclick="toggleFav(event, 'w122')">☆</span></div><div class="word-meaning">예약하다</div><div class="example"><div class="example-jp">ホテルを<ruby>予約<rt>よやく</rt></ruby>したいです。</div><div class="example-kr">호텔을 예약하고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w123" data-word="確認する" data-meaning="확인하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>確認<rt>かくにん</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w123" onclick="toggleFav(event, 'w123')">☆</span></div><div class="word-meaning">확인하다</div><div class="example"><div class="example-jp"><ruby>予約<rt>よやく</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>してください。</div><div class="example-kr">예약을 확인해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w124" data-word="案内する" data-meaning="안내하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>案内<rt>あんない</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w124" onclick="toggleFav(event, 'w124')">☆</span></div><div class="word-meaning">안내하다</div><div class="example"><div class="example-jp"><ruby>駅<rt>えき</rt></ruby>まで<ruby>案内<rt>あんない</rt></ruby>してください。</div><div class="example-kr">역까지 안내해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w125" data-word="説明する" data-meaning="설명하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>説明<rt>せつめい</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w125" onclick="toggleFav(event, 'w125')">☆</span></div><div class="word-meaning">설명하다</div><div class="example"><div class="example-jp">もう<ruby>一度<rt>いちど</rt></ruby><ruby>説明<rt>せつめい</rt></ruby>してください。</div><div class="example-kr">한 번 더 설명해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w126" data-word="連絡する" data-meaning="연락하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>連絡<rt>れんらく</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w126" onclick="toggleFav(event, 'w126')">☆</span></div><div class="word-meaning">연락하다</div><div class="example"><div class="example-jp">あとで<ruby>連絡<rt>れんらく</rt></ruby>します。</div><div class="example-kr">나중에 연락하겠습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w127" data-word="電話する" data-meaning="전화하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>電話<rt>でんわ</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w127" onclick="toggleFav(event, 'w127')">☆</span></div><div class="word-meaning">전화하다</div><div class="example"><div class="example-jp">フロントに<ruby>電話<rt>でんわ</rt></ruby>してください。</div><div class="example-kr">프런트에 전화해 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w128" data-word="散歩する" data-meaning="산책하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>散歩<rt>さんぽ</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w128" onclick="toggleFav(event, 'w128')">☆</span></div><div class="word-meaning">산책하다</div><div class="example"><div class="example-jp"><ruby>近<rt>ちか</rt></ruby>くを<ruby>散歩<rt>さんぽ</rt></ruby>したいです。</div><div class="example-kr">근처를 산책하고 싶습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w129" data-word="用意する" data-meaning="준비하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>用意<rt>ようい</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w129" onclick="toggleFav(event, 'w129')">☆</span></div><div class="word-meaning">준비하다</div><div class="example"><div class="example-jp"><ruby>荷物<rt>にもつ</rt></ruby>を<ruby>用意<rt>ようい</rt></ruby>しました。</div><div class="example-kr">짐을 준비했습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w130" data-word="紛失する" data-meaning="분실하다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>紛失<rt>ふんしつ</rt></ruby>する</div><span class="word-pos">불규칙(する)</span><span class="fav-star" data-id="w130" onclick="toggleFav(event, 'w130')">☆</span></div><div class="word-meaning">분실하다</div><div class="example"><div class="example-jp">パスポートを<ruby>紛失<rt>ふんしつ</rt></ruby>しました。</div><div class="example-kr">여권을 분실했습니다.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+
+  <div class="group-header"><span class="group-label">🚶 くる계열</span><div class="group-line"></div><span class="group-count">2개</span></div>
+  <div class="word-list">
+    <div class="word-card" id="w131" data-word="来る" data-meaning="오다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>来<rt>く</rt></ruby>る</div><span class="word-pos">불규칙(くる)</span><span class="fav-star" data-id="w131" onclick="toggleFav(event, 'w131')">☆</span></div><div class="word-meaning">오다</div><div class="example"><div class="example-jp">バスはいつ<ruby>来<rt>き</rt></ruby>ますか？</div><div class="example-kr">버스는 언제 옵니까?</div><div class="reveal-hint">탭하여 보기</div></div></div>
+    <div class="word-card" id="w132" data-word="持ってくる" data-meaning="가져오다" onclick="toggleReveal(event, this)"><div class="word-top"><div class="word-jp"><ruby>持<rt>も</rt></ruby>ってくる</div><span class="word-pos">불규칙(くる)</span><span class="fav-star" data-id="w132" onclick="toggleFav(event, 'w132')">☆</span></div><div class="word-meaning">가져오다</div><div class="example"><div class="example-jp">タオルを<ruby>持<rt>も</rt></ruby>ってきてください。</div><div class="example-kr">수건을 가져다 주세요.</div><div class="reveal-hint">탭하여 보기</div></div></div>
+  </div>
+</div>
+
+<script>
+  // ===== 전체 단어 데이터 수집 (검색용) =====
+  let ALL_WORDS = [];
+  function buildWordIndex() {
+    document.querySelectorAll('.word-card').forEach(card => {
+      const tab = card.closest('.tab-content').id;
+      ALL_WORDS.push({
+        id: card.id,
+        word: card.dataset.word,
+        meaning: card.dataset.meaning,
+        tab: tab,
+        el: card
+      });
+    });
+  }
+
+  // ===== 탭별 카운트 표시 =====
+  function updateTabCounts() {
+    const tabs = ['noun','iadj','naadj','uverb','ruverb','irrverb'];
+    tabs.forEach(tab => {
+      const count = document.querySelectorAll('#' + tab + ' .word-card').length;
+      const span = document.querySelector('.tcount[data-tab="' + tab + '"]');
+      if (span) span.textContent = '(' + count + ')';
+    });
+    updateActiveTabTotal();
+  }
+
+  function updateActiveTabTotal() {
+    const activeTab = document.querySelector('.tab-content.active');
+    if (!activeTab) return;
+    const visibleCards = activeTab.querySelectorAll('.word-card:not(.fav-hidden)').length;
+    const totalCards = activeTab.querySelectorAll('.word-card').length;
+    const el = document.getElementById('tabTotalCount');
+    if (favFilterActive) {
+      el.textContent = '⭐ ' + visibleCards + '개';
+    } else {
+      el.textContent = '총 ' + totalCards + '개';
+    }
+  }
+
+  // ===== 탭 전환 =====
+  function showTab(id, btn) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo(0, 0);
+    applyFavFilterToActiveTab();
+    updateActiveTabTotal();
+  }
+
+  // ===== 검색 기능 =====
+  function handleSearch(query) {
+    const resultsBox = document.getElementById('searchResults');
+    query = query.trim();
+
+    if (query.length === 0) {
+      resultsBox.classList.remove('active');
+      resultsBox.innerHTML = '';
+      return;
+    }
+
+    const matched = ALL_WORDS.filter(w =>
+      w.word.includes(query) || w.meaning.includes(query)
+    );
+
+    resultsBox.classList.add('active');
+
+    if (matched.length === 0) {
+      resultsBox.innerHTML = '<div class="search-empty">검색 결과가 없습니다.</div>';
+      return;
+    }
+
+    resultsBox.innerHTML = matched.slice(0, 30).map(w => {
+      const cardClone = w.el.cloneNode(true);
+      cardClone.removeAttribute('onclick');
+      return cardClone.outerHTML;
+    }).join('');
+
+    // 검색 결과 카드에도 클릭 이벤트 재바인딩
+    resultsBox.querySelectorAll('.word-card').forEach(card => {
+      card.addEventListener('click', function(e) {
+        toggleReveal(e, this);
+      });
+      const star = card.querySelector('.fav-star');
+      if (star) {
+        star.removeAttribute('onclick');
+        const cardId = star.dataset.id;
+        star.addEventListener('click', function(e) {
+          e.stopPropagation();
+          toggleFav(e, cardId);
+        });
+      }
+    });
+  }
+
+  // ===== 카드 클릭 시 뜻/예문 토글 =====
+  // 가리기 모드에서 카드를 탭하면 해당 카드의 뜻만 보였다/가렸다 합니다.
+  let hideMode = false;
+  function toggleReveal(event, card) {
+    if (!hideMode) return;
+    card.classList.toggle('revealed');
+  }
+  function toggleHideMode() {
+    hideMode = !hideMode;
+    document.getElementById('hideFilterBtn').classList.toggle('active', hideMode);
+    document.querySelectorAll('.word-card').forEach(card => {
+      card.classList.toggle('hidden-mode', hideMode);
+      card.classList.remove('revealed');
+    });
+  }
+
+  // ===== 즐겨찾기 =====
+  function getFavorites() {
+    try {
+      const data = localStorage.getItem('travel_jp_favorites');
+      return data ? JSON.parse(data) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFavorites(favs) {
+    try {
+      localStorage.setItem('travel_jp_favorites', JSON.stringify(favs));
+    } catch (e) {}
+  }
+
+  function toggleFav(event, cardId) {
+    event.stopPropagation();
+    let favs = getFavorites();
+    const idx = favs.indexOf(cardId);
+    if (idx >= 0) {
+      favs.splice(idx, 1);
+    } else {
+      favs.push(cardId);
+    }
+    saveFavorites(favs);
+    syncFavStars(cardId, idx < 0);
+    applyFavFilterToActiveTab();
+    updateActiveTabTotal();
+  }
+
+  function syncFavStars(cardId, isFav) {
+    document.querySelectorAll('.fav-star[data-id="' + cardId + '"]').forEach(star => {
+      star.textContent = isFav ? '★' : '☆';
+      star.classList.toggle('active', isFav);
+    });
+  }
+
+  function initFavStars() {
+    const favs = getFavorites();
+    favs.forEach(id => syncFavStars(id, true));
+  }
+
+  let favFilterActive = false;
+
+  function toggleFavFilter() {
+    favFilterActive = !favFilterActive;
+    const btn = document.getElementById('favFilterBtn');
+    btn.classList.toggle('active', favFilterActive);
+    applyFavFilterToActiveTab();
+    updateActiveTabTotal();
+  }
+
+  function applyFavFilterToActiveTab() {
+    const favs = getFavorites();
+    const activeTab = document.querySelector('.tab-content.active');
+    if (!activeTab) return;
+    activeTab.querySelectorAll('.word-card').forEach(card => {
+      if (favFilterActive && !favs.includes(card.id)) {
+        card.classList.add('fav-hidden');
+      } else {
+        card.classList.remove('fav-hidden');
+      }
+    });
+    // 그룹 헤더도 해당 그룹에 보이는 카드 없으면 숨김 처리
+    activeTab.querySelectorAll('.group-header').forEach(gh => {
+      const list = gh.nextElementSibling;
+      if (!list || !list.classList.contains('word-list')) return;
+      const visible = list.querySelectorAll('.word-card:not(.fav-hidden)').length;
+      gh.style.display = (favFilterActive && visible === 0) ? 'none' : '';
+      list.style.display = (favFilterActive && visible === 0) ? 'none' : '';
+    });
+  }
+
+  // ===== 초기화 =====
+  buildWordIndex();
+  updateTabCounts();
+  initFavStars();
+</script>
+</body>
+</html>

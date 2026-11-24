@@ -2,231 +2,122 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="여행바구니 일본어">
 <meta name="theme-color" content="#0f0e17">
 <title>여행바구니 일본어</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&family=Noto+Serif+JP:wght@700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg:#0f0e17;
-  --surface:#1a1828;
-  --card:#22203a;
-  --card-hover:#2a2848;
-  --accent:#ff6b6b;
-  --accent2:#ffd166;
-  --accent3:#06d6a0;
-  --text:#fffffe;
-  --text-muted:#a7a9be;
-  --border:#2e2b4a;
-  --shadow:0 4px 20px rgba(0,0,0,0.4);
+:root{
+  --bg:#0f0e17; --surface:#1a1828; --card:#22203a; --card-hover:#2a2848;
+  --accent:#ff6b6b; --accent2:#ffd166; --accent3:#06d6a0; --accent4:#66aaff; --accent5:#c39bff;
+  --text:#fffffe; --text-muted:#a7a9be; --border:#2e2b4a;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
 body{
-  background:var(--bg);
-  color:var(--text);
-  font-family:'Noto Sans KR',sans-serif;
-  min-height:100vh;
-  padding-bottom:40px;
+  background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Hiragino Sans","Noto Sans JP",sans-serif;
+  min-height:100vh;padding-bottom:calc(32px + env(safe-area-inset-bottom,0px));
+  line-height:1.5;
 }
 body::before{
-  content:'';
-  position:fixed;top:0;left:0;right:0;
-  height:300px;
+  content:'';position:fixed;top:0;left:0;right:0;height:300px;
   background:radial-gradient(ellipse at 60% 0%,rgba(255,107,107,0.12) 0%,transparent 70%);
   pointer-events:none;z-index:0;
 }
-
-/* ── 헤더 ── */
-header{
-  padding:56px 20px 32px;
-  text-align:center;
-  position:relative;z-index:1;
-}
+header{padding:calc(44px + env(safe-area-inset-top,0px)) 20px 24px;text-align:center;position:relative;z-index:1;}
 .header-badge{
-  display:inline-block;
-  background:rgba(255,107,107,0.15);
-  border:1px solid rgba(255,107,107,0.3);
-  color:var(--accent);
-  font-size:11px;font-weight:700;
-  padding:4px 14px;border-radius:99px;
-  letter-spacing:2px;margin-bottom:14px;
+  display:inline-block;background:rgba(255,107,107,0.15);border:1px solid rgba(255,107,107,0.3);
+  color:var(--accent);font-size:11px;font-weight:700;padding:4px 14px;border-radius:99px;
+  letter-spacing:2px;margin-bottom:12px;
 }
-.header-title{
-  font-family:'Noto Serif JP',serif;
-  font-size:28px;font-weight:700;
-  color:var(--text);
-  letter-spacing:1px;
-  margin-bottom:8px;
-  line-height:1.3;
-}
-.header-sub{
-  font-size:13px;color:var(--text-muted);
-  letter-spacing:.5px;
-}
+.header-title{font-size:26px;font-weight:800;letter-spacing:.5px;margin-bottom:6px;}
+.header-sub{font-size:13px;color:var(--text-muted);}
 
-/* ── 컨테이너 ── */
-.container{
-  max-width:680px;
-  margin:0 auto;
-  padding:0 16px;
-  position:relative;z-index:1;
-}
+.container{max-width:680px;margin:0 auto;padding:0 16px;position:relative;z-index:1;}
 
-/* ── 섹션 ── */
-.section{margin-bottom:36px;}
-.section-header{
-  display:flex;align-items:center;gap:10px;
-  margin-bottom:14px;
-  padding-bottom:10px;
-  border-bottom:1px solid var(--border);
-}
-.section-icon{font-size:20px;}
-.section-title{font-size:15px;font-weight:700;color:var(--text);}
-.section-count{
-  margin-left:auto;
-  font-size:11px;color:var(--text-muted);
-  background:var(--surface);
-  padding:2px 10px;border-radius:99px;
-  border:1px solid var(--border);
-}
-
-/* ── 카드 그리드 ── */
-.card-grid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-}
-.card-grid.single{grid-template-columns:1fr;}
-.card-grid.triple{grid-template-columns:repeat(2,1fr);}
-
-/* ── 링크 카드 ── */
-.link-card{
-  display:block;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:16px;
-  text-decoration:none;
-  color:var(--text);
-  transition:all .2s;
-  position:relative;
-  overflow:hidden;
-  min-height:90px;
-}
-.link-card::before{
-  content:'';
-  position:absolute;top:0;left:0;right:0;
-  height:3px;
-  background:var(--card-accent, var(--accent));
-  opacity:0;
-  transition:opacity .2s;
-}
-.link-card:active{
-  background:var(--card-hover);
-  transform:scale(.97);
-}
-.link-card:active::before{opacity:1;}
-
-.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;}
-.card-icon{font-size:22px;line-height:1;}
-.card-num{
-  font-size:10px;font-weight:700;
-  color:var(--text-muted);
-  background:var(--surface);
-  padding:2px 8px;border-radius:99px;
-  border:1px solid var(--border);
-}
-.card-title{
-  font-size:14px;font-weight:700;
-  color:var(--text);
-  margin-bottom:4px;
-  line-height:1.3;
-}
-.card-sub{
-  font-size:11px;color:var(--text-muted);
-  line-height:1.4;
-}
-.card-meta{
-  display:flex;align-items:center;gap:6px;
-  margin-top:10px;
-}
-.card-badge{
-  font-size:10px;font-weight:700;
-  padding:2px 8px;border-radius:99px;
-}
-.badge-vocab{
-  background:rgba(255,107,107,0.12);
-  color:var(--accent);
-  border:1px solid rgba(255,107,107,0.25);
-}
-.badge-guide{
-  background:rgba(6,214,160,0.12);
-  color:var(--accent3);
-  border:1px solid rgba(6,214,160,0.25);
-}
-.badge-jpop{
-  background:rgba(255,209,102,0.12);
-  color:var(--accent2);
-  border:1px solid rgba(255,209,102,0.25);
-}
-.card-words{font-size:10px;color:var(--text-muted);}
-
-/* N5 카드 accent 색상 */
-.c-n5-01::before{--card-accent:#ff9f7f;}
-.c-n5-02::before{--card-accent:#ffcc66;}
-.c-n5-03::before{--card-accent:#66ccff;}
-.c-n5-04::before{--card-accent:#99dd66;}
-.c-n5-05::before{--card-accent:#ff7799;}
-.c-n5-06::before{--card-accent:#cc88ff;}
-.c-n5-07::before{--card-accent:#ff6666;}
-.c-n5-08::before{--card-accent:#66ddcc;}
-.c-n5-09::before{--card-accent:#ffaa44;}
-.c-n5-10::before{--card-accent:#44aaff;}
-
-/* ── 통계 바 ── */
+/* 통계 */
 .stats-bar{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:16px 18px;
-  margin-bottom:28px;
-  display:flex;
-  gap:24px;
-  flex-wrap:wrap;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:14px 10px;margin-bottom:14px;display:flex;
 }
-.stat-item{text-align:center;flex:1;min-width:60px;}
-.stat-num{font-size:22px;font-weight:700;color:var(--accent);line-height:1;}
+.stat-item{text-align:center;flex:1;}
+.stat-item+.stat-item{border-left:1px solid var(--border);}
+.stat-num{font-size:21px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;}
 .stat-label{font-size:11px;color:var(--text-muted);margin-top:3px;}
 
-/* ── 푸터 ── */
+/* 바로가기 */
+.jump{display:flex;gap:6px;overflow-x:auto;margin-bottom:26px;padding-bottom:2px;scrollbar-width:none;}
+.jump::-webkit-scrollbar{display:none;}
+.jump a{
+  flex:0 0 auto;font-size:12.5px;color:var(--text-muted);text-decoration:none;
+  background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:7px 13px;
+}
+.jump a:active{color:var(--text);background:var(--card-hover);}
+
+/* 섹션 */
+.section{margin-bottom:34px;scroll-margin-top:16px;}
+.section-header{display:flex;align-items:center;gap:10px;margin-bottom:6px;}
+.section-icon{font-size:20px;}
+.section-title{font-size:16px;font-weight:800;}
+.section-count{
+  margin-left:auto;font-size:11px;color:var(--text-muted);background:var(--surface);
+  padding:2px 10px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;
+}
+.section-desc{font-size:12.5px;color:var(--text-muted);margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border);}
+
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+.card-grid.single{grid-template-columns:1fr;}
+
+/* 카드 */
+.link-card{
+  display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:14px;text-decoration:none;color:var(--text);
+  position:relative;overflow:hidden;min-height:96px;transition:transform .15s,background .15s;
+}
+.link-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c,var(--accent));opacity:.85;
+}
+.link-card:active{background:var(--card-hover);transform:scale(.97);}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px;gap:6px;}
+.card-icon{font-size:22px;line-height:1;}
+.card-num{
+  font-size:10px;font-weight:700;color:var(--c,var(--text-muted));
+  background:var(--surface);padding:2px 8px;border-radius:99px;border:1px solid var(--border);white-space:nowrap;
+}
+.card-title{font-size:14.5px;font-weight:700;margin-bottom:3px;line-height:1.3;}
+.card-sub{font-size:11.5px;color:var(--text-muted);line-height:1.45;flex:1;}
+.card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;}
+.tag{
+  font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;
+  color:var(--c,var(--accent));border:1px solid var(--border);background:rgba(255,255,255,0.03);
+}
+.card-words{font-size:10.5px;color:var(--text-muted);}
+
+/* 넓은 카드(한 줄) */
+.single .link-card{min-height:auto;}
+
 footer{
-  text-align:center;
-  padding:32px 20px 16px;
-  font-size:11px;color:var(--text-muted);
-  position:relative;z-index:1;
-  line-height:1.8;
+  text-align:center;padding:16px 20px 8px;font-size:11px;color:var(--text-muted);
+  position:relative;z-index:1;line-height:1.8;
 }
 
-/* ── PWA 설치 배너 (iOS 안내) ── */
+/* iOS 홈 화면 추가 안내 */
 .pwa-banner{
-  background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:12px;
-  padding:14px 16px;
-  margin-bottom:24px;
-  display:flex;gap:12px;align-items:center;
-  font-size:12px;color:var(--text-muted);
-  line-height:1.5;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:12px 14px;margin-bottom:16px;display:flex;gap:12px;align-items:center;
+  font-size:12px;color:var(--text-muted);line-height:1.5;
 }
-.pwa-icon{font-size:24px;flex-shrink:0;}
-.pwa-close{
-  margin-left:auto;flex-shrink:0;
-  background:none;border:none;color:var(--text-muted);
-  font-size:16px;cursor:pointer;padding:4px;
+.pwa-icon{font-size:22px;flex-shrink:0;}
+.pwa-close{margin-left:auto;flex-shrink:0;background:none;border:none;color:var(--text-muted);font-size:18px;cursor:pointer;padding:6px 8px;}
+
+@media (max-width:360px){
+  .card-grid{gap:8px;}
+  .link-card{padding:12px;}
+  .card-title{font-size:13.5px;}
 }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
 </style>
 </head>
 <body>
@@ -234,295 +125,221 @@ footer{
 <header>
   <div class="header-badge">여행바구니 日本語</div>
   <div class="header-title">일본어 공부</div>
-  <div class="header-sub">단어장 · 회화가이드</div>
+  <div class="header-sub">여행 회화 · 단어장 · 문법 · 재미로 익히기</div>
 </header>
 
 <div class="container">
 
-  <!-- 전체 통계 -->
   <div class="stats-bar">
-    <div class="stat-item">
-      <div class="stat-num">12</div>
-      <div class="stat-label">전체 파일</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num" style="color:var(--accent2)">896</div>
-      <div class="stat-label">총 단어·표현</div>
-    </div>
-    <div class="stat-item">
-      <div class="stat-num" style="color:var(--accent3)">95</div>
-      <div class="stat-label">회화 세트</div>
-    </div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--accent)">17</div><div class="stat-label">학습 자료</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--accent2)">1,327</div><div class="stat-label">단어 카드</div></div>
+    <div class="stat-item"><div class="stat-num" style="color:var(--accent3)">60</div><div class="stat-label">회화 문장</div></div>
   </div>
 
-  <!-- ── N5 단어장 ── -->
-  <div class="section">
+  <nav class="jump" aria-label="구역 바로가기">
+    <a href="#travel">🧳 여행 실전</a>
+    <a href="#n5">📚 N5 단어장</a>
+    <a href="#grammar">📖 문법·원리</a>
+    <a href="#fun">🎵 재미로 익히기</a>
+  </nav>
+
+  <!-- ── 1. 여행 실전 ── -->
+  <section class="section" id="travel">
+    <div class="section-header">
+      <div class="section-icon">🧳</div>
+      <div class="section-title">여행 실전</div>
+      <div class="section-count">3개</div>
+    </div>
+    <p class="section-desc">현지에서 바로 꺼내 쓰는 문장·단어·메뉴판</p>
+    <div class="card-grid single">
+
+      <a href="travel_phrases.html" class="link-card" style="--c:var(--accent3)">
+        <div class="card-top"><div class="card-icon">🗾</div><div class="card-num">회화</div></div>
+        <div class="card-title">여행 핵심회화</div>
+        <div class="card-sub">공항·교통 / 식당·카페 / 숙소 / 쇼핑 / 관광지 / 긴급상황 + 숫자·가격·인원 참고표</div>
+        <div class="card-meta"><span class="tag">회화가이드</span><span class="card-words">60문장 · 예상 답변 포함</span></div>
+      </a>
+
+      <a href="travel_words.html" class="link-card" style="--c:#7eb8f7">
+        <div class="card-top"><div class="card-icon">🧾</div><div class="card-num">품사별</div></div>
+        <div class="card-title">여행 단어장</div>
+        <div class="card-sub">명사 · い형용사 · な형용사 · う동사 · る동사 · 불규칙동사 — 품사별 활용 규칙 포함</div>
+        <div class="card-meta"><span class="tag">단어장</span><span class="card-words">136개 · 즐겨찾기 · 뜻 가리기</span></div>
+      </a>
+
+      <a href="restaurant_menu.html" class="link-card" style="--c:#ff9944">
+        <div class="card-top"><div class="card-icon">🍱</div><div class="card-num">메뉴판</div></div>
+        <div class="card-title">식당 메뉴판 가이드</div>
+        <div class="card-sub">이자카야·스시·라멘·규동·야키니쿠 등 식당 13종의 메뉴판 구성과 대표 메뉴 어휘, 한자 풀이</div>
+        <div class="card-meta"><span class="tag">가이드</span><span class="card-words">식당 13종</span></div>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── 2. N5 단어장 ── -->
+  <section class="section" id="n5">
     <div class="section-header">
       <div class="section-icon">📚</div>
       <div class="section-title">N5 단어장</div>
-      <div class="section-count">661개</div>
+      <div class="section-count">659개</div>
     </div>
+    <p class="section-desc">주제별 플래시카드 · 복습 · 퀴즈. 여러 주제에 걸치는 단어는 해당 단어장마다 들어 있습니다.</p>
     <div class="card-grid">
 
-      <a href="n5_01_기초인사.html" class="link-card c-n5-01">
-        <div class="card-top">
-          <div class="card-icon">👋</div>
-          <div class="card-num">01</div>
-        </div>
+      <a href="n5_01.html" class="link-card" style="--c:#ff9f7f">
+        <div class="card-top"><div class="card-icon">👋</div><div class="card-num">01</div></div>
         <div class="card-title">기초 인사</div>
         <div class="card-sub">인사·대명사<br>감탄사·접속사</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">62개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">61개</span></div>
       </a>
 
-      <a href="n5_02_사람가족.html" class="link-card c-n5-02">
-        <div class="card-top">
-          <div class="card-icon">👨‍👩‍👧</div>
-          <div class="card-num">02</div>
-        </div>
+      <a href="n5_02.html" class="link-card" style="--c:#ffcc66">
+        <div class="card-top"><div class="card-icon">👨‍👩‍👧</div><div class="card-num">02</div></div>
         <div class="card-title">사람·가족</div>
-        <div class="card-sub">가족·직업<br>신체</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">60개</span>
-        </div>
+        <div class="card-sub">가족·관계<br>직업·일터·신체</div>
+        <div class="card-meta"><span class="card-words">60개</span></div>
       </a>
 
-      <a href="n5_03_시간날짜.html" class="link-card c-n5-03">
-        <div class="card-top">
-          <div class="card-icon">🕐</div>
-          <div class="card-num">03</div>
-        </div>
+      <a href="n5_03.html" class="link-card" style="--c:#66ccff">
+        <div class="card-top"><div class="card-icon">🕐</div><div class="card-num">03</div></div>
         <div class="card-title">시간·날짜</div>
         <div class="card-sub">숫자·시간<br>날짜·요일</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">71개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">71개</span></div>
       </a>
 
-      <a href="n5_04_장소교통.html" class="link-card c-n5-04">
-        <div class="card-top">
-          <div class="card-icon">🚃</div>
-          <div class="card-num">04</div>
-        </div>
+      <a href="n5_04.html" class="link-card" style="--c:#99dd66">
+        <div class="card-top"><div class="card-icon">🚃</div><div class="card-num">04</div></div>
         <div class="card-title">장소·교통</div>
         <div class="card-sub">장소·건물<br>교통·방향</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">71개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">71개</span></div>
       </a>
 
-      <a href="n5_05_음식식사.html" class="link-card c-n5-05">
-        <div class="card-top">
-          <div class="card-icon">🍜</div>
-          <div class="card-num">05</div>
-        </div>
+      <a href="n5_05.html" class="link-card" style="--c:#ff7799">
+        <div class="card-top"><div class="card-icon">🍜</div><div class="card-num">05</div></div>
         <div class="card-title">음식·식사</div>
         <div class="card-sub">음식·음료<br>식사·맛</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">65개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">65개</span></div>
       </a>
 
-      <a href="n5_06_물건쇼핑.html" class="link-card c-n5-06">
-        <div class="card-top">
-          <div class="card-icon">🛍️</div>
-          <div class="card-num">06</div>
-        </div>
+      <a href="n5_06.html" class="link-card" style="--c:#cc88ff">
+        <div class="card-top"><div class="card-icon">🛍️</div><div class="card-num">06</div></div>
         <div class="card-title">물건·쇼핑</div>
-        <div class="card-sub">가구·가전<br>의류·쇼핑</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">65개</span>
-        </div>
+        <div class="card-sub">가구·가전<br>소지품·쇼핑</div>
+        <div class="card-meta"><span class="card-words">64개</span></div>
       </a>
 
-      <a href="n5_07_신체건강.html" class="link-card c-n5-07">
-        <div class="card-top">
-          <div class="card-icon">🏥</div>
-          <div class="card-num">07</div>
-        </div>
+      <a href="n5_07.html" class="link-card" style="--c:#ff6666">
+        <div class="card-top"><div class="card-icon">🏥</div><div class="card-num">07</div></div>
         <div class="card-title">신체·건강</div>
         <div class="card-sub">신체·증상<br>병원·건강</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">60개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">60개</span></div>
       </a>
 
-      <a href="n5_08_날씨자연.html" class="link-card c-n5-08">
-        <div class="card-top">
-          <div class="card-icon">🌤️</div>
-          <div class="card-num">08</div>
-        </div>
+      <a href="n5_08.html" class="link-card" style="--c:#66ddcc">
+        <div class="card-top"><div class="card-icon">🌤️</div><div class="card-num">08</div></div>
         <div class="card-title">날씨·자연</div>
         <div class="card-sub">날씨·자연<br>계절</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">52개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">52개</span></div>
       </a>
 
-      <a href="n5_09_동사모음.html" class="link-card c-n5-09">
-        <div class="card-top">
-          <div class="card-icon">🏃</div>
-          <div class="card-num">09</div>
-        </div>
+      <a href="n5_09.html" class="link-card" style="--c:#ffaa44">
+        <div class="card-top"><div class="card-icon">🏃</div><div class="card-num">09</div></div>
         <div class="card-title">동사 모음</div>
         <div class="card-sub">이동·일상<br>감정·주고받기</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">80개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">80개</span></div>
       </a>
 
-      <a href="n5_10_형용사부사.html" class="link-card c-n5-10">
-        <div class="card-top">
-          <div class="card-icon">✨</div>
-          <div class="card-num">10</div>
-        </div>
+      <a href="n5_10.html" class="link-card" style="--c:#44aaff">
+        <div class="card-top"><div class="card-icon">✨</div><div class="card-num">10</div></div>
         <div class="card-title">형용사·부사</div>
         <div class="card-sub">い·な형용사<br>부사·조수사</div>
-        <div class="card-meta">
-          <span class="card-badge badge-vocab">단어장</span>
-          <span class="card-words">75개</span>
-        </div>
+        <div class="card-meta"><span class="card-words">75개</span></div>
       </a>
 
     </div>
-  </div>
+  </section>
 
-  <!-- ── 특별 단어장 ── -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-icon">🎵</div>
-      <div class="section-title">특별 단어장</div>
-      <div class="section-count">235개+</div>
-    </div>
-    <div class="card-grid">
-
-      <a href="jpop_단어장.html" class="link-card" style="--card-accent:var(--accent2);">
-        <div class="card-top">
-          <div class="card-icon">🎶</div>
-          <div class="card-num" style="background:rgba(255,209,102,0.1);border-color:rgba(255,209,102,0.2);color:var(--accent2);">J-POP</div>
-        </div>
-        <div class="card-title">J-POP 가사 단어장</div>
-        <div class="card-sub">인기 J-POP 가사에 등장하는 명사·동사·형용사·표현 모음</div>
-        <div class="card-meta">
-          <span class="card-badge badge-jpop">단어장</span>
-          <span class="card-words">235개</span>
-        </div>
-      </a>
-
-      <a href="일본어문법_형용사동사.html" class="link-card" style="--card-accent:#aa88ff;">
-        <div class="card-top">
-          <div class="card-icon">📝</div>
-          <div class="card-num" style="background:rgba(170,136,255,0.1);border-color:rgba(170,136,255,0.2);color:#aa88ff;">활용</div>
-        </div>
-        <div class="card-title">형용사·동사 단어장</div>
-        <div class="card-sub">명사·い형용사·な형용사<br>う동사·る동사·불규칙동사</div>
-        <div class="card-meta">
-          <span class="card-badge" style="background:rgba(170,136,255,0.12);color:#aa88ff;border:1px solid rgba(170,136,255,0.25);">단어장</span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-
-  <!-- ── 여행 ── -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-icon">✈️</div>
-      <div class="section-title">여행 일본어</div>
-      <div class="section-count">95세트+</div>
-    </div>
-    <div class="card-grid">
-
-      <a href="guide_travel_여행회화.html" class="link-card" style="--card-accent:var(--accent3);">
-        <div class="card-top">
-          <div class="card-icon">🗾</div>
-          <div class="card-num" style="background:rgba(6,214,160,0.1);border-color:rgba(6,214,160,0.2);color:var(--accent3);">가이드</div>
-        </div>
-        <div class="card-title">여행 회화가이드</div>
-        <div class="card-sub">공항·교통 / 식당·카페<br>숙소 / 쇼핑 / 관광지 / 긴급</div>
-        <div class="card-meta">
-          <span class="card-badge badge-guide">회화가이드</span>
-          <span class="card-words">95 세트</span>
-        </div>
-      </a>
-
-      <a href="일본어공부_일본식당메뉴판.html" class="link-card" style="--card-accent:#ff9944;">
-        <div class="card-top">
-          <div class="card-icon">🍱</div>
-          <div class="card-num" style="background:rgba(255,153,68,0.1);border-color:rgba(255,153,68,0.2);color:#ff9944;">메뉴</div>
-        </div>
-        <div class="card-title">식당 메뉴판 가이드</div>
-        <div class="card-sub">일본 식당 메뉴판<br>읽는 법 완전 정리</div>
-        <div class="card-meta">
-          <span class="card-badge" style="background:rgba(255,153,68,0.12);color:#ff9944;border:1px solid rgba(255,153,68,0.25);">가이드</span>
-        </div>
-      </a>
-
-    </div>
-  </div>
-
-  <!-- ── 문법 참고서 ── -->
-  <div class="section">
+  <!-- ── 3. 문법·원리 ── -->
+  <section class="section" id="grammar">
     <div class="section-header">
       <div class="section-icon">📖</div>
-      <div class="section-title">문법 참고서</div>
-      <div class="section-count">1개</div>
+      <div class="section-title">문법·원리</div>
+      <div class="section-count">2개</div>
     </div>
+    <p class="section-desc">문장을 만드는 규칙과, 한국어를 디딤돌로 쓰는 법</p>
     <div class="card-grid single">
 
-      <a href="일본어문법_기본형태.html" class="link-card" style="--card-accent:#66aaff;min-height:auto;">
-        <div class="card-top">
-          <div class="card-icon">📐</div>
-          <div class="card-num" style="background:rgba(102,170,255,0.1);border-color:rgba(102,170,255,0.2);color:#66aaff;">문법</div>
-        </div>
+      <a href="grammar.html" class="link-card" style="--c:var(--accent4)">
+        <div class="card-top"><div class="card-icon">📐</div><div class="card-num">참고서</div></div>
         <div class="card-title">일본어 문법 참고서</div>
-        <div class="card-sub">조사 비교 / 동사 그룹·활용 / 부정 표현 / こそあど / 접속사 / 의문 표현 / 오노마토페</div>
-        <div class="card-meta">
-          <span class="card-badge" style="background:rgba(102,170,255,0.12);color:#66aaff;border:1px solid rgba(102,170,255,0.25);">참고서</span>
-        </div>
+        <div class="card-sub">조사 · 서술어 활용 · 호응 패턴 · 의문사 · 대명사(こそあど) · 접속사 · 오노마토페 · 외래어 — 키워드 검색 지원</div>
+        <div class="card-meta"><span class="tag">문법</span><span class="card-words">8개 탭</span></div>
+      </a>
+
+      <a href="korean_similar.html" class="link-card" style="--c:var(--accent5)">
+        <div class="card-top"><div class="card-icon">🇰🇷</div><div class="card-num">韓日同音</div></div>
+        <div class="card-title">한국어와 발음이 비슷한 일본어</div>
+        <div class="card-sub">같은 한자어 · 받침 변환 규칙 · 여행·생활·표지판 단어 · 뜻이 다른 주의 단어</div>
+        <div class="card-meta"><span class="tag">단어장</span><span class="card-words">297개 · 음성 듣기</span></div>
       </a>
 
     </div>
-  </div>
+  </section>
 
-</div><!-- /container -->
+  <!-- ── 4. 재미로 익히기 ── -->
+  <section class="section" id="fun">
+    <div class="section-header">
+      <div class="section-icon">🎵</div>
+      <div class="section-title">재미로 익히기</div>
+      <div class="section-count">2개</div>
+    </div>
+    <p class="section-desc">노래 가사와 말장난으로 감각 익히기</p>
+    <div class="card-grid">
+
+      <a href="jpop_words.html" class="link-card" style="--c:var(--accent2)">
+        <div class="card-top"><div class="card-icon">🎶</div><div class="card-num">J-POP</div></div>
+        <div class="card-title">J-POP 가사 단어장</div>
+        <div class="card-sub">가사에 자주 나오는 명사·동사·형용사·표현</div>
+        <div class="card-meta"><span class="card-words">235개</span></div>
+      </a>
+
+      <a href="dajare.html" class="link-card" style="--c:#e7a54a">
+        <div class="card-top"><div class="card-icon">😆</div><div class="card-num">駄洒落</div></div>
+        <div class="card-title">다자레 암기장</div>
+        <div class="card-sub">소리가 겹치는 일본어 말장난 · 수수께끼</div>
+        <div class="card-meta"><span class="card-words">120개</span></div>
+      </a>
+
+    </div>
+  </section>
+
+</div>
 
 <footer>
-  여행바구니 일본어 학습 · 단어장 &amp; 회화가이드<br>
-  <span style="opacity:.5;">Powered by 여행바구니</span>
+  여행바구니 일본어 학습<br>
+  학습 기록은 이 기기의 브라우저에 저장됩니다
 </footer>
 
 <script>
-// PWA - 홈 화면 추가 배너 (iOS Safari에서만 표시)
-const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-const isStandalone = window.navigator.standalone;
-const bannerDismissed = localStorage.getItem('pwa_banner_dismissed');
-
-if(isIOS && !isStandalone && !bannerDismissed) {
-  const banner = document.createElement('div');
+// iOS Safari에서만 홈 화면 추가 안내 표시
+(function(){
+  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  var isStandalone = window.navigator.standalone === true;
+  var dismissed = false;
+  try { dismissed = localStorage.getItem('index_pwa_banner_dismissed') === '1'; } catch(e) {}
+  if (!isIOS || isStandalone || dismissed) return;
+  var banner = document.createElement('div');
   banner.className = 'pwa-banner';
-  banner.innerHTML = `
-    <div class="pwa-icon">📲</div>
-    <div>홈 화면에 추가하려면 Safari 하단 <strong>공유 버튼 → 홈 화면에 추가</strong>를 탭하세요.</div>
-    <button class="pwa-close" onclick="dismissBanner()">✕</button>
-  `;
+  banner.innerHTML = '<div class="pwa-icon">📲</div>' +
+    '<div>홈 화면에 추가하려면 Safari 하단 <strong>공유 버튼 → 홈 화면에 추가</strong>를 누르세요.</div>' +
+    '<button class="pwa-close" aria-label="닫기">✕</button>';
+  banner.querySelector('.pwa-close').addEventListener('click', function(){
+    try { localStorage.setItem('index_pwa_banner_dismissed','1'); } catch(e) {}
+    banner.remove();
+  });
   document.querySelector('.container').prepend(banner);
-}
-
-function dismissBanner() {
-  localStorage.setItem('pwa_banner_dismissed','1');
-  document.querySelector('.pwa-banner')?.remove();
-}
+})();
 </script>
 </body>
 </html>

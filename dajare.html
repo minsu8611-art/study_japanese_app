@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>다자레 암기장</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&display=swap">
+<style>
+/* Layout: 좁은 단일 컬럼 학습장. 상단 고정 필터바 → 카드 목록 / 플래시카드. 남색 바탕 + 황토색 도장 */
+:root{
+  --bg:#f5f3ee; --paper:#ffffff; --ink:#1d2340; --sub:#5d6280; --line:#dcd8cc;
+  --indigo:#25307a; --indigo-soft:#e6e8f5; --ochre:#b8741a; --ochre-soft:#f6ead6;
+  --hl:#fde7b8; --hl-ink:#7a4300; --ok:#2f7a4f; --ok-soft:#e1f1e7;
+  --serif:"Noto Serif KR","Noto Serif JP",serif;
+  --sans:"Noto Sans KR","Noto Sans JP",system-ui,sans-serif;
+  --jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12152a; --paper:#1b1f3a; --ink:#ecebf5; --sub:#a4a8c6; --line:#2e3358;
+  --indigo:#a9b3ff; --indigo-soft:#262c55; --ochre:#e7a54a; --ochre-soft:#3a2d18;
+  --hl:#5a3f12; --hl-ink:#ffd895; --ok:#7fd3a0; --ok-soft:#1d3a2a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12152a; --paper:#1b1f3a; --ink:#ecebf5; --sub:#a4a8c6; --line:#2e3358;
+  --indigo:#a9b3ff; --indigo-soft:#262c55; --ochre:#e7a54a; --ochre-soft:#3a2d18;
+  --hl:#5a3f12; --hl-ink:#ffd895; --ok:#7fd3a0; --ok-soft:#1d3a2a; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 60px}
+header.top{display:flex;align-items:flex-start;gap:14px;padding-block:8px 14px}
+.stamp{flex:none;width:56px;height:56px;border:2.5px solid var(--ochre);color:var(--ochre);border-radius:8px;
+  display:grid;place-items:center;font-family:var(--jp);font-weight:700;font-size:15px;line-height:1.1;text-align:center;transform:rotate(-6deg)}
+h1{font-family:var(--serif);font-size:26px;margin:0;text-wrap:balance;color:var(--indigo)}
+.lede{margin:4px 0 0;color:var(--sub);font-size:14px}
+details.guide{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-block:6px 14px}
+details.guide summary{cursor:pointer;font-weight:700;color:var(--indigo)}
+details.guide ul{margin:8px 0 2px;padding-left:18px;display:grid;gap:4px;font-size:14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:10px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--indigo);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--indigo);padding:6px 12px;font:inherit;font-size:14px;font-weight:500;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--indigo);color:var(--paper)}
+.chip{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:4px 11px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--ochre);background:var(--ochre-soft);color:var(--ochre);font-weight:700}
+.chip .n{opacity:.65;font-size:12px;margin-left:3px;font-variant-numeric:tabular-nums}
+input#q{flex:1;min-width:0;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:7px 10px;font:inherit}
+.lab{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.04em;min-width:34px}
+.status{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.prog{height:5px;background:var(--line);border-radius:3px;overflow:hidden;flex:1;min-width:80px}
+.prog i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ochre);outline-offset:2px}
+
+section.group{margin-top:22px}
+section.group>h2{font-family:var(--serif);font-size:19px;margin:0 0 2px;color:var(--indigo);display:flex;gap:8px;align-items:baseline}
+section.group>h2 .cnt{font-family:var(--sans);font-size:13px;color:var(--sub);font-weight:500}
+section.group>p{margin:0 0 10px;color:var(--sub);font-size:13.5px}
+.list{display:grid;gap:8px}
+.item{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;grid-template-columns:1fr auto;gap:4px 10px}
+.item.done{border-color:var(--ok);background:linear-gradient(var(--ok-soft),var(--ok-soft)) left/4px 100% no-repeat,var(--paper)}
+.ja{font-family:var(--jp);font-size:20px;font-weight:700;line-height:1.45;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.ja mark,.kana mark{background:var(--hl);color:var(--hl-ink);border-radius:3px;padding:0 2px}
+.kana{font-family:var(--jp);font-size:13.5px;color:var(--sub);grid-column:1/-1}
+.kr{grid-column:1/-1;font-size:14.5px}
+.kr b{color:var(--indigo);font-weight:700}
+.quiz-q{grid-column:1/-1;font-size:14.5px;font-weight:500}
+.quiz-q .jq{display:block;font-family:var(--jp);font-weight:400;color:var(--sub);font-size:13px}
+.pun{grid-column:1/-1;font-size:13.5px;color:var(--sub);border-top:1px dashed var(--line);padding-top:6px;margin-top:2px}
+.tags{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.tag{font-size:11.5px;border-radius:4px;padding:1px 6px;background:var(--indigo-soft);color:var(--indigo)}
+.tag.std{background:transparent;border:1.5px solid var(--ochre);color:var(--ochre);font-family:var(--jp);font-weight:700}
+.tag.warn{background:var(--ochre-soft);color:var(--ochre)}
+.chk{align-self:start;border:1.5px solid var(--line);background:transparent;color:var(--sub);border-radius:8px;padding:4px 9px;font:inherit;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.chk[aria-pressed="true"]{border-color:var(--ok);color:var(--ok);background:var(--ok-soft);font-weight:700}
+.hide-ans .kr,.hide-ans .pun,.hide-ans .kana{filter:blur(6px);user-select:none;cursor:pointer;transition:filter .15s}
+.hide-ans .item.peek .kr,.hide-ans .item.peek .pun,.hide-ans .item.peek .kana{filter:none}
+.empty{padding:30px 0;text-align:center;color:var(--sub)}
+
+/* 카드 모드 */
+.cardwrap{margin-top:20px;display:grid;gap:12px;justify-items:center}
+.card{width:100%;max-width:520px;min-height:300px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px 20px;
+  display:flex;flex-direction:column;justify-content:center;gap:10px;text-align:center;cursor:pointer;position:relative}
+.card .ja{font-size:28px}
+.card .meta{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+.card .hint{font-size:13px;color:var(--sub)}
+.card .back{display:grid;gap:8px}
+.card .kana,.card .kr,.card .pun{grid-column:auto}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{border:1px solid var(--indigo);background:var(--paper);color:var(--indigo);border-radius:8px;padding:8px 16px;font:inherit;font-weight:500;cursor:pointer}
+.btn.pri{background:var(--indigo);color:var(--paper)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}
+
+details.excl{margin-top:30px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.excl summary{cursor:pointer;font-weight:700;color:var(--sub)}
+.excl-list{display:grid;gap:6px;margin-top:8px;font-size:13.5px}
+.excl-list div{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:10px}
+.excl-list .ja{font-size:14px}
+footer{margin-top:24px;font-size:12.5px;color:var(--sub);display:grid;gap:4px}
+footer a{color:var(--indigo)}
+@media (max-width:480px){.ja{font-size:18px}.card .ja{font-size:24px}h1{font-size:22px}.excl-list div{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;padding:6px 0;margin-bottom:6px;font-size:13px;color:inherit;opacity:.72;text-decoration:none;">← 목록으로</a>
+  <header class="top">
+    <div class="stamp" aria-hidden="true">駄<br>洒落</div>
+    <div>
+      <h1>다자레 암기장</h1>
+      <p class="lede">소리가 같거나 비슷한 말을 겹친 일본어 말장난 <b id="total"></b>개. 표준어 기준, 사투리 제외.</p>
+    </div>
+  </header>
+
+  <details class="guide">
+    <summary>읽는 법 · 표시 안내</summary>
+    <ul>
+      <li><mark style="background:var(--hl);color:var(--hl-ink);padding:0 3px;border-radius:3px">노란 칸</mark>이 겹치는 소리입니다. 히라가나 줄을 보면 같은 소리인지 바로 확인됩니다.</li>
+      <li>は(조사)는 '와', を는 '오'로 읽습니다. '-'는 장음(길게), 작은 っ는 앞 글자 받침처럼 끊어 읽습니다. 예: 吹っ飛んだ = 훗톤다</li>
+      <li><span class="tag std">定番</span> 일본 언론·학습 사이트(마이나비뉴스, JW Web Magazine, 위키피디아) 목록에 실린 정석 다자레입니다. 우선 외울 것.</li>
+      <li>도장이 없는 항목은 개인 블로그·다자레 모음 사이트에서 가져온 것입니다. 말장난은 성립하지만 얼마나 널리 쓰이는지는 근거가 약합니다.</li>
+      <li><span class="tag warn">구어체</span> 사투리는 아니지만 친구끼리 쓰는 편한 말투입니다. 격식 있는 자리에서는 피하는 편이 좋습니다.</li>
+    </ul>
+  </details>
+
+  <div class="bar">
+    <div class="row">
+      <div class="seg" role="group" aria-label="보기 방식">
+        <button id="m-list" aria-pressed="true">목록</button>
+        <button id="m-card" aria-pressed="false">카드 암기</button>
+      </div>
+      <input id="q" type="search" placeholder="일본어·한글로 검색" aria-label="검색">
+    </div>
+    <div class="row" id="types"><span class="lab">유형</span></div>
+    <div class="row" id="themes"><span class="lab">주제</span></div>
+    <div class="row">
+      <span class="lab">보기</span>
+      <button class="chip" id="f-std" aria-pressed="false">定番만</button>
+      <button class="chip" id="f-todo" aria-pressed="false">못 외운 것만</button>
+      <button class="chip" id="f-hide" aria-pressed="false">뜻 가리기</button>
+      <span class="prog" aria-hidden="true"><i id="pbar"></i></span>
+      <span class="status" id="stat"></span>
+    </div>
+  </div>
+
+  <main id="view"></main>
+
+  <details class="excl">
+    <summary>사투리·방언형이라 뺀 항목</summary>
+    <div class="excl-list" id="excl"></div>
+  </details>
+
+  <footer>
+    <div>출처 약어 — M1: <a href="https://news.mynavi.jp/article/20231021-2785969/" target="_blank" rel="noopener">마이나비뉴스 「面白いダジャレ70選」</a> · M2: <a href="https://news.mynavi.jp/article/20230828-2740042/" target="_blank" rel="noopener">마이나비뉴스 「親父ギャグ一覧」</a> · J: <a href="https://jw-webmagazine.com/tips/common-japanese-jokes/" target="_blank" rel="noopener">JW Web Magazine</a> · W: <a href="https://en.wikipedia.org/wiki/Dajare" target="_blank" rel="noopener">Wikipedia 'Dajare'</a></div>
+    <div>K: <a href="https://www.mo-cchi.com/puns/" target="_blank" rel="noopener">mo-cchi.com 「ダジャレ対決」</a> · D: <a href="https://dajareshuu.com/" target="_blank" rel="noopener">ダジャレ集</a> · U: 처음 가져온 목록(웹 출처 미확인) · ※: 오류를 고쳐 만든 문장(출처 없음)</div>
+    <div>외운 표시는 이 기기의 브라우저에만 저장됩니다.</div>
+  </footer>
+</div>
+
+<script>
+/* 데이터: [일본어, 히라가나, 한글발음, 뜻, 겹치는 소리 설명, 출처, 주제]  —  [ ] 안이 겹치는 소리 */
+const TYPES = [
+ {id:"same", name:"완전 동음", desc:"같은 소리가 두 번 나옵니다. 가장 외우기 쉬운 유형."},
+ {id:"near", name:"비슷한 소리", desc:"장음(-)·촉음(っ) 차이나 일부만 겹치는 유형. 차이 나는 부분이 웃음 포인트."},
+ {id:"casual", name:"구어체", desc:"표준어의 편한 말투(~ねぇ, ~っす 등)가 섞인 유형."},
+ {id:"eng", name:"영어 섞기", desc:"영어 단어의 뜻을 알아야 이해되는 유형."},
+ {id:"idiom", name:"관용 한마디", desc:"맞장구처럼 대화 중에 바로 쓰는 굳어진 표현."},
+ {id:"quiz", name:"수수께끼", desc:"문제를 내고 정답이 말장난이 되는 유형(なぞなぞ)."},
+];
+const THEMES = {A:"동물", F:"음식", L:"사람·생활", T:"사물·자연", W:"말·생각"};
+
+const D = {
+same:[
+["[カエル]が[帰る]","[かえる]が[かえる]","카에루가 카에루","개구리가 (집에) 돌아간다","蛙(개구리) = 帰る(돌아가다)","U·M1","A"],
+["[イクラ]は[いくら]？","[いくら]は[いくら]？","이쿠라와 이쿠라?","연어알은 얼마?","イクラ(연어알) = いくら(얼마)","U·K","F"],
+["[アジ]の[味]","[あじ]の[あじ]","아지노 아지","전갱이의 맛","鯵(전갱이) = 味(맛)","U","F"],
+["[イルカ]は[いるか]？","[いるか]は[いるか]？","이루카와 이루카?","돌고래 있어?","イルカ(돌고래) = いるか(있니?)","J·K","A"],
+["[鹿][しか]ない","[しか][しか]ない","시카 시카 나이","사슴밖에 없다","鹿(사슴) = しか(~밖에)","J","A"],
+["[パンダ]の[パンだ]","[ぱんだ]の[ぱんだ]","판다노 판다","판다의 빵이다","パンダ = パンだ(빵이다)","M1·K","A"],
+["[ゾウ]の[像]","[ぞう]の[ぞう]","조-노 조-","코끼리의 동상","象(코끼리) = 像(동상)","M1·K","A"],
+["[アルミ缶]の上に[あるミカン]","[あるみかん]のうえに[あるみかん]","아루미캉노 우에니 아루 미캉","알루미늄 캔 위에 있는 귤","アルミ缶 = ある ミカン(있는 귤)","J·K","F"],
+["[内容]が[ないよう]","[ないよう]が[ないよう]","나이요-가 나이요-","내용이 없는 것 같다","内容(내용) = ないよう(없는 듯)","J","W"],
+["[予想]は[よそう]","[よそう]は[よそう]","요소-와 요소-","예상은 하지 말자","予想(예상) = よそう(그만두자)","M1","W"],
+["[妖怪]に何か[用かい]？","[ようかい]になにか[ようかい]？","요-카이니 나니카 요-카이?","요괴에게 무슨 볼일 있나?","妖怪(요괴) = 用かい(볼일 있나)","M1","W"],
+["[言い訳]って[いいわけ]？","[いいわけ]って[いいわけ]？","이-와켓테 이-와케?","변명해도 되는 거야?","言い訳(변명) = いいわけ(괜찮은 거야?)","M1","W"],
+["[ラクダ]で行くのが[楽だ]","[らくだ]でいくのが[らくだ]","라쿠다데 이쿠노가 라쿠다","낙타로 가는 게 편하다","ラクダ(낙타) = 楽だ(편하다)","M1·K","A"],
+["[テントウ]ムシが[転倒]した","[てんとう]むしが[てんとう]した","텐토-무시가 텐토-시타","무당벌레가 넘어졌다","テントウ(무당벌레) = 転倒(넘어짐)","M1","A"],
+["[庭]には[二羽][ニワ]トリがいる","[にわ]には[にわ][にわ]とりがいる","니와니와 니와 니와토리가 이루","마당에는 닭이 두 마리 있다","庭·には·二羽·ニワトリ 모두 '니와'","M1","A"],
+["宇宙には[空気]がない","うちゅうには[くうき]がない","우추-니와 쿠-키가 나이","우주에는 공기가 없다 (= 먹을 마음이 없다)","空気(공기) = 食う気(먹을 마음). 대화 속에서 쓰는 고급형","W","T"],
+["[アイス]を[愛す]","[あいす]を[あいす]","아이스오 아이스","아이스크림을 사랑해","アイス = 愛す(사랑하다, 문어적)","U·K","F"],
+["[鴨]がいる[かも]","[かも]がいる[かも]","카모가 이루카모","오리가 있을지도","鴨(오리) = かも(~일지도)","K","A"],
+["[サラダ]の[皿だ]","[さらだ]の[さらだ]","사라다노 사라다","샐러드의 접시다","サラダ = 皿だ(접시다)","K","F"],
+["[飴]の[雨]","[あめ]の[あめ]","아메노 아메","사탕 비","飴(사탕) = 雨(비). 글자 소리는 같지만 억양(높낮이)은 다름","K","F"],
+["[紙]の[神]","[かみ]の[かみ]","카미노 카미","종이의 신","紙(종이) = 神(신)","K","T"],
+["[鯉]の[恋]","[こい]の[こい]","코이노 코이","잉어의 사랑","鯉(잉어) = 恋(사랑)","K","A"],
+["[濃い][鯉]","[こい][こい]","코이 코이","진한 색 잉어","濃い(진하다) = 鯉(잉어)","K","A"],
+["[五回]は[誤解]","[ごかい]は[ごかい]","고카이와 고카이","다섯 번은 오해","五回(5회) = 誤解(오해)","K","W"],
+["[四角]の[死角]","[しかく]の[しかく]","시카쿠노 시카쿠","네모의 사각지대","四角(네모) = 死角(사각지대)","K","W"],
+["[担架]の[単価]","[たんか]の[たんか]","탕카노 탕카","들것의 단가","担架(들것) = 単価(단가)","K","T"],
+["[機嫌]の[期限]","[きげん]の[きげん]","키겐노 키겐","기분의 유효기한","機嫌(기분) = 期限(기한)","K","W"],
+["[名刺]の[名士]","[めいし]の[めいし]","메-시노 메-시","명함의 명사(유명인)","名刺(명함) = 名士(명사)","K","L"],
+["[足袋]を履いて[旅]に出る","[たび]をはいて[たび]にでる","타비오 하이테 타비니 데루","버선을 신고 여행을 떠난다","足袋(일본 버선) = 旅(여행)","K","T"],
+["[教科]書を[強化]しよう","[きょうか]しょを[きょうか]しよう","쿄-카쇼오 쿄-카 시요-","교과서를 강화하자","教科(교과) = 強化(강화)","K","T"],
+["[電灯]の[伝統]","[でんとう]の[でんとう]","덴토-노 덴토-","전등의 전통","電灯(전등) = 伝統(전통)","K","T"],
+],
+near:[
+["[桜]が[咲く]","[さく]らが[さく]","사쿠라가 사쿠","벚꽃이 핀다","さく(ら) / さく(피다) — 앞부분만 일치","U","T"],
+["[布団]が[吹っ飛ん]だ","[ふとん]が[ふっとん]だ","후통가 훗톤다","이불이 날아갔다","ふとん / ふっとん (촉음 っ 차이). 가장 유명한 다자레","J·M2·K","T"],
+["[猫]が[寝こ]ろんだ","[ねこ]が[ねこ]ろんだ","네코가 네코론다","고양이가 드러누웠다","ねこ / ねこ(ろんだ)","M1","A"],
+["[猫]が[寝込]んだ","[ねこ]が[ねこ]んだ","네코가 네콘다","고양이가 곯아떨어졌다","ねこ / ねこ(んだ)","J","A"],
+["[アサリ]を[あっさり]食べる","[あさり]を[あっさり]たべる","아사리오 앗사리 타베루","바지락을 가볍게 먹는다","あさり / あっさり (촉음)","J","F"],
+["[チョコ]を[ちょこっ]と食べた","[ちょこ]を[ちょこっ]とたべた","초코오 초콧토 타베타","초콜릿을 조금 먹었다","ちょこ / ちょこっ(と)","J·K","F"],
+["[スキー]は[好き]","[すきー]は[すき]","스키-와 스키","스키는 좋아한다","すきー / すき (장음 차이)","J·K","L"],
+["[ステキ]な[ステーキ]","[すてき]な[すてーき]","스테키나 스테-키","멋진 스테이크","すてき / すてーき (장음 차이)","M1·K","F"],
+["[校長]先生、絶[好調]","[こうちょう]せんせい、ぜっ[こうちょう]","코-초-센세-, 젯코-초-","교장 선생님, 컨디션 최고","こうちょう / (ぜっ)こうちょう","M1","L"],
+["[焼肉]が[焼きにく]い","[やきにく]が[やきにく]い","야키니쿠가 야키니쿠이","고기가 굽기 어렵다","やきにく / やきにく(い)","M1·K","F"],
+["[カッター]を[買った]。切れな[かったー]","[かったー]を[かった]。きれな[かったー]","캇타-오 캇타. 키레나캇타-","커터칼을 샀다. 안 잘렸다","かったー / かった / (な)かったー","M1","T"],
+["[サイ]にぶつかって[災]難","[さい]にぶつかって[さい]なん","사이니 부츠캇테 사이낭","코뿔소에 부딪혀 재난","さい / さい(なん)","M1","A"],
+["[トラ]に[取ら]れた","[とら]に[とら]れた","토라니 토라레타","호랑이에게 빼앗겼다","とら / とら(れた)","M1","A"],
+["[タクシー]に乗るわ[たくしー]","[たくしー]にのるわ[たくしー]","타쿠시-니 노루 와타쿠시-","택시를 타는 저","たくしー / (わ)たくしー","M1","L"],
+["[公文]に行[くもん]","[くもん]にい[くもん]","쿠몬니 이쿠몬","구몬(학원)에 갈 거야","くもん / (い)くもん","M1","L"],
+["[鶴]が[つるっ]と滑った","[つる]が[つるっ]とすべった","츠루가 츠룻토 스벳타","학이 미끄덩 미끄러졌다","つる / つるっ(と)","※","A"],
+["[イカ]は[いか]が？","[いか]は[いか]が？","이카와 이카가?","오징어는 어떠세요?","いか / いか(が)","K","F"],
+["[家康]の[家安]い","[いえやす]の[いえやす]い","이에야스노 이에 야스이","이에야스의 집은 싸다","いえやす / いえやす(い)","D","L"],
+["[板]が[痛]い","[いた]が[いた]い","이타가 이타이","판자가 아프다","いた / いた(い)","K","T"],
+["[蜂]が[八]匹","[はち]が[はっ]ぴき","하치가 핫피키","벌이 여덟 마리","蜂(はち) / 八(はち)","K","A"],
+["[馬]で[埋ま]った","[うま]で[うま]った","우마데 우맛타","말로 꽉 찼다","うま / うま(った)","K","A"],
+["[橋]の[端]っこ","[はし]の[はし]っこ","하시노 하싯코","다리의 가장자리","橋(はし) / 端(はし)","K","T"],
+["[姫]の[悲鳴]","[ひめ]の[ひめい]","히메노 히메-","공주의 비명","ひめ / ひめい","K","L"],
+["[下駄]が脱[げた]","[げた]がぬ[げた]","게타가 누게타","게타(나막신)가 벗겨졌다","げた / (ぬ)げた","K","T"],
+["[キッチン]を[きちん]と掃除する","[きっちん]を[きちん]とそうじする","킷친오 키친토 소-지스루","부엌을 깔끔하게 청소한다","きっちん / きちん(と)","K","L"],
+["[素敵]な[ステッキ]","[すてき]な[すてっき]","스테키나 스텟키","멋진 지팡이","すてき / すてっき (촉음)","K","T"],
+["[カバ]の[カバー]","[かば]の[かばー]","카바노 카바-","하마의 커버","かば / かばー (장음)","K","A"],
+["[三階]に[参加]","[さんか]いに[さんか]","상카이니 상카","3층에 참가","さんか(い) / さんか","K","L"],
+["[影]のお[かげ]","[かげ]のお[かげ]","카게노 오카게","그림자 덕분","かげ / (お)かげ","K","T"],
+["[羊]の[執事]","[ひつじ]の[しつじ]","히츠지노 시츠지","양의 집사","ひつじ / しつじ","K","A"],
+["[サメ]は[冷め]た","[さめ]は[さめ]た","사메와 사메타","상어는 식었다","さめ / さめ(た)","K","A"],
+["[ワシ]のイ[ワシ]","[わし]のい[わし]","와시노 이와시","독수리의 정어리","わし / (い)わし","K","A"],
+["[バラ]が[バラ]バラ","[ばら]が[ばら]ばら","바라가 바라바라","장미가 뿔뿔이 흩어졌다","ばら / ばらばら","K","T"],
+["カ[メラ]が[メラ]メラ","か[めら]が[めら]めら","카메라가 메라메라","카메라가 활활 탄다","(か)めら / めらめら","K","T"],
+["[黒]に[苦労]する","[くろ]に[くろう]する","쿠로니 쿠로-스루","검정색 때문에 고생한다","くろ / くろう (장음)","K","W"],
+["[お菓子]は[おかし]い","[おかし]は[おかし]い","오카시와 오카시-","과자는 이상하다","おかし / おかし(い)","K","F"],
+["小[舟]に乗って喜[ぶね]","こ[ぶね]にのってよろこ[ぶね]","코부네니 놋테 요로코부네","작은 배를 타고 기뻐하네","(こ)ぶね / (よろこ)ぶね","K","T"],
+["[ギター]を弾きに[来たー]","[ぎたー]をひきに[きたー]","기타-오 히키니 키타-","기타를 치러 왔다","ぎたー / きたー","K","L"],
+["かき[氷]は[こおり]ごり","かき[ごおり]は[こおり]ごり","카키고-리와 코-리고리","빙수는 지긋지긋","こおり(얼음) + こりごり(질림)","K","F"],
+["サンタ[クロース]はサンタ[苦労す]る","さんた[くろーす]はさんた[くろうす]る","산타쿠로-스와 산타 쿠로-스루","산타클로스는 산타 고생한다","くろーす / くろうす(る)","K","L"],
+["[アリが]10匹で、[ありが]とう","[ありが]じゅっぴきで、[ありが]とう","아리가 쥿피키데, 아리가토-","개미가 열 마리라서 고마워","アリが十(とお) ≈ ありがとう. 10을 '토-'로 읽는 데서 착안","D","A"],
+["[鹿]が[失格]","[しか]が[しっか]く","시카가 식카쿠","사슴이 실격","しか / しっか(く)","D","A"],
+["[アシカ]だけに[あしか]らず","[あしか]だけに[あしか]らず","아시카다케니 아시카라즈","바다사자인 만큼 양해 바랍니다","あしか / あしか(らず)","D","A"],
+],
+casual:[
+["[イス]に座ってもい[いっす]か？","[いす]にすわってもい[いっす]か？","이스니 스왓테모 이-스카?","의자에 앉아도 되나요?","いす / (い)いっす. っす는 です의 캐주얼형","M1·M2","T"],
+["[お金]は[おっかね]ぇ","[おかね]は[おっかね]ぇ","오카네와 옷카네-","돈은 무섭다","おかね / おっかね(ぇ). おっかない(무섭다)의 구어형","M1·M2","L"],
+["[梅]が[うめ]ー","[うめ]が[うめ]ー","우메가 우메-","매실이 맛있다","うめ / うめー. うまい의 구어형","M1","F"],
+["[ロシア]はおそ[ろしあ]","[ろしあ]はおそ[ろしあ]","로시아와 오소로시아","러시아는 무섭다","ろしあ / (おそ)ろしあ. 恐ろしい를 변형","M1","W"],
+["[小学生]は[ショウガくせ]ぇ","[しょうがくせ]いは[しょうがくせ]ぇ","쇼-가쿠세-와 쇼-가쿠세-","초등학생은 생강 냄새가 난다","しょうがくせい / しょうが くせぇ. くさい의 구어형","M1","L"],
+["[みかん]が[見っかん]ない","[みかん]が[みっかん]ない","미캉가 밋칸나이","귤이 안 보인다","みかん / みっかん(ない). 見つからない의 구어 축약","M1","F"],
+["[トイレ]に行っ[といれ]","[といれ]にいっ[といれ]","토이레니 잇토이레","화장실 다녀와","といれ / (いっ)といれ. 行っといで를 변형","M2","L"],
+["[メガネ]に[目がね]え","[めがね]に[めがね]え","메가네니 메가 네-","안경이라면 사족을 못 쓴다","めがね / めがねえ. 目がない의 구어형","K","T"],
+["[カレー]は[かれー]","[かれー]は[かれー]","카레-와 카레-","카레는 맵다","かれー / かれー. 辛い(からい)의 구어형","K·D","F"],
+["[頭]が[あったま]る","[あたま]が[あったま]る","아타마가 앗타마루","머리가 따뜻해진다","あたま / あったま(る). 温まる의 구어형","K","L"],
+["[おたま]は[おったま]げた","[おたま]は[おったま]げた","오타마와 옷타마게타","국자는 깜짝 놀랐다","おたま / おったま(げた)","K","T"],
+["[チーター]が落っこ[ちーたー]","[ちーたー]がおっこ[ちーたー]","치-타-가 옷코치-타-","치타가 떨어졌다","ちーたー / (おっこ)ちーたー","K","A"],
+["[レモン]の入[れもん]","[れもん]のい[れもん]","레몬노 이레몬","레몬 넣는 그릇","れもん / (い)れもん. もの를 もん으로","K","F"],
+["この[着物]お[っきいもの]","この[きもの]お[っきいもの]","코노 키모노 옷키- 모노","이 기모노는 크다","きもの / (おっ)きいもの","K","T"],
+],
+eng:[
+["帽子がなくて[ハッと]した","ぼうしがなくて[はっと]した","보-시가 나쿠테 핫토 시타","모자가 없어서 깜짝 놀랐다","ハッと(깜짝) / hat(모자)","M2","T"],
+["猫が[キャッ]と叫んだ","ねこが[きゃっ]とさけんだ","네코가 캿토 사켄다","고양이가 '꺅' 하고 외쳤다","キャッ(꺅) / cat(고양이)","M1","A"],
+["木の上から[釣りー]","きのうえから[つりー]","키노 우에카라 츠리-","나무 위에서 낚시~","釣り(낚시) / tree(나무)","M1","T"],
+["金曜日のごはんは[フライでー]す","きんようびのごはんは[ふらいでー]す","킹요-비노 고항와 후라이데-스","금요일 밥은 튀김입니다","フライでーす / Friday","M1","F"],
+["中国茶を[飲んチャイナ]","ちゅうごくちゃを[のんちゃいな]","추-고쿠차오 논차이나","중국차를 마셔 버려","飲んじゃいな(마셔 버려) / China","M1","F"],
+["[Do you know]って日本語で[どうゆうの]？","[どぅーゆーのー]ってにほんごで[どうゆうの]？","두-유-놋테 니홍고데 도-유-노?","Do you know는 일본어로 뭐라고 해?","どうゆうの(뭐라고 해) / Do you know","M1","W"],
+["クジラが[ホエール]","くじらが[ほえーる]","쿠지라가 호에-루","고래가 짖는다","吠える(짖다) / whale(고래)","K","A"],
+["雷はもうたく[さんだー]","かみなりはもうたく[さんだー]","카미나리와 모- 타쿠상다-","천둥은 이제 지긋지긋","たくさんだー / thunder(천둥)","M1","T"],
+["医者がいなくて気の[ドクター]","いしゃがいなくてきの[どくたー]","이샤가 이나쿠테 키노 도쿠타-","의사가 없어서 딱하다","気の毒(딱하다) / doctor","M1","L"],
+["犬の心音は[ドッグドッグ]","いぬのしんおんは[どっぐどっぐ]","이누노 싱옹와 독구독구","개의 심장 소리는 두근두근","ドキドキ(두근두근) / dog","M1","A"],
+],
+idiom:[
+["そんな[バナナ]","そんな[ばなな]","손나 바나나","그런 바보 같은! (놀랐을 때)","そんなバカな(손나 바카나)의 バカな → バナナ","M1·M2","W"],
+["あり[がとう][がらし]","あり[がとう][がらし]","아리가토-가라시","고마워 (+고추)","ありがとう + とうがらし(고추)","M2","W"],
+["当たり[前だ]のクラッカー","あたり[まえだ]のくらっかー","아타리마에다노 쿠랏카-","당연하지","当たり前 + 前田のクラッカー(과자 이름). 1962년 광고에서 유래","M2","W"],
+["だいじょー[ブイ]","だいじょー[ぶい]","다이조-부이","괜찮아 (V 사인과 함께)","大丈夫 + V. 1990년대 아리나민V 광고에서 유행","M2","W"],
+["なる[へそ]","なる[へそ]","나루헤소","그렇구나","なるほど → へそ(배꼽, 별칭 ほぞ)","M2","W"],
+["[アルマーニ]じゃ[あるまいに]","[あるまーに]じゃ[あるまいに]","아루마-니 자 아루마이니","아르마니도 아닌데","アルマーニ / あるまいに(~도 아닌데)","M2","W"],
+],
+quiz:[ /* [정답, 히라가나, 발음, 일본어 문제, 한국어 문제, 설명, 출처, 주제] */
+["パパイヤ","ぱぱいや","파파이야","お父さんに見せると嫌がる果物はなんだ？","아빠에게 보여 주면 싫어하는 과일은?","パパ嫌(파파 이야, 아빠 싫어)","M1·M2","F"],
+["マーマレード","まーまれーど","마-마레-도","お母さんが食べると凍ってしまう食べものはなんだ？","엄마가 먹으면 얼어 버리는 음식은?","ママ0度(마마 레-도, 엄마 0도)","M1·M2","F"],
+["カエル","かえる","카에루","すぐに帰宅したがる生き物は？","집에 빨리 가고 싶어 하는 동물은?","帰る(돌아가다)","M2","A"],
+["ニューヨーク","にゅーよーく","뉴-요-쿠","お風呂に入るのが好きな街はどこ？","목욕을 좋아하는 도시는?","入浴(にゅうよく, 목욕)","M2","L"],
+["母","はは","하하","家族で一番笑うのは誰だ？","가족 중 가장 잘 웃는 사람은?","ハハッ(하핫, 웃음소리)","M1","L"],
+["ジャパン","じゃぱん","자팡","フランスのパンはフランスパン。日本のパンは何？","프랑스 빵은 프랑스빵, 일본 빵은?","Japan / パン(빵)","M1","F"],
+["お酢","おす","오스","男の人の調味料は何？","남자의 조미료는?","お酢(식초) / オス(수컷)","M1","F"],
+["カナリヤ","かなりや","카나리야","すごく嫌がられる鳥は何？","아주 미움받는 새는?","かなり嫌(카나리 이야, 꽤 싫어)","M1","A"],
+["やかん","やかん","야캉","夜に使う台所用品って何？","밤에 쓰는 주방용품은?","やかん(주전자) / 夜間(야간)","M1","T"],
+["階段","かいだん","카이단","家の中で怖い話をする場所は？","집 안에서 무서운 이야기를 하는 곳은?","階段(계단) / 怪談(괴담)","M1","T"],
+["童謡","どうよう","도-요-","同じような曲ばかりなのはどんなジャンルの音楽？","늘 비슷한 곡뿐인 음악 장르는?","童謡(동요) / 同様(마찬가지)","M1","W"],
+["ハスキー","はすきー","하스키-","いつも声がかすれている犬ってどんな種類？","늘 목소리가 쉰 개는?","허스키견 / 허스키한 목소리","M1","A"],
+["聴診器","ちょうしんき","초-신키","背の高い医療器具って何？","키가 큰 의료기구는?","聴診(청진) / 長身(장신)","M1","T"],
+["フォーク","ふぉーく","포-쿠","変化球が得意な食器とは何？","변화구를 잘 던지는 식기는?","포크 / 포크볼","M1","T"],
+["こっそり","こっそり","콧소리","みんなに隠れて、秘密で乗るそりは何だ？","몰래 타는 썰매는?","そり(썰매)","M1","T"],
+["ガタガタ","がたがた","가타가타","新しい車は新型。では、古い車は何がた？","새 차는 신형(新型), 낡은 차는 무슨 형?","型(がた) / ガタガタ(덜컹덜컹)","M1","T"],
+]};
+
+const EXCL = [
+["犬がいぬ","いぬ(없다)는 표준어가 아님 (방언·옛말 계열)"],
+["電話に誰も出んわ","出ん(=出ない)의 '~ん' 부정형은 서일본 방언·예스러운 말투. 매우 유명하지만 기준에 따라 제외"],
+["トマトの生産が止まっとる","~とる(=~ている)는 서일본 방언형"],
+["コーディネートはこーでねーと","でねえ(=でない)는 방언·거친 구어"],
+["オランウータン(オラ、打たん)","オラ(나)·打たん(=打たない)은 방언형"],
+["赤はあかん","あかん(안 된다)은 간사이 방언"],
+["だじゃれを言うのは誰じゃ","~じゃ(=~だ)는 방언·옛말투"],
+["蘭は知らん","知らん의 '~ん' 부정형. 出んわ와 같은 기준"],
+["明日の天気は雪ですのう","~のう는 방언·노인 말투"],
+];
+
+/* ---- 정규화 ---- */
+const STD = /M1|M2|J|W/;
+const ALL = [];
+for (const t of TYPES) for (const r of D[t.id]) {
+  const o = t.id==="quiz"
+    ? {type:t.id, j:r[0], k:r[1], r:r[2], qj:r[3], qk:r[4], p:r[5], s:r[6], th:r[7]}
+    : {type:t.id, j:r[0], k:r[1], r:r[2], m:r[3], p:r[4], s:r[5], th:r[6]};
+  o.id = t.id+":"+o.j.replace(/[\[\]]/g,"");
+  o.std = STD.test(o.s);
+  ALL.push(o);
+}
+document.getElementById("total").textContent = ALL.length;
+
+/* ---- 상태 ---- */
+const KEY = "dajare_01_";
+const load = (k,d)=>{try{const v=localStorage.getItem(KEY+k);return v?JSON.parse(v):d}catch(e){return d}};
+const save = (k,v)=>{try{localStorage.setItem(KEY+k,JSON.stringify(v))}catch(e){}};
+const S = Object.assign({mode:"list",type:"all",theme:"all",std:false,todo:false,hide:false,q:""}, load("ui",{}));
+S.q = "";
+let done = new Set(load("done",[]));
+let cardIdx = 0, flipped = false;
+
+const esc = s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hl = s=>esc(s).replace(/\[([^\]]*)\]/g,"<mark>$1</mark>");
+const plain = s=>s.replace(/[\[\]]/g,"");
+
+function filtered(){
+  const q = S.q.trim().toLowerCase();
+  return ALL.filter(o=>
+    (S.type==="all"||o.type===S.type) &&
+    (S.theme==="all"||o.th===S.theme) &&
+    (!S.std||o.std) && (!S.todo||!done.has(o.id)) &&
+    (!q || [plain(o.j),plain(o.k),o.r,o.m||"",o.qk||"",o.qj||"",o.p].join(" ").toLowerCase().includes(q))
+  );
+}
+
+/* ---- 필터 버튼 ---- */
+function chip(label,n,pressed,on){
+  const b=document.createElement("button");b.className="chip";b.setAttribute("aria-pressed",pressed);
+  b.innerHTML=esc(label)+(n!=null?`<span class="n">${n}</span>`:"");b.onclick=on;return b;
+}
+function renderFilters(){
+  const ty=document.getElementById("types"), th=document.getElementById("themes");
+  ty.querySelectorAll(".chip").forEach(e=>e.remove()); th.querySelectorAll(".chip").forEach(e=>e.remove());
+  ty.append(chip("전체",ALL.length,S.type==="all",()=>set({type:"all"})));
+  for(const t of TYPES) ty.append(chip(t.name,D[t.id].length,S.type===t.id,()=>set({type:t.id})));
+  th.append(chip("전체",null,S.theme==="all",()=>set({theme:"all"})));
+  for(const [k,v] of Object.entries(THEMES)) th.append(chip(v,ALL.filter(o=>o.th===k).length,S.theme===k,()=>set({theme:k})));
+  for(const [id,key] of [["f-std","std"],["f-todo","todo"],["f-hide","hide"]]) document.getElementById(id).setAttribute("aria-pressed",S[key]);
+  document.getElementById("m-list").setAttribute("aria-pressed",S.mode==="list");
+  document.getElementById("m-card").setAttribute("aria-pressed",S.mode==="card");
+  document.getElementById("f-hide").hidden = S.mode==="card";
+  const pct = Math.round(done.size/ALL.length*100);
+  document.getElementById("pbar").style.width=pct+"%";
+  document.getElementById("stat").textContent=`외움 ${done.size}/${ALL.length}`;
+}
+function set(p){Object.assign(S,p);cardIdx=0;flipped=false;const {q,...rest}=S;save("ui",rest);render()}
+
+/* ---- 항목 HTML ---- */
+function tags(o){
+  return `<div class="tags">${o.std?'<span class="tag std">定番</span>':''}`+
+    `<span class="tag">${THEMES[o.th]}</span>`+
+    (o.type==="casual"?'<span class="tag warn">구어체</span>':'')+
+    `<span class="tag" title="출처">${esc(o.s)}</span></div>`;
+}
+function body(o){
+  if(o.type==="quiz") return `<div class="kana">${esc(o.k)}</div><div class="kr"><b>${esc(o.r)}</b></div><div class="pun">${esc(o.p)}</div>`;
+  return `<div class="kana">${hl(o.k)}</div><div class="kr"><b>${esc(o.r)}</b> — ${esc(o.m)}</div><div class="pun">${hl(o.p.replace(/^/,""))}</div>`;
+}
+function itemHTML(o){
+  const isDone=done.has(o.id);
+  const head = o.type==="quiz"
+    ? `<div class="quiz-q">Q. ${esc(o.qk)}<span class="jq">${esc(o.qj)}</span></div><div class="ja">A. ${esc(o.j)}</div>`
+    : `<div class="ja">${hl(o.j)}</div>`;
+  return `<article class="item${isDone?" done":""}" data-id="${esc(o.id)}">${head}
+    <button class="chk" data-id="${esc(o.id)}" aria-pressed="${isDone}">${isDone?"✓ 외움":"외웠어요"}</button>
+    ${body(o)}${tags(o)}</article>`;
+}
+
+/* ---- 목록 ---- */
+function renderList(items){
+  const v=document.getElementById("view");
+  v.className = S.hide?"hide-ans":"";
+  if(!items.length){v.innerHTML='<div class="empty">조건에 맞는 항목이 없습니다. 필터를 바꿔 보세요.</div>';return}
+  let h="";
+  for(const t of TYPES){
+    const g=items.filter(o=>o.type===t.id); if(!g.length) continue;
+    h+=`<section class="group"><h2>${t.name}<span class="cnt">${g.length}개</span></h2><p>${t.desc}</p><div class="list">${g.map(itemHTML).join("")}</div></section>`;
+  }
+  v.innerHTML=h;
+}
+
+/* ---- 카드 ---- */
+function renderCard(items){
+  const v=document.getElementById("view"); v.className="";
+  if(!items.length){v.innerHTML='<div class="empty">조건에 맞는 항목이 없습니다. 「못 외운 것만」을 끄거나 필터를 바꿔 보세요.</div>';return}
+  if(cardIdx>=items.length) cardIdx=0;
+  const o=items[cardIdx], isDone=done.has(o.id);
+  const front = o.type==="quiz"
+    ? `<div class="quiz-q" style="text-align:center">${esc(o.qk)}<span class="jq">${esc(o.qj)}</span></div>`
+    : `<div class="ja">${flipped?hl(o.j):esc(plain(o.j))}</div>`;
+  const back = o.type==="quiz"
+    ? `<div class="ja">${esc(o.j)}</div>${body(o)}`
+    : body(o);
+  v.innerHTML=`<div class="cardwrap">
+    <div class="card" id="card" role="button" tabindex="0" aria-label="카드 뒤집기">
+      <div class="meta"><span>${cardIdx+1} / ${items.length}</span><span>${TYPES.find(t=>t.id===o.type).name}${o.std?" · 定番":""}</span></div>
+      ${front}
+      ${flipped?`<div class="back">${back}</div>`:'<div class="hint">눌러서 발음·뜻 보기</div>'}
+    </div>
+    <div class="nav">
+      <button class="btn" id="prev">이전</button>
+      <button class="btn ok" id="mark" aria-pressed="${isDone}">${isDone?"✓ 외움 취소":"외웠어요"}</button>
+      <button class="btn pri" id="next">다음</button>
+      <button class="btn" id="shuf">섞기</button>
+    </div></div>`;
+  const flip=()=>{flipped=!flipped;render()};
+  document.getElementById("card").onclick=flip;
+  document.getElementById("card").onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();flip()}};
+  document.getElementById("prev").onclick=()=>{cardIdx=(cardIdx-1+items.length)%items.length;flipped=false;render()};
+  document.getElementById("next").onclick=()=>{cardIdx=(cardIdx+1)%items.length;flipped=false;render()};
+  document.getElementById("mark").onclick=()=>{toggle(o.id);if(!S.todo){cardIdx=(cardIdx+1)%items.length;flipped=false}render()};
+  document.getElementById("shuf").onclick=()=>{order=shuffle(ALL.map(o=>o.id));cardIdx=0;flipped=false;render()};
+}
+let order=null;
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function toggle(id){done.has(id)?done.delete(id):done.add(id);save("done",[...done])}
+
+function render(){
+  renderFilters();
+  let items=filtered();
+  if(S.mode==="card"){
+    if(order){const pos=new Map(order.map((id,i)=>[id,i]));items=[...items].sort((a,b)=>pos.get(a.id)-pos.get(b.id))}
+    renderCard(items);
+  } else renderList(items);
+}
+
+/* ---- 이벤트 ---- */
+document.getElementById("view").addEventListener("click",e=>{
+  const b=e.target.closest(".chk");
+  if(b){toggle(b.dataset.id);render();return}
+  if(S.hide&&S.mode==="list"){const it=e.target.closest(".item");if(it) it.classList.toggle("peek")}
+});
+document.getElementById("m-list").onclick=()=>set({mode:"list"});
+document.getElementById("m-card").onclick=()=>set({mode:"card"});
+document.getElementById("f-std").onclick=()=>set({std:!S.std});
+document.getElementById("f-todo").onclick=()=>set({todo:!S.todo});
+document.getElementById("f-hide").onclick=()=>set({hide:!S.hide});
+document.getElementById("q").addEventListener("input",e=>{S.q=e.target.value;cardIdx=0;flipped=false;render()});
+document.getElementById("excl").innerHTML=EXCL.map(([a,b])=>`<div><span class="ja">${esc(a)}</span><span>${esc(b)}</span></div>`).join("");
+render();
+</script>
+
+</html>

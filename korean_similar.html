@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>한국어와 발음이 비슷한 일본어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@700;900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#1f2a5c;
+  --indigo-2:#2e3d7f;
+  --indigo-soft:#e8ebf6;
+  --amber:#c8891f;
+  --amber-soft:#fbf1dc;
+  --paper:#faf7f0;
+  --ink:#1d1d24;
+  --muted:#6b6b78;
+  --line:#e6e1d4;
+  --red:#b8382f;
+  --green:#2f7a52;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Noto Sans KR',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+}
+.jp{font-family:'Noto Sans JP',sans-serif}
+button{font-family:inherit}
+
+/* ── 헤더 */
+header{background:var(--indigo);color:#fff;padding:16px 16px 14px;position:relative}
+header .back{color:#cfd5f0;font-size:13px;text-decoration:none;display:inline-block;margin-bottom:4px}
+header h1{font-family:'Noto Serif KR',serif;font-weight:900;font-size:20px;line-height:1.35;padding-right:62px}
+header p{font-size:12.5px;color:#cfd5f0;margin-top:4px;padding-right:62px}
+.stamp{
+  position:absolute;right:14px;top:16px;width:52px;height:52px;border:2.5px solid var(--amber);
+  border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);
+  color:var(--amber);font-family:'Noto Serif KR',serif;font-weight:900;font-size:12px;text-align:center;line-height:1.15;
+}
+
+/* ── 고정 도구줄 */
+.toolbar{
+  position:sticky;top:0;z-index:20;background:var(--paper);
+  border-bottom:1px solid var(--line);padding:8px 12px 7px;
+  box-shadow:0 2px 6px rgba(0,0,0,.04);
+}
+.tb-row{display:flex;gap:7px;align-items:center}
+.tb-row + .tb-row{margin-top:7px}
+.sel-wrap{position:relative;flex:0 0 auto;max-width:48%}
+select{
+  -webkit-appearance:none;appearance:none;width:100%;
+  border:1.5px solid var(--indigo);background:var(--indigo);color:#fff;border-radius:9px;
+  padding:9px 28px 9px 11px;font-size:14.5px;font-weight:700;font-family:inherit;
+}
+.sel-wrap::after{content:"▾";position:absolute;right:10px;top:50%;transform:translateY(-50%);color:#fff;pointer-events:none;font-size:13px}
+.search{
+  flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:15px;
+  font-family:inherit;background:#fff;
+}
+.chip{
+  border:1px solid var(--amber);background:#fff;color:var(--amber);border-radius:999px;
+  padding:6px 11px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+}
+.chip.on{background:var(--amber);color:#fff}
+.chip.ghost{border-color:var(--line);color:var(--indigo)}
+.status{font-size:12px;color:var(--muted);margin-left:auto;white-space:nowrap}
+
+main{max-width:760px;margin:0 auto;padding:6px 0 80px}
+
+/* ── 분류 제목 */
+.sec{margin-top:10px}
+.sec-head{
+  display:flex;align-items:baseline;gap:8px;padding:10px 14px 6px;
+}
+.sec-head h2{font-family:'Noto Serif KR',serif;font-weight:700;color:var(--indigo);font-size:16.5px}
+.sec-head h2::before{content:"";display:inline-block;width:5px;height:15px;background:var(--amber);border-radius:2px;margin-right:7px;vertical-align:-1px}
+.sec-head .cnt{font-size:12px;color:var(--muted)}
+.sec-desc{font-size:12.5px;color:var(--muted);padding:0 14px 8px}
+
+/* ── 한 줄 목록 */
+.list{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+@media(min-width:600px){.list{border:1px solid var(--line);border-radius:12px;margin:0 12px;overflow:hidden}}
+.item{border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:none}
+.row{
+  display:grid;align-items:center;cursor:pointer;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) 22px;
+  grid-template-areas:"ko kana arr" "kanji pron arr";
+  column-gap:10px;row-gap:0;padding:8px 12px 8px 14px;min-height:54px;
+  -webkit-tap-highlight-color:rgba(31,42,92,.06);
+}
+.row .ko{grid-area:ko;font-size:16px;font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.row .kanji{grid-area:kanji;font-size:13.5px;color:var(--indigo-2)}
+.row .kana{grid-area:kana;font-size:16px;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
+.row .pron{grid-area:pron;font-size:13.5px;color:var(--amber);font-weight:700}
+.row .arr{grid-area:arr;color:var(--muted);font-size:12px;text-align:center;transition:transform .15s}
+.item.open .row .arr{transform:rotate(90deg)}
+.item.open .row{background:var(--amber-soft)}
+.row .ko .dot{display:none;width:7px;height:7px;border-radius:50%;background:var(--green);margin-left:6px;vertical-align:2px}
+.item.known .row .ko .dot{display:inline-block}
+.row .ko .mark{font-size:11px;color:var(--red);font-weight:700;margin-left:4px}
+@media(min-width:600px){
+  .row{
+    grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1.2fr) minmax(0,1.1fr) 22px;
+    grid-template-areas:"ko kanji kana pron arr";min-height:46px;
+  }
+  .row .kanji{font-size:15px}
+  .row .pron{font-size:14.5px}
+}
+
+/* ── 펼친 상세 */
+.detail{display:none;padding:4px 14px 12px;background:var(--amber-soft)}
+.item.open .detail{display:block}
+.d-hun{font-size:13px;color:var(--muted)}
+.d-note{font-size:13px;color:var(--red);margin-top:3px}
+.d-ex{margin-top:8px;background:#fff;border-radius:9px;padding:8px 10px;border:1px solid #efe4c8}
+.d-ex .j{font-size:15.5px}
+.d-ex .p{font-size:13px;color:var(--amber);margin-top:1px}
+.d-ex .k{font-size:13.5px;color:var(--muted)}
+.d-btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.btn{
+  border:1px solid var(--line);background:#fff;color:var(--indigo);border-radius:8px;
+  padding:7px 11px;font-size:13px;cursor:pointer;
+}
+.btn.ok{border-color:var(--green);color:var(--green);font-weight:700}
+.item.known .btn.ok{background:var(--green);color:#fff}
+
+/* ── 가리기 모드: 접힌 줄에서 일본어 숨김 */
+.hide-mode .item:not(.open) .row .kanji,
+.hide-mode .item:not(.open) .row .kana,
+.hide-mode .item:not(.open) .row .pron{color:transparent;background:var(--indigo-soft);border-radius:4px;user-select:none}
+
+/* ── 규칙·주의 표 */
+.panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin:0 12px 12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{background:var(--indigo-soft);color:var(--indigo);font-weight:700;font-size:13px}
+tr:last-child td{border-bottom:none}
+.badge{display:inline-block;background:var(--indigo);color:#fff;border-radius:6px;padding:1px 8px;font-weight:700;font-size:13px}
+.ex{font-size:13px;color:var(--muted)}
+.ex b{color:var(--ink);font-weight:500}
+.warn{border-left:4px solid var(--red)}
+.tip{font-size:13px;background:var(--amber-soft);border-radius:8px;padding:9px 11px;margin-top:10px;color:#5b4310}
+
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:14px}
+
+/* ── 맨 위로 / 토스트 */
+.top-btn{
+  position:fixed;right:14px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--indigo);color:#fff;border:none;font-size:18px;box-shadow:0 3px 10px rgba(0,0,0,.2);
+  display:none;cursor:pointer;z-index:30;
+}
+.top-btn.show{display:block}
+.toast{
+  position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);opacity:0;
+  background:var(--indigo);color:#fff;padding:9px 16px;border-radius:999px;font-size:13px;
+  transition:all .25s;pointer-events:none;z-index:50;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.foot{text-align:center;margin-top:18px}
+.reset-confirm{display:none;font-size:13px;margin-top:8px}
+.reset-confirm .btn{margin:0 3px}
+.reset-confirm .yes{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back" href="index.html">← 목록으로</a>
+  <h1>한국어와 발음이 비슷한 일본어</h1>
+  <p>같은 한자에서 갈라져 나온 단어들 · 한자 음만 알면 일본어가 들린다</p>
+  <div class="stamp">韓日<br>同音</div>
+</header>
+
+<div class="toolbar">
+  <div class="tb-row">
+    <div class="sel-wrap"><select id="catSel" aria-label="분류 선택"></select></div>
+    <input class="search" id="search" type="search" placeholder="검색 (한국어·한자·가나)">
+  </div>
+  <div class="tb-row" id="row2">
+    <button class="chip" id="hideBtn">일본어 가리기</button>
+    <button class="chip ghost" id="foldBtn">모두 접기</button>
+    <span class="status" id="status"></span>
+  </div>
+</div>
+
+<main id="main"></main>
+
+<button class="top-btn" id="topBtn" aria-label="맨 위로">↑</button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   데이터
+   cat: same / batchim / travel / life / time / sign / num / food / loan / eng
+   ex: [일본어 예문, 한글 발음, 해석]   pron의 "-"는 장음
+   ============================================================ */
+const DATA = [
+  // ── 거의 똑같이 들리는 단어
+  {cat:'same', ko:'무리', kanji:'無理', kana:'むり', pron:'무리', hun:'없을 무 · 다스릴 리', ex:['無理しないでください。','무리시나이데 쿠다사이','무리하지 마세요.']},
+  {cat:'same', ko:'무시', kanji:'無視', kana:'むし', pron:'무시', hun:'없을 무 · 볼 시', ex:['信号を無視しないでください。','신고-오 무시시나이데 쿠다사이','신호를 무시하지 마세요.']},
+  {cat:'same', ko:'부분', kanji:'部分', kana:'ぶぶん', pron:'부분', hun:'거느릴 부 · 나눌 분', ex:['この部分が大事です。','코노 부분가 다이지데스','이 부분이 중요합니다.']},
+  {cat:'same', ko:'기분', kanji:'気分', kana:'きぶん', pron:'키분', hun:'기운 기 · 나눌 분', ex:['今日は気分がいいです。','쿄-와 키분가 이-데스','오늘은 기분이 좋습니다.']},
+  {cat:'same', ko:'가구', kanji:'家具', kana:'かぐ', pron:'카구', hun:'집 가 · 갖출 구', ex:['この家具は古いです。','코노 카구와 후루이데스','이 가구는 오래되었습니다.']},
+  {cat:'same', ko:'준비', kanji:'準備', kana:'じゅんび', pron:'준비', hun:'준할 준 · 갖출 비', ex:['準備はできましたか。','준비와 데키마시타카','준비는 되었습니까?']},
+  {cat:'same', ko:'의미', kanji:'意味', kana:'いみ', pron:'이미', hun:'뜻 의 · 맛 미', ex:['これはどういう意味ですか。','코레와 도-유- 이미데스카','이것은 무슨 뜻입니까?']},
+  {cat:'same', ko:'시민', kanji:'市民', kana:'しみん', pron:'시민', hun:'저자 시 · 백성 민', ex:['市民のための公園です。','시민노 타메노 코-엔데스','시민을 위한 공원입니다.']},
+  {cat:'same', ko:'안심', kanji:'安心', kana:'あんしん', pron:'안신', hun:'편안 안 · 마음 심', ex:['これで安心しました。','코레데 안신시마시타','이제 안심했습니다.']},
+  {cat:'same', ko:'간단', kanji:'簡単', kana:'かんたん', pron:'칸탄', hun:'간략할 간 · 홑 단', ex:['この料理は簡単です。','코노 료-리와 칸탄데스','이 요리는 간단합니다.']},
+  {cat:'same', ko:'신문', kanji:'新聞', kana:'しんぶん', pron:'신분', hun:'새 신 · 들을 문', ex:['毎朝新聞を読みます。','마이아사 신분오 요미마스','매일 아침 신문을 읽습니다.']},
+  {cat:'same', ko:'운동', kanji:'運動', kana:'うんどう', pron:'운도-', hun:'옮길 운 · 움직일 동', ex:['毎日運動します。','마이니치 운도-시마스','매일 운동합니다.']},
+  {cat:'same', ko:'온도', kanji:'温度', kana:'おんど', pron:'온도', hun:'따뜻할 온 · 법도 도', ex:['部屋の温度を下げてください。','헤야노 온도오 사게테 쿠다사이','방 온도를 낮춰 주세요.']},
+  {cat:'same', ko:'도로', kanji:'道路', kana:'どうろ', pron:'도-로', hun:'길 도 · 길 로', ex:['道路が混んでいます。','도-로가 콘데 이마스','도로가 막힙니다.']},
+  {cat:'same', ko:'도구', kanji:'道具', kana:'どうぐ', pron:'도-구', hun:'길 도 · 갖출 구', ex:['道具を借りてもいいですか。','도-구오 카리테모 이-데스카','도구를 빌려도 됩니까?']},
+  {cat:'same', ko:'미래', kanji:'未来', kana:'みらい', pron:'미라이', hun:'아닐 미 · 올 래', ex:['未来は明るいです。','미라이와 아카루이데스','미래는 밝습니다.']},
+  {cat:'same', ko:'산보', kanji:'散歩', kana:'さんぽ', pron:'산포', hun:'흩을 산 · 걸음 보', note:'한국어 ‘산보’는 ‘산책’과 같은 말', ex:['公園を散歩します。','코-엔오 산포시마스','공원을 산책합니다.']},
+  {cat:'same', ko:'만원(꽉 참)', kanji:'満員', kana:'まんいん', pron:'만인', hun:'찰 만 · 인원 원', ex:['電車が満員です。','덴샤가 만인데스','전철이 만원입니다.']},
+  {cat:'same', ko:'기온', kanji:'気温', kana:'きおん', pron:'키온', hun:'기운 기 · 따뜻할 온', ex:['今日の気温は何度ですか。','쿄-노 키온와 난도데스카','오늘 기온은 몇 도입니까?']},
+  {cat:'same', ko:'산소', kanji:'酸素', kana:'さんそ', pron:'산소', hun:'실 산 · 본디 소', ex:['山の上は酸素が少ないです。','야마노 우에와 산소가 스쿠나이데스','산 위는 산소가 적습니다.']},
+  {cat:'same', ko:'신선', kanji:'新鮮', kana:'しんせん', pron:'신센', hun:'새 신 · 고울 선', ex:['この魚は新鮮です。','코노 사카나와 신센데스','이 생선은 신선합니다.']},
+  {cat:'same', ko:'미인', kanji:'美人', kana:'びじん', pron:'비진', hun:'아름다울 미 · 사람 인', ex:['彼女は美人です。','카노조와 비진데스','그녀는 미인입니다.']},
+  {cat:'same', ko:'도시', kanji:'都市', kana:'とし', pron:'토시', hun:'도읍 도 · 저자 시', ex:['大阪は大きい都市です。','오-사카와 오-키- 토시데스','오사카는 큰 도시입니다.']},
+  {cat:'same', ko:'가능', kanji:'可能', kana:'かのう', pron:'카노-', hun:'옳을 가 · 능할 능', ex:['予約は可能ですか。','요야쿠와 카노-데스카','예약이 가능합니까?']},
+  {cat:'same', ko:'가치', kanji:'価値', kana:'かち', pron:'카치', hun:'값 가 · 값 치', ex:['行く価値があります。','이쿠 카치가 아리마스','갈 가치가 있습니다.']},
+  {cat:'same', ko:'기사', kanji:'記事', kana:'きじ', pron:'키지', hun:'기록할 기 · 일 사', ex:['新聞の記事を読みました。','신분노 키지오 요미마시타','신문 기사를 읽었습니다.']},
+  {cat:'same', ko:'무관심', kanji:'無関心', kana:'むかんしん', pron:'무칸신', hun:'없을 무 · 관계할 관 · 마음 심', ex:['彼はお金に無関心です。','카레와 오카네니 무칸신데스','그는 돈에 무관심합니다.']},
+
+  // ── 받침이 모음으로 바뀌는 유형
+  {cat:'batchim', ko:'전부', kanji:'全部', kana:'ぜんぶ', pron:'젠부', hun:'온전할 전 · 거느릴 부', ex:['全部でいくらですか。','젠부데 이쿠라데스카','전부 해서 얼마입니까?']},
+  {cat:'batchim', ko:'가족', kanji:'家族', kana:'かぞく', pron:'카조쿠', hun:'집 가 · 겨레 족', ex:['家族と旅行します。','카조쿠토 료코-시마스','가족과 여행합니다.']},
+  {cat:'batchim', ko:'약속', kanji:'約束', kana:'やくそく', pron:'야쿠소쿠', hun:'맺을 약 · 묶을 속', ex:['約束を守ります。','야쿠소쿠오 마모리마스','약속을 지킵니다.']},
+  {cat:'batchim', ko:'예약', kanji:'予約', kana:'よやく', pron:'요야쿠', hun:'미리 예 · 맺을 약', ex:['予約をお願いします。','요야쿠오 오네가이시마스','예약 부탁합니다.']},
+  {cat:'batchim', ko:'기억', kanji:'記憶', kana:'きおく', pron:'키오쿠', hun:'기록할 기 · 생각할 억', ex:['子どもの頃の記憶があります。','코도모노 코로노 키오쿠가 아리마스','어릴 때의 기억이 있습니다.']},
+  {cat:'batchim', ko:'음악', kanji:'音楽', kana:'おんがく', pron:'온가쿠', hun:'소리 음 · 노래 악', ex:['音楽を聞きます。','온가쿠오 키키마스','음악을 듣습니다.']},
+  {cat:'batchim', ko:'대학', kanji:'大学', kana:'だいがく', pron:'다이가쿠', hun:'큰 대 · 배울 학', ex:['兄は大学生です。','아니와 다이가쿠세-데스','형(오빠)은 대학생입니다.']},
+  {cat:'batchim', ko:'학생', kanji:'学生', kana:'がくせい', pron:'가쿠세-', hun:'배울 학 · 날 생', ex:['私は学生です。','와타시와 가쿠세-데스','저는 학생입니다.']},
+  {cat:'batchim', ko:'친절', kanji:'親切', kana:'しんせつ', pron:'신세츠', hun:'친할 친 · 끊을 절', ex:['店員さんが親切です。','텐인산가 신세츠데스','점원이 친절합니다.']},
+  {cat:'batchim', ko:'출발', kanji:'出発', kana:'しゅっぱつ', pron:'슛파츠', hun:'날 출 · 필 발', ex:['九時に出発します。','쿠지니 슛파츠시마스','9시에 출발합니다.']},
+  {cat:'batchim', ko:'동물', kanji:'動物', kana:'どうぶつ', pron:'도-부츠', hun:'움직일 동 · 물건 물', ex:['動物が好きです。','도-부츠가 스키데스','동물을 좋아합니다.']},
+  {cat:'batchim', ko:'연락', kanji:'連絡', kana:'れんらく', pron:'렌라쿠', hun:'이을 련 · 이을 락', ex:['あとで連絡します。','아토데 렌라쿠시마스','나중에 연락하겠습니다.']},
+  {cat:'batchim', ko:'식사', kanji:'食事', kana:'しょくじ', pron:'쇼쿠지', hun:'먹을 식 · 일 사', ex:['一緒に食事しましょう。','잇쇼니 쇼쿠지시마쇼-','같이 식사합시다.']},
+  {cat:'batchim', ko:'결혼', kanji:'結婚', kana:'けっこん', pron:'켁콘', hun:'맺을 결 · 혼인할 혼', ex:['来年結婚します。','라이넨 켁콘시마스','내년에 결혼합니다.']},
+  {cat:'batchim', ko:'학교', kanji:'学校', kana:'がっこう', pron:'각코-', hun:'배울 학 · 학교 교', ex:['学校に行きます。','각코-니 이키마스','학교에 갑니다.']},
+  {cat:'batchim', ko:'세탁', kanji:'洗濯', kana:'せんたく', pron:'센타쿠', hun:'씻을 세 · 씻을 탁', ex:['毎日洗濯します。','마이니치 센타쿠시마스','매일 빨래합니다.']},
+  {cat:'batchim', ko:'극장', kanji:'劇場', kana:'げきじょう', pron:'게키조-', hun:'심할 극 · 마당 장', ex:['劇場はどこですか。','게키조-와 도코데스카','극장은 어디입니까?']},
+  {cat:'batchim', ko:'직업', kanji:'職業', kana:'しょくぎょう', pron:'쇼쿠교-', hun:'직분 직 · 업 업', ex:['ご職業は何ですか。','고쇼쿠교-와 난데스카','직업이 무엇입니까?']},
+  {cat:'batchim', ko:'목적', kanji:'目的', kana:'もくてき', pron:'모쿠테키', hun:'눈 목 · 과녁 적', note:'입국 심사에서 자주 듣는 단어', ex:['旅行の目的は観光です。','료코-노 모쿠테키와 칸코-데스','여행 목적은 관광입니다.']},
+  {cat:'batchim', ko:'일기', kanji:'日記', kana:'にっき', pron:'닉키', hun:'날 일 · 기록할 기', ex:['毎日日記を書きます。','마이니치 닉키오 카키마스','매일 일기를 씁니다.']},
+  {cat:'batchim', ko:'필요', kanji:'必要', kana:'ひつよう', pron:'히츠요-', hun:'반드시 필 · 요긴할 요', ex:['パスポートが必要です。','파스포-토가 히츠요-데스','여권이 필요합니다.']},
+  {cat:'batchim', ko:'실례', kanji:'失礼', kana:'しつれい', pron:'시츠레-', hun:'잃을 실 · 예도 례', ex:['失礼します。','시츠레-시마스','실례하겠습니다.']},
+  {cat:'batchim', ko:'실패', kanji:'失敗', kana:'しっぱい', pron:'십파이', hun:'잃을 실 · 패할 패', ex:['失敗しても大丈夫です。','십파이시테모 다이조-부데스','실패해도 괜찮습니다.']},
+
+  // ── 여행·관광
+  {cat:'travel', ko:'관광', kanji:'観光', kana:'かんこう', pron:'칸코-', hun:'볼 관 · 빛 광', ex:['京都を観光します。','쿄-토오 칸코-시마스','교토를 관광합니다.']},
+  {cat:'travel', ko:'안내', kanji:'案内', kana:'あんない', pron:'안나이', hun:'책상 안 · 안 내', ex:['駅まで案内します。','에키마데 안나이시마스','역까지 안내하겠습니다.']},
+  {cat:'travel', ko:'여관', kanji:'旅館', kana:'りょかん', pron:'료칸', hun:'나그네 려 · 집 관', ex:['今夜は旅館に泊まります。','콘야와 료칸니 토마리마스','오늘 밤은 료칸에 묵습니다.']},
+  {cat:'travel', ko:'여권', kanji:'旅券', kana:'りょけん', pron:'료켄', hun:'나그네 려 · 문서 권', note:'일상에서는 パスポート(파스포-토)를 더 많이 씀', ex:['旅券を見せてください。','료켄오 미세테 쿠다사이','여권을 보여 주세요.']},
+  {cat:'travel', ko:'온천', kanji:'温泉', kana:'おんせん', pron:'온센', hun:'따뜻할 온 · 샘 천', ex:['温泉に入りたいです。','온센니 하이리타이데스','온천에 들어가고 싶습니다.']},
+  {cat:'travel', ko:'면세', kanji:'免税', kana:'めんぜい', pron:'멘제-', hun:'면할 면 · 세금 세', ex:['免税できますか。','멘제- 데키마스카','면세 됩니까?']},
+  {cat:'travel', ko:'단체', kanji:'団体', kana:'だんたい', pron:'단타이', hun:'둥글 단 · 몸 체', ex:['団体で予約しました。','단타이데 요야쿠시마시타','단체로 예약했습니다.']},
+  {cat:'travel', ko:'도착', kanji:'到着', kana:'とうちゃく', pron:'토-차쿠', hun:'이를 도 · 붙을 착', ex:['何時に到着しますか。','난지니 토-차쿠시마스카','몇 시에 도착합니까?']},
+  {cat:'travel', ko:'요금', kanji:'料金', kana:'りょうきん', pron:'료-킨', hun:'헤아릴 료 · 쇠 금', ex:['料金はいくらですか。','료-킨와 이쿠라데스카','요금은 얼마입니까?']},
+  {cat:'travel', ko:'무료', kanji:'無料', kana:'むりょう', pron:'무료-', hun:'없을 무 · 헤아릴 료', ex:['入場は無料です。','뉴-조-와 무료-데스','입장은 무료입니다.']},
+  {cat:'travel', ko:'유료', kanji:'有料', kana:'ゆうりょう', pron:'유-료-', hun:'있을 유 · 헤아릴 료', ex:['この駐車場は有料です。','코노 추-샤조-와 유-료-데스','이 주차장은 유료입니다.']},
+  {cat:'travel', ko:'주문', kanji:'注文', kana:'ちゅうもん', pron:'추-몬', hun:'부을 주 · 글월 문', ex:['注文をお願いします。','추-몬오 오네가이시마스','주문 부탁합니다.']},
+  {cat:'travel', ko:'요리', kanji:'料理', kana:'りょうり', pron:'료-리', hun:'헤아릴 료 · 다스릴 리', ex:['日本料理が好きです。','니혼료-리가 스키데스','일본 요리를 좋아합니다.']},
+  {cat:'travel', ko:'운전', kanji:'運転', kana:'うんてん', pron:'운텐', hun:'옮길 운 · 구를 전', ex:['運転できますか。','운텐 데키마스카','운전할 수 있습니까?']},
+  {cat:'travel', ko:'계단', kanji:'階段', kana:'かいだん', pron:'카이단', hun:'섬돌 계 · 층계 단', ex:['階段に気をつけてください。','카이단니 키오 츠케테 쿠다사이','계단 조심하세요.']},
+  {cat:'travel', ko:'지하철', kanji:'地下鉄', kana:'ちかてつ', pron:'치카테츠', hun:'땅 지 · 아래 하 · 쇠 철', ex:['地下鉄で行きます。','치카테츠데 이키마스','지하철로 갑니다.']},
+  {cat:'travel', ko:'도서관', kanji:'図書館', kana:'としょかん', pron:'토쇼칸', hun:'그림 도 · 글 서 · 집 관', ex:['図書館で本を借ります。','토쇼칸데 홍오 카리마스','도서관에서 책을 빌립니다.']},
+  {cat:'travel', ko:'태풍', kanji:'台風', kana:'たいふう', pron:'타이후-', hun:'태풍 태 · 바람 풍', note:'한국 한자는 颱風, 일본은 台風으로 씀', ex:['台風が来ています。','타이후-가 키테 이마스','태풍이 오고 있습니다.']},
+  {cat:'travel', ko:'지진', kanji:'地震', kana:'じしん', pron:'지신', hun:'땅 지 · 우레 진', ex:['昨日地震がありました。','키노- 지신가 아리마시타','어제 지진이 있었습니다.']},
+  {cat:'travel', ko:'공항', kanji:'空港', kana:'くうこう', pron:'쿠-코-', hun:'빌 공 · 항구 항', ex:['空港までどのくらいですか。','쿠-코-마데 도노쿠라이데스카','공항까지 얼마나 걸립니까?']},
+  {cat:'travel', ko:'숙박', kanji:'宿泊', kana:'しゅくはく', pron:'슈쿠하쿠', hun:'잘 숙 · 머무를 박', ex:['ホテルに宿泊します。','호테루니 슈쿠하쿠시마스','호텔에 숙박합니다.']},
+  {cat:'travel', ko:'왕복', kanji:'往復', kana:'おうふく', pron:'오-후쿠', hun:'갈 왕 · 회복할 복', ex:['往復のきっぷをください。','오-후쿠노 킷푸오 쿠다사이','왕복 표 주세요.']},
+  {cat:'travel', ko:'지도', kanji:'地図', kana:'ちず', pron:'치즈', hun:'땅 지 · 그림 도', ex:['地図をください。','치즈오 쿠다사이','지도 주세요.']},
+  {cat:'travel', ko:'신호', kanji:'信号', kana:'しんごう', pron:'신고-', hun:'믿을 신 · 이름 호', ex:['次の信号を右に曲がってください。','츠기노 신고-오 미기니 마갓테 쿠다사이','다음 신호에서 오른쪽으로 도세요.']},
+  {cat:'travel', ko:'교통', kanji:'交通', kana:'こうつう', pron:'코-츠-', hun:'사귈 교 · 통할 통', ex:['東京は交通が便利です。','토-쿄-와 코-츠-가 벤리데스','도쿄는 교통이 편리합니다.']},
+  {cat:'travel', ko:'일정', kanji:'日程', kana:'にってい', pron:'닛테-', hun:'날 일 · 한도 정', ex:['日程を確認します。','닛테-오 카쿠닌시마스','일정을 확인합니다.']},
+  {cat:'travel', ko:'박물관', kanji:'博物館', kana:'はくぶつかん', pron:'하쿠부츠칸', hun:'넓을 박 · 물건 물 · 집 관', ex:['博物館はどこですか。','하쿠부츠칸와 도코데스카','박물관은 어디입니까?']},
+  {cat:'travel', ko:'미술관', kanji:'美術館', kana:'びじゅつかん', pron:'비주츠칸', hun:'아름다울 미 · 재주 술 · 집 관', ex:['美術館に行きましょう。','비주츠칸니 이키마쇼-','미술관에 갑시다.']},
+
+  // ── 생활·사회·감정
+  {cat:'life', ko:'시간', kanji:'時間', kana:'じかん', pron:'지칸', hun:'때 시 · 사이 간', ex:['時間がありません。','지칸가 아리마셍','시간이 없습니다.']},
+  {cat:'life', ko:'시대', kanji:'時代', kana:'じだい', pron:'지다이', hun:'때 시 · 대신할 대', ex:['江戸時代の建物です。','에도지다이노 타테모노데스','에도 시대의 건물입니다.']},
+  {cat:'life', ko:'세계', kanji:'世界', kana:'せかい', pron:'세카이', hun:'인간 세 · 지경 계', ex:['世界は広いです。','세카이와 히로이데스','세계는 넓습니다.']},
+  {cat:'life', ko:'사회', kanji:'社会', kana:'しゃかい', pron:'샤카이', hun:'모일 사 · 모일 회', ex:['社会のルールを守ります。','샤카이노 루-루오 마모리마스','사회 규칙을 지킵니다.']},
+  {cat:'life', ko:'회사', kanji:'会社', kana:'かいしゃ', pron:'카이샤', hun:'모일 회 · 모일 사', ex:['会社に行きます。','카이샤니 이키마스','회사에 갑니다.']},
+  {cat:'life', ko:'회의', kanji:'会議', kana:'かいぎ', pron:'카이기', hun:'모일 회 · 의논할 의', ex:['今、会議中です。','이마 카이기추-데스','지금 회의 중입니다.']},
+  {cat:'life', ko:'문제', kanji:'問題', kana:'もんだい', pron:'몬다이', hun:'물을 문 · 제목 제', ex:['問題ありません。','몬다이 아리마셍','문제없습니다.']},
+  {cat:'life', ko:'이유', kanji:'理由', kana:'りゆう', pron:'리유-', hun:'다스릴 리 · 말미암을 유', ex:['理由を教えてください。','리유-오 오시에테 쿠다사이','이유를 알려 주세요.']},
+  {cat:'life', ko:'이해', kanji:'理解', kana:'りかい', pron:'리카이', hun:'다스릴 리 · 풀 해', ex:['よく理解できました。','요쿠 리카이 데키마시타','잘 이해했습니다.']},
+  {cat:'life', ko:'오해', kanji:'誤解', kana:'ごかい', pron:'고카이', hun:'그르칠 오 · 풀 해', ex:['それは誤解です。','소레와 고카이데스','그것은 오해입니다.']},
+  {cat:'life', ko:'의견', kanji:'意見', kana:'いけん', pron:'이켄', hun:'뜻 의 · 볼 견', ex:['意見を聞かせてください。','이켄오 키카세테 쿠다사이','의견을 들려주세요.']},
+  {cat:'life', ko:'자유', kanji:'自由', kana:'じゆう', pron:'지유-', hun:'스스로 자 · 말미암을 유', ex:['自由時間は二時間です。','지유-지칸와 니지칸데스','자유 시간은 2시간입니다.']},
+  {cat:'life', ko:'안전', kanji:'安全', kana:'あんぜん', pron:'안젠', hun:'편안 안 · 온전할 전', ex:['安全運転でお願いします。','안젠운텐데 오네가이시마스','안전 운전 부탁합니다.']},
+  {cat:'life', ko:'편리', kanji:'便利', kana:'べんり', pron:'벤리', hun:'편할 편 · 이로울 리', ex:['コンビニは便利です。','콤비니와 벤리데스','편의점은 편리합니다.']},
+  {cat:'life', ko:'감동', kanji:'感動', kana:'かんどう', pron:'칸도-', hun:'느낄 감 · 움직일 동', ex:['とても感動しました。','토테모 칸도-시마시타','매우 감동했습니다.']},
+  {cat:'life', ko:'감사', kanji:'感謝', kana:'かんしゃ', pron:'칸샤', hun:'느낄 감 · 사례할 사', ex:['心から感謝します。','코코로카라 칸샤시마스','진심으로 감사합니다.']},
+  {cat:'life', ko:'인기', kanji:'人気', kana:'にんき', pron:'닌키', hun:'사람 인 · 기운 기', ex:['この店は人気があります。','코노 미세와 닌키가 아리마스','이 가게는 인기가 있습니다.']},
+  {cat:'life', ko:'인생', kanji:'人生', kana:'じんせい', pron:'진세-', hun:'사람 인 · 날 생', ex:['人生は一度だけです。','진세-와 이치도다케데스','인생은 한 번뿐입니다.']},
+  {cat:'life', ko:'부부', kanji:'夫婦', kana:'ふうふ', pron:'후-후', hun:'지아비 부 · 지어미 부', ex:['あの二人は夫婦です。','아노 후타리와 후-후데스','저 두 사람은 부부입니다.']},
+  {cat:'life', ko:'의사', kanji:'医者', kana:'いしゃ', pron:'이샤', hun:'의원 의 · 놈 자', note:'한국어 의사는 醫師, 일본어는 医者(둘째 글자가 다름)', ex:['医者を呼んでください。','이샤오 욘데 쿠다사이','의사를 불러 주세요.']},
+  {cat:'life', ko:'주사', kanji:'注射', kana:'ちゅうしゃ', pron:'추-샤', hun:'부을 주 · 쏠 사', ex:['注射は痛いです。','추-샤와 이타이데스','주사는 아픕니다.']},
+  {cat:'life', ko:'가수', kanji:'歌手', kana:'かしゅ', pron:'카슈', hun:'노래 가 · 손 수', ex:['彼は有名な歌手です。','카레와 유-메-나 카슈데스','그는 유명한 가수입니다.']},
+  {cat:'life', ko:'사진', kanji:'写真', kana:'しゃしん', pron:'샤신', hun:'베낄 사 · 참 진', ex:['写真を撮ってもいいですか。','샤신오 톳테모 이-데스카','사진을 찍어도 됩니까?']},
+  {cat:'life', ko:'전화', kanji:'電話', kana:'でんわ', pron:'덴와', hun:'번개 전 · 말씀 화', ex:['電話番号を教えてください。','덴와방고-오 오시에테 쿠다사이','전화번호를 알려 주세요.']},
+  {cat:'life', ko:'정리', kanji:'整理', kana:'せいり', pron:'세-리', hun:'가지런할 정 · 다스릴 리', ex:['荷物を整理します。','니모츠오 세-리시마스','짐을 정리합니다.']},
+  {cat:'life', ko:'주의', kanji:'注意', kana:'ちゅうい', pron:'추-이', hun:'부을 주 · 뜻 의', ex:['足元に注意してください。','아시모토니 추-이시테 쿠다사이','발밑을 주의하세요.']},
+  {cat:'life', ko:'경제', kanji:'経済', kana:'けいざい', pron:'케-자이', hun:'지날 경 · 건널 제', ex:['日本の経済について話します。','니혼노 케-자이니 츠이테 하나시마스','일본 경제에 대해 이야기합니다.']},
+  {cat:'life', ko:'계산', kanji:'計算', kana:'けいさん', pron:'케-산', hun:'셀 계 · 셈 산', note:'식당에서 “계산해 주세요”는 보통 お会計(오카이케-)라고 함', ex:['計算が合いません。','케-산가 아이마셍','계산이 맞지 않습니다.']},
+  {cat:'life', ko:'은행', kanji:'銀行', kana:'ぎんこう', pron:'긴코-', hun:'은 은 · 다닐 행', ex:['銀行はどこですか。','긴코-와 도코데스카','은행은 어디입니까?']},
+  {cat:'life', ko:'병원', kanji:'病院', kana:'びょういん', pron:'뵤-인', hun:'병 병 · 집 원', ex:['近くに病院はありますか。','치카쿠니 뵤-인와 아리마스카','근처에 병원이 있습니까?']},
+  {cat:'life', ko:'주소', kanji:'住所', kana:'じゅうしょ', pron:'주-쇼', hun:'살 주 · 바 소', ex:['ここに住所を書いてください。','코코니 주-쇼오 카이테 쿠다사이','여기에 주소를 써 주세요.']},
+  {cat:'life', ko:'결과', kanji:'結果', kana:'けっか', pron:'켁카', hun:'맺을 결 · 실과 과', ex:['結果はあとで連絡します。','켁카와 아토데 렌라쿠시마스','결과는 나중에 연락하겠습니다.']},
+  {cat:'life', ko:'연습', kanji:'練習', kana:'れんしゅう', pron:'렌슈-', hun:'익힐 련 · 익힐 습', ex:['毎日日本語を練習します。','마이니치 니혼고오 렌슈-시마스','매일 일본어를 연습합니다.']},
+  {cat:'life', ko:'선생', kanji:'先生', kana:'せんせい', pron:'센세-', hun:'먼저 선 · 날 생', ex:['田中先生はどこですか。','타나카 센세-와 도코데스카','다나카 선생님은 어디 계십니까?']},
+
+  // ── 숫자
+  {cat:'num', ko:'일 (1)', kanji:'一', kana:'いち', pron:'이치', hun:'한 일', ex:['一番線はどこですか。','이치방센와 도코데스카','1번 승강장은 어디입니까?']},
+  {cat:'num', ko:'이 (2)', kanji:'二', kana:'に', pron:'니', hun:'두 이', ex:['二階です。','니카이데스','2층입니다.']},
+  {cat:'num', ko:'삼 (3)', kanji:'三', kana:'さん', pron:'산', hun:'석 삼', ex:['三人です。','산닌데스','세 명입니다.']},
+  {cat:'num', ko:'사 (4)', kanji:'四', kana:'し・よん', pron:'시 · 욘', hun:'넉 사', note:'し는 死(죽을 사)와 발음이 같아 보통 よん을 씀. 단, 4월은 しがつ(시가츠)', ex:['四月に行きます。','시가츠니 이키마스','4월에 갑니다.']},
+  {cat:'num', ko:'오 (5)', kanji:'五', kana:'ご', pron:'고', hun:'다섯 오', ex:['五分待ってください。','고훈 맛테 쿠다사이','5분 기다려 주세요.']},
+  {cat:'num', ko:'육 (6)', kanji:'六', kana:'ろく', pron:'로쿠', hun:'여섯 륙', ex:['六時に起きます。','로쿠지니 오키마스','6시에 일어납니다.']},
+  {cat:'num', ko:'칠 (7)', kanji:'七', kana:'しち・なな', pron:'시치 · 나나', hun:'일곱 칠', note:'しち는 いち(1)와 헷갈리기 쉬워 なな도 많이 씀', ex:['七時に出発します。','시치지니 슛파츠시마스','7시에 출발합니다.']},
+  {cat:'num', ko:'팔 (8)', kanji:'八', kana:'はち', pron:'하치', hun:'여덟 팔', ex:['八百円です。','합퍄쿠엔데스','800엔입니다.']},
+  {cat:'num', ko:'구 (9)', kanji:'九', kana:'きゅう・く', pron:'큐- · 쿠', hun:'아홉 구', note:'く는 苦(쓸 고)와 발음이 같아 보통 きゅう를 씀. 단, 9시는 くじ(쿠지)', ex:['九時に集合です。','쿠지니 슈-고-데스','9시에 집합입니다.']},
+  {cat:'num', ko:'십 (10)', kanji:'十', kana:'じゅう', pron:'주-', hun:'열 십', ex:['十人です。','주-닌데스','열 명입니다.']},
+  {cat:'num', ko:'백 (100)', kanji:'百', kana:'ひゃく', pron:'햐쿠', hun:'일백 백', ex:['百円ショップに行きます。','햐쿠엔숍푸니 이키마스','100엔숍에 갑니다.']},
+  {cat:'num', ko:'천 (1,000)', kanji:'千', kana:'せん', pron:'센', hun:'일천 천', ex:['千円です。','센엔데스','1,000엔입니다.']},
+  {cat:'num', ko:'만 (10,000)', kanji:'万', kana:'まん', pron:'만', hun:'일만 만', ex:['一万円でお願いします。','이치만엔데 오네가이시마스','1만 엔으로 낼게요.']},
+
+  // ── 음식·식당
+  {cat:'food', ko:'야채', kanji:'野菜', kana:'やさい', pron:'야사이', hun:'들 야 · 나물 채', ex:['野菜も食べてください。','야사이모 타베테 쿠다사이','채소도 드세요.']},
+  {cat:'food', ko:'과자', kanji:'菓子', kana:'かし', pron:'카시', hun:'과자 과 · 아들 자', note:'보통 お를 붙여 お菓子(오카시)라고 함', ex:['お菓子を買います。','오카시오 카이마스','과자를 삽니다.']},
+  {cat:'food', ko:'식당', kanji:'食堂', kana:'しょくどう', pron:'쇼쿠도-', hun:'먹을 식 · 집 당', ex:['食堂は二階です。','쇼쿠도-와 니카이데스','식당은 2층입니다.']},
+  {cat:'food', ko:'홍차', kanji:'紅茶', kana:'こうちゃ', pron:'코-차', hun:'붉을 홍 · 차 차', ex:['紅茶をください。','코-차오 쿠다사이','홍차 주세요.']},
+  {cat:'food', ko:'녹차', kanji:'緑茶', kana:'りょくちゃ', pron:'료쿠차', hun:'푸를 록 · 차 차', ex:['緑茶は無料です。','료쿠차와 무료-데스','녹차는 무료입니다.']},
+  {cat:'food', ko:'두부', kanji:'豆腐', kana:'とうふ', pron:'토-후', hun:'콩 두 · 썩을 부', ex:['豆腐が好きです。','토-후가 스키데스','두부를 좋아합니다.']},
+  {cat:'food', ko:'만두', kanji:'饅頭', kana:'まんじゅう', pron:'만주-', hun:'만두 만 · 머리 두', note:'일본의 まんじゅう는 팥소를 넣은 단 과자. 한국식 만두와는 다른 음식', ex:['温泉饅頭を買いました。','온센만주-오 카이마시타','온천 만주를 샀습니다.']},
+  {cat:'food', ko:'냉면', kanji:'冷麺', kana:'れいめん', pron:'레-멘', hun:'찰 랭 · 국수 면', ex:['冷麺をください。','레-멘오 쿠다사이','냉면 주세요.']},
+  {cat:'food', ko:'소주', kanji:'焼酎', kana:'しょうちゅう', pron:'쇼-추-', hun:'사를 소 · 진한 술 주', note:'한국 한자는 燒酒, 일본은 焼酎로 둘째 글자가 다름', ex:['焼酎をロックで。','쇼-추-오 록쿠데','소주 온더록으로요.']},
+  {cat:'food', ko:'청주', kanji:'清酒', kana:'せいしゅ', pron:'세-슈', hun:'맑을 청 · 술 주', ex:['清酒は日本酒のことです。','세-슈와 니혼슈노 코토데스','청주는 일본 술을 말합니다.']},
+  {cat:'food', ko:'조식', kanji:'朝食', kana:'ちょうしょく', pron:'쵸-쇼쿠', hun:'아침 조 · 먹을 식', ex:['朝食は何時からですか。','쵸-쇼쿠와 난지카라데스카','조식은 몇 시부터입니까?']},
+  {cat:'food', ko:'석식', kanji:'夕食', kana:'ゆうしょく', pron:'유-쇼쿠', hun:'저녁 석 · 먹을 식', ex:['夕食は七時です。','유-쇼쿠와 시치지데스','저녁 식사는 7시입니다.']},
+
+  // ── 거의 같음 (추가)
+  {cat:'same', ko:'기차', kanji:'汽車', kana:'きしゃ', pron:'키샤', hun:'물 끓는 김 기 · 수레 차', note:'일본에서 汽車는 주로 증기기관차를 뜻함. 일반 열차는 電車(덴샤)·列車(렛샤)', ex:['昔は汽車で旅行しました。','무카시와 키샤데 료코-시마시타','옛날에는 기차로 여행했습니다.']},
+  {cat:'same', ko:'지구', kanji:'地球', kana:'ちきゅう', pron:'치큐-', hun:'땅 지 · 공 구', ex:['地球は丸いです。','치큐-와 마루이데스','지구는 둥급니다.']},
+  {cat:'same', ko:'지리', kanji:'地理', kana:'ちり', pron:'치리', hun:'땅 지 · 다스릴 리', ex:['この辺の地理に詳しいです。','코노 헨노 치리니 쿠와시이데스','이 근처 지리를 잘 압니다.']},
+  {cat:'same', ko:'지하', kanji:'地下', kana:'ちか', pron:'치카', hun:'땅 지 · 아래 하', ex:['地下一階にあります。','치카 익카이니 아리마스','지하 1층에 있습니다.']},
+  {cat:'same', ko:'우주', kanji:'宇宙', kana:'うちゅう', pron:'우추-', hun:'집 우 · 집 주', ex:['宇宙に行きたいです。','우추-니 이키타이데스','우주에 가고 싶습니다.']},
+  {cat:'same', ko:'여유', kanji:'余裕', kana:'よゆう', pron:'요유-', hun:'남을 여 · 넉넉할 유', ex:['時間に余裕があります。','지칸니 요유-가 아리마스','시간에 여유가 있습니다.']},
+  {cat:'same', ko:'무사', kanji:'無事', kana:'ぶじ', pron:'부지', hun:'없을 무 · 일 사', ex:['無事に着きました。','부지니 츠키마시타','무사히 도착했습니다.']},
+  {cat:'same', ko:'운', kanji:'運', kana:'うん', pron:'운', hun:'옮길 운', ex:['運がいいです。','운가 이-데스','운이 좋습니다.']},
+  {cat:'same', ko:'차(마시는 차)', kanji:'茶', kana:'ちゃ', pron:'차', hun:'차 차', note:'보통 お를 붙여 お茶(오차)라고 함', ex:['お茶をどうぞ。','오차오 도-조','차 드세요.']},
+  {cat:'same', ko:'사전', kanji:'辞典', kana:'じてん', pron:'지텐', hun:'말씀 사 · 법 전', ex:['辞典で調べます。','지텐데 시라베마스','사전에서 찾아봅니다.']},
+
+  // ── 받침 변화 (추가)
+  {cat:'batchim', ko:'한국', kanji:'韓国', kana:'かんこく', pron:'칸코쿠', hun:'한국 한 · 나라 국', ex:['韓国から来ました。','칸코쿠카라 키마시타','한국에서 왔습니다.']},
+  {cat:'batchim', ko:'한국어', kanji:'韓国語', kana:'かんこくご', pron:'칸코쿠고', hun:'한국 한 · 나라 국 · 말씀 어', ex:['韓国語のメニューはありますか。','칸코쿠고노 메뉴-와 아리마스카','한국어 메뉴 있습니까?']},
+  {cat:'batchim', ko:'한국인', kanji:'韓国人', kana:'かんこくじん', pron:'칸코쿠진', hun:'한국 한 · 나라 국 · 사람 인', ex:['私は韓国人です。','와타시와 칸코쿠진데스','저는 한국인입니다.']},
+  {cat:'batchim', ko:'중국', kanji:'中国', kana:'ちゅうごく', pron:'추-고쿠', hun:'가운데 중 · 나라 국', note:'일본에는 히로시마·오카야마 등을 묶은 ‘中国地方’이라는 지역명도 있음', ex:['中国語も話せますか。','추-고쿠고모 하나세마스카','중국어도 할 수 있습니까?']},
+  {cat:'batchim', ko:'특별', kanji:'特別', kana:'とくべつ', pron:'토쿠베츠', hun:'특별할 특 · 나눌 별', ex:['今日は特別な日です。','쿄-와 토쿠베츠나 히데스','오늘은 특별한 날입니다.']},
+  {cat:'batchim', ko:'만족', kanji:'満足', kana:'まんぞく', pron:'만조쿠', hun:'찰 만 · 발 족', ex:['とても満足しました。','토테모 만조쿠시마시타','매우 만족했습니다.']},
+  {cat:'batchim', ko:'부족', kanji:'不足', kana:'ふそく', pron:'후소쿠', hun:'아닐 부 · 발 족', ex:['お金が不足しています。','오카네가 후소쿠시테 이마스','돈이 부족합니다.']},
+  {cat:'batchim', ko:'행복', kanji:'幸福', kana:'こうふく', pron:'코-후쿠', hun:'다행 행 · 복 복', ex:['幸福な時間でした。','코-후쿠나 지칸데시타','행복한 시간이었습니다.']},
+  {cat:'batchim', ko:'질문', kanji:'質問', kana:'しつもん', pron:'시츠몬', hun:'바탕 질 · 물을 문', ex:['質問があります。','시츠몬가 아리마스','질문이 있습니다.']},
+  {cat:'batchim', ko:'설명', kanji:'説明', kana:'せつめい', pron:'세츠메-', hun:'말씀 설 · 밝을 명', ex:['もう一度説明してください。','모- 이치도 세츠메-시테 쿠다사이','한 번 더 설명해 주세요.']},
+
+  // ── 여행·관광 (추가)
+  {cat:'travel', ko:'공원', kanji:'公園', kana:'こうえん', pron:'코-엔', hun:'공평할 공 · 동산 원', ex:['公園で休みます。','코-엔데 야스미마스','공원에서 쉽니다.']},
+  {cat:'travel', ko:'자동차', kanji:'自動車', kana:'じどうしゃ', pron:'지도-샤', hun:'스스로 자 · 움직일 동 · 수레 차', ex:['自動車で行きます。','지도-샤데 이키마스','자동차로 갑니다.']},
+  {cat:'travel', ko:'자전거', kanji:'自転車', kana:'じてんしゃ', pron:'지텐샤', hun:'스스로 자 · 구를 전 · 수레 차', ex:['自転車を借りたいです。','지텐샤오 카리타이데스','자전거를 빌리고 싶습니다.']},
+  {cat:'travel', ko:'주차장', kanji:'駐車場', kana:'ちゅうしゃじょう', pron:'추-샤조-', hun:'머무를 주 · 수레 차 · 마당 장', ex:['駐車場はありますか。','추-샤조-와 아리마스카','주차장이 있습니까?']},
+  {cat:'travel', ko:'시내', kanji:'市内', kana:'しない', pron:'시나이', hun:'저자 시 · 안 내', ex:['市内観光をします。','시나이칸코-오 시마스','시내 관광을 합니다.']},
+  {cat:'travel', ko:'기념', kanji:'記念', kana:'きねん', pron:'키넨', hun:'기록할 기 · 생각 념', ex:['記念に写真を撮りましょう。','키넨니 샤신오 토리마쇼-','기념으로 사진을 찍읍시다.']},
+  {cat:'travel', ko:'가격', kanji:'価格', kana:'かかく', pron:'카카쿠', hun:'값 가 · 격식 격', ex:['価格は税込みです。','카카쿠와 제-코미데스','가격은 세금 포함입니다.']},
+  {cat:'travel', ko:'고급', kanji:'高級', kana:'こうきゅう', pron:'코-큐-', hun:'높을 고 · 등급 급', ex:['高級な旅館ですね。','코-큐-나 료칸데스네','고급 료칸이네요.']},
+
+  // ── 생활·사회 (추가)
+  {cat:'life', ko:'선배', kanji:'先輩', kana:'せんぱい', pron:'셈파이', hun:'먼저 선 · 무리 배', ex:['会社の先輩です。','카이샤노 셈파이데스','회사 선배입니다.']},
+  {cat:'life', ko:'후배', kanji:'後輩', kana:'こうはい', pron:'코-하이', hun:'뒤 후 · 무리 배', ex:['彼は私の後輩です。','카레와 와타시노 코-하이데스','그는 제 후배입니다.']},
+  {cat:'life', ko:'사장', kanji:'社長', kana:'しゃちょう', pron:'샤쵸-', hun:'모일 사 · 어른 장', ex:['社長はいらっしゃいますか。','샤쵸-와 이랏샤이마스카','사장님 계십니까?']},
+  {cat:'life', ko:'부장', kanji:'部長', kana:'ぶちょう', pron:'부쵸-', hun:'거느릴 부 · 어른 장', ex:['部長に報告します。','부쵸-니 호-코쿠시마스','부장님께 보고합니다.']},
+  {cat:'life', ko:'동료', kanji:'同僚', kana:'どうりょう', pron:'도-료-', hun:'한가지 동 · 동료 료', ex:['同僚と食事します。','도-료-토 쇼쿠지시마스','동료와 식사합니다.']},
+  {cat:'life', ko:'소개', kanji:'紹介', kana:'しょうかい', pron:'쇼-카이', hun:'이을 소 · 낄 개', ex:['友達を紹介します。','토모다치오 쇼-카이시마스','친구를 소개하겠습니다.']},
+  {cat:'life', ko:'기회', kanji:'機会', kana:'きかい', pron:'키카이', hun:'틀 기 · 모일 회', note:'機械(기계)와 발음이 똑같음', ex:['またの機会にお願いします。','마타노 키카이니 오네가이시마스','다음 기회에 부탁합니다.']},
+  {cat:'life', ko:'기계', kanji:'機械', kana:'きかい', pron:'키카이', hun:'틀 기 · 기계 계', note:'機会(기회)와 발음이 똑같음', ex:['この機械は使えません。','코노 키카이와 츠카에마셍','이 기계는 쓸 수 없습니다.']},
+  {cat:'life', ko:'사고', kanji:'事故', kana:'じこ', pron:'지코', hun:'일 사 · 연고 고', ex:['事故がありました。','지코가 아리마시타','사고가 있었습니다.']},
+  {cat:'life', ko:'사용', kanji:'使用', kana:'しよう', pron:'시요-', hun:'하여금 사 · 쓸 용', ex:['使用中です。','시요-추-데스','사용 중입니다.']},
+  {cat:'life', ko:'건강', kanji:'健康', kana:'けんこう', pron:'켄코-', hun:'굳셀 건 · 편안 강', ex:['健康がいちばん大事です。','켄코-가 이치방 다이지데스','건강이 가장 중요합니다.']},
+  {cat:'life', ko:'인간', kanji:'人間', kana:'にんげん', pron:'닌겐', hun:'사람 인 · 사이 간', ex:['人間は一人では生きられません。','닌겐와 히토리데와 이키라레마셍','사람은 혼자서는 살 수 없습니다.']},
+  {cat:'life', ko:'기대', kanji:'期待', kana:'きたい', pron:'키타이', hun:'기약할 기 · 기다릴 대', ex:['明日の旅行に期待しています。','아시타노 료코-니 키타이시테 이마스','내일 여행을 기대하고 있습니다.']},
+  {cat:'life', ko:'보통', kanji:'普通', kana:'ふつう', pron:'후츠-', hun:'넓을 보 · 통할 통', note:'열차 종류의 普通는 ‘모든 역에 서는 완행’', ex:['この電車は普通です。','코노 덴샤와 후츠-데스','이 전철은 완행입니다.']},
+
+  // ── 요일·때
+  {cat:'time', ko:'월요일', kanji:'月曜日', kana:'げつようび', pron:'게츠요-비', hun:'달 월 · 빛날 요 · 날 일', ex:['月曜日は休みです。','게츠요-비와 야스미데스','월요일은 휴무입니다.']},
+  {cat:'time', ko:'화요일', kanji:'火曜日', kana:'かようび', pron:'카요-비', hun:'불 화 · 빛날 요 · 날 일', ex:['火曜日に出発します。','카요-비니 슛파츠시마스','화요일에 출발합니다.']},
+  {cat:'time', ko:'수요일', kanji:'水曜日', kana:'すいようび', pron:'스이요-비', hun:'물 수 · 빛날 요 · 날 일', ex:['水曜日は雨です。','스이요-비와 아메데스','수요일은 비가 옵니다.']},
+  {cat:'time', ko:'목요일', kanji:'木曜日', kana:'もくようび', pron:'모쿠요-비', hun:'나무 목 · 빛날 요 · 날 일', ex:['木曜日に帰ります。','모쿠요-비니 카에리마스','목요일에 돌아갑니다.']},
+  {cat:'time', ko:'금요일', kanji:'金曜日', kana:'きんようび', pron:'킨요-비', hun:'쇠 금 · 빛날 요 · 날 일', ex:['金曜日の夜は混みます。','킨요-비노 요루와 코미마스','금요일 밤은 붐빕니다.']},
+  {cat:'time', ko:'토요일', kanji:'土曜日', kana:'どようび', pron:'도요-비', hun:'흙 토 · 빛날 요 · 날 일', ex:['土曜日に会いましょう。','도요-비니 아이마쇼-','토요일에 만납시다.']},
+  {cat:'time', ko:'일요일', kanji:'日曜日', kana:'にちようび', pron:'니치요-비', hun:'날 일 · 빛날 요 · 날 일', ex:['日曜日は家族と過ごします。','니치요-비와 카조쿠토 스고시마스','일요일은 가족과 보냅니다.']},
+  {cat:'time', ko:'오전', kanji:'午前', kana:'ごぜん', pron:'고젠', hun:'낮 오 · 앞 전', ex:['午前十時に集合です。','고젠 주-지니 슈-고-데스','오전 10시에 집합입니다.']},
+  {cat:'time', ko:'오후', kanji:'午後', kana:'ごご', pron:'고고', hun:'낮 오 · 뒤 후', ex:['午後は自由時間です。','고고와 지유-지칸데스','오후는 자유 시간입니다.']},
+  {cat:'time', ko:'매일', kanji:'毎日', kana:'まいにち', pron:'마이니치', hun:'매양 매 · 날 일', ex:['毎日暑いです。','마이니치 아츠이데스','매일 덥습니다.']},
+  {cat:'time', ko:'매주', kanji:'毎週', kana:'まいしゅう', pron:'마이슈-', hun:'매양 매 · 돌 주', ex:['毎週日本語を習います。','마이슈- 니혼고오 나라이마스','매주 일본어를 배웁니다.']},
+  {cat:'time', ko:'내년', kanji:'来年', kana:'らいねん', pron:'라이넨', hun:'올 래 · 해 년', ex:['来年また来ます。','라이넨 마타 키마스','내년에 또 오겠습니다.']},
+  {cat:'time', ko:'작년', kanji:'昨年', kana:'さくねん', pron:'사쿠넨', hun:'어제 작 · 해 년', note:'일상 대화에서는 去年(きょねん, 쿄넨)을 더 많이 씀', ex:['昨年オープンしたホテルです。','사쿠넨 오-푼시타 호테루데스','작년에 문을 연 호텔입니다.']},
+  {cat:'time', ko:'평일', kanji:'平日', kana:'へいじつ', pron:'헤-지츠', hun:'평평할 평 · 날 일', ex:['平日は空いています。','헤-지츠와 아이테 이마스','평일은 한산합니다.']},
+  {cat:'time', ko:'휴일', kanji:'休日', kana:'きゅうじつ', pron:'큐-지츠', hun:'쉴 휴 · 날 일', ex:['休日は混みます。','큐-지츠와 코미마스','휴일은 붐빕니다.']},
+
+  // ── 표지판·안내문
+  {cat:'sign', ko:'금연', kanji:'禁煙', kana:'きんえん', pron:'킨엔', hun:'금할 금 · 연기 연', ex:['ここは禁煙です。','코코와 킨엔데스','여기는 금연입니다.']},
+  {cat:'sign', ko:'금지', kanji:'禁止', kana:'きんし', pron:'킨시', hun:'금할 금 · 그칠 지', ex:['撮影禁止です。','사츠에-킨시데스','촬영 금지입니다.']},
+  {cat:'sign', ko:'비상구', kanji:'非常口', kana:'ひじょうぐち', pron:'히조-구치', hun:'아닐 비 · 떳떳할 상 · 입 구', note:'口는 ‘구’가 아니라 훈독 くち(구치)로 읽음', ex:['非常口はあちらです。','히조-구치와 아치라데스','비상구는 저쪽입니다.']},
+  {cat:'sign', ko:'영업 중', kanji:'営業中', kana:'えいぎょうちゅう', pron:'에-교-추-', hun:'경영할 영 · 업 업 · 가운데 중', ex:['今は営業中です。','이마와 에-교-추-데스','지금은 영업 중입니다.']},
+  {cat:'sign', ko:'준비 중', kanji:'準備中', kana:'じゅんびちゅう', pron:'준비추-', hun:'준할 준 · 갖출 비 · 가운데 중', note:'가게 문에 걸려 있으면 ‘아직 문을 열지 않음’이라는 뜻', ex:['お店はまだ準備中です。','오미세와 마다 준비추-데스','가게는 아직 준비 중입니다.']},
+  {cat:'sign', ko:'정기 휴일', kanji:'定休日', kana:'ていきゅうび', pron:'테-큐-비', hun:'정할 정 · 쉴 휴 · 날 일', ex:['定休日は水曜日です。','테-큐-비와 스이요-비데스','정기 휴일은 수요일입니다.']},
+  {cat:'sign', ko:'만차', kanji:'満車', kana:'まんしゃ', pron:'만샤', hun:'찰 만 · 수레 차', note:'주차장 표지. 빈자리가 있으면 空車(くうしゃ, 쿠-샤)', ex:['駐車場は満車です。','추-샤조-와 만샤데스','주차장이 만차입니다.']},
+  {cat:'sign', ko:'공사 중', kanji:'工事中', kana:'こうじちゅう', pron:'코-지추-', hun:'장인 공 · 일 사 · 가운데 중', ex:['この道は工事中です。','코노 미치와 코-지추-데스','이 길은 공사 중입니다.']},
+  {cat:'sign', ko:'안내소', kanji:'案内所', kana:'あんないじょ', pron:'안나이조', hun:'책상 안 · 안 내 · 바 소', ex:['観光案内所はどこですか。','칸코-안나이조와 도코데스카','관광 안내소는 어디입니까?']},
+  {cat:'sign', ko:'화장실', kanji:'化粧室', kana:'けしょうしつ', pron:'케쇼-시츠', hun:'될 화 · 단장할 장 · 집 실', note:'표지판에 주로 쓰임. 말로는 トイレ(토이레)가 일반적', ex:['化粧室は二階にあります。','케쇼-시츠와 니카이니 아리마스','화장실은 2층에 있습니다.']},
+  {cat:'sign', ko:'매점', kanji:'売店', kana:'ばいてん', pron:'바이텐', hun:'팔 매 · 가게 점', ex:['売店で水を買います。','바이텐데 미즈오 카이마스','매점에서 물을 삽니다.']},
+  {cat:'sign', ko:'시각표', kanji:'時刻表', kana:'じこくひょう', pron:'지코쿠효-', hun:'때 시 · 새길 각 · 겉 표', ex:['時刻表を見てください。','지코쿠효-오 미테 쿠다사이','시각표를 봐 주세요.']},
+
+  // ── 일본어에서 들어온 말
+  {cat:'loan', ko:'가방', kanji:'鞄', kana:'かばん', pron:'카방', hun:'', note:'일본어 かばん에서 들어온 말', ex:['かばんをなくしました。','카방오 나쿠시마시타','가방을 잃어버렸습니다.']},
+  {cat:'loan', ko:'구두', kanji:'靴', kana:'くつ', pron:'쿠츠', hun:'', note:'일본어 くつ에서 들어온 말. 일본어에서는 구두만이 아니라 신발 전체를 뜻함', ex:['靴を脱いでください。','쿠츠오 누이데 쿠다사이','신발을 벗어 주세요.']},
+  {cat:'loan', ko:'우동', kanji:'うどん', kana:'うどん', pron:'우동', hun:'', ex:['うどんを二つください。','우동오 후타츠 쿠다사이','우동 두 개 주세요.']},
+  {cat:'loan', ko:'오뎅', kanji:'おでん', kana:'おでん', pron:'오뎅', hun:'', note:'표준어는 ‘어묵’. 일본의 おでん은 어묵·무·달걀 등을 국물에 끓인 요리 전체를 뜻함', ex:['コンビニでおでんを買いました。','콤비니데 오뎅오 카이마시타','편의점에서 오뎅을 샀습니다.']},
+  {cat:'loan', ko:'와사비', kanji:'わさび', kana:'わさび', pron:'와사비', hun:'', note:'표준어는 ‘고추냉이’', ex:['わさび抜きでお願いします。','와사비누키데 오네가이시마스','와사비 빼고 부탁합니다.']},
+  {cat:'loan', ko:'돈가스', kanji:'とんかつ', kana:'とんかつ', pron:'톤카츠', hun:'', ex:['とんかつ定食をください。','톤카츠테-쇼쿠오 쿠다사이','돈가스 정식 주세요.']},
+  {cat:'loan', ko:'사시미', kanji:'刺身', kana:'さしみ', pron:'사시미', hun:'', note:'표준어는 ‘생선회’', ex:['刺身が食べたいです。','사시미가 타베타이데스','회를 먹고 싶습니다.']},
+  {cat:'loan', ko:'스시', kanji:'寿司', kana:'すし', pron:'스시', hun:'', note:'표준어는 ‘초밥’. 보통 お를 붙여 お寿司(오스시)라고 함', ex:['お寿司を食べに行きましょう。','오스시오 타베니 이키마쇼-','초밥 먹으러 갑시다.']},
+  {cat:'loan', ko:'라면', kanji:'ラーメン', kana:'ラーメン', pron:'라-멘', hun:'', note:'한국어 ‘라면’은 일본어 ラーメン에서 들어온 말', ex:['ラーメンが好きです。','라-멘가 스키데스','라멘을 좋아합니다.']},
+  {cat:'loan', ko:'쓰나미', kanji:'津波', kana:'つなみ', pron:'츠나미', hun:'', note:'우리말로는 ‘지진해일’', ex:['津波に注意してください。','츠나미니 추-이시테 쿠다사이','쓰나미에 주의하세요.']},
+
+  // ── 3차 추가: 여행·관광
+  {cat:'travel', ko:'입국', kanji:'入国', kana:'にゅうこく', pron:'뉴-코쿠', hun:'들 입 · 나라 국', ex:['入国審査はこちらです。','뉴-코쿠신사와 코치라데스','입국 심사는 이쪽입니다.']},
+  {cat:'travel', ko:'출국', kanji:'出国', kana:'しゅっこく', pron:'슉코쿠', hun:'날 출 · 나라 국', ex:['明日出国します。','아시타 슉코쿠시마스','내일 출국합니다.']},
+  {cat:'travel', ko:'세관', kanji:'税関', kana:'ぜいかん', pron:'제-칸', hun:'세금 세 · 관계할 관', ex:['税関で荷物を見せます。','제-칸데 니모츠오 미세마스','세관에서 짐을 보여 줍니다.']},
+  {cat:'travel', ko:'국제선', kanji:'国際線', kana:'こくさいせん', pron:'코쿠사이센', hun:'나라 국 · 사이 제 · 줄 선', ex:['国際線のターミナルはどこですか。','코쿠사이센노 타-미나루와 도코데스카','국제선 터미널은 어디입니까?']},
+  {cat:'travel', ko:'국내선', kanji:'国内線', kana:'こくないせん', pron:'코쿠나이센', hun:'나라 국 · 안 내 · 줄 선', ex:['国内線に乗り換えます。','코쿠나이센니 노리카에마스','국내선으로 갈아탑니다.']},
+  {cat:'travel', ko:'좌석', kanji:'座席', kana:'ざせき', pron:'자세키', hun:'자리 좌 · 자리 석', ex:['座席を倒してもいいですか。','자세키오 타오시테모 이-데스카','좌석을 젖혀도 됩니까?']},
+  {cat:'travel', ko:'지정석', kanji:'指定席', kana:'していせき', pron:'시테-세키', hun:'가리킬 지 · 정할 정 · 자리 석', note:'열차에서 미리 자리를 정해 두는 칸', ex:['指定席を二枚ください。','시테-세키오 니마이 쿠다사이','지정석 두 장 주세요.']},
+  {cat:'travel', ko:'자유석', kanji:'自由席', kana:'じゆうせき', pron:'지유-세키', hun:'스스로 자 · 말미암을 유 · 자리 석', note:'자리 지정 없이 빈자리에 앉는 칸', ex:['自由席は何号車ですか。','지유-세키와 난고-샤데스카','자유석은 몇 호차입니까?']},
+  {cat:'travel', ko:'특급', kanji:'特急', kana:'とっきゅう', pron:'톡큐-', hun:'특별할 특 · 급할 급', ex:['特急に乗りましょう。','톡큐-니 노리마쇼-','특급을 탑시다.']},
+  {cat:'travel', ko:'급행', kanji:'急行', kana:'きゅうこう', pron:'큐-코-', hun:'급할 급 · 다닐 행', ex:['この急行は京都に止まりますか。','코노 큐-코-와 쿄-토니 토마리마스카','이 급행은 교토에 섭니까?']},
+  {cat:'travel', ko:'신간선', kanji:'新幹線', kana:'しんかんせん', pron:'신칸센', hun:'새 신 · 줄기 간 · 줄 선', note:'한국에서도 보통 ‘신칸센’이라고 부름', ex:['新幹線で大阪へ行きます。','신칸센데 오-사카에 이키마스','신칸센으로 오사카에 갑니다.']},
+  {cat:'travel', ko:'전차', kanji:'電車', kana:'でんしゃ', pron:'덴샤', hun:'번개 전 · 수레 차', note:'한국어 ‘전차(노면전차)’와 달리 일반 ‘전철’을 뜻함', ex:['電車で行きましょう。','덴샤데 이키마쇼-','전철로 갑시다.']},
+  {cat:'travel', ko:'현금', kanji:'現金', kana:'げんきん', pron:'겐킨', hun:'나타날 현 · 쇠 금', ex:['現金で払います。','겐킨데 하라이마스','현금으로 내겠습니다.']},
+  {cat:'travel', ko:'영수증', kanji:'領収書', kana:'りょうしゅうしょ', pron:'료-슈-쇼', hun:'거느릴 령 · 거둘 수 · 글 서', ex:['領収書をください。','료-슈-쇼오 쿠다사이','영수증 주세요.']},
+  {cat:'travel', ko:'세금', kanji:'税金', kana:'ぜいきん', pron:'제-킨', hun:'세금 세 · 쇠 금', ex:['税金は含まれていますか。','제-킨와 후쿠마레테 이마스카','세금은 포함되어 있습니까?']},
+  {cat:'travel', ko:'문화', kanji:'文化', kana:'ぶんか', pron:'붕카', hun:'글월 문 · 될 화', ex:['日本の文化を学びます。','니혼노 붕카오 마나비마스','일본 문화를 배웁니다.']},
+  {cat:'travel', ko:'역사', kanji:'歴史', kana:'れきし', pron:'레키시', hun:'지날 력 · 역사 사', ex:['このお寺は歴史が長いです。','코노 오테라와 레키시가 나가이데스','이 절은 역사가 깁니다.']},
+  {cat:'travel', ko:'자연', kanji:'自然', kana:'しぜん', pron:'시젠', hun:'스스로 자 · 그럴 연', ex:['ここは自然が豊かです。','코코와 시젠가 유타카데스','이곳은 자연이 풍부합니다.']},
+  {cat:'travel', ko:'신사', kanji:'神社', kana:'じんじゃ', pron:'진자', hun:'귀신 신 · 모일 사', ex:['有名な神社に行きます。','유-메-나 진자니 이키마스','유명한 신사에 갑니다.']},
+  {cat:'travel', ko:'세계유산', kanji:'世界遺産', kana:'せかいいさん', pron:'세카이이산', hun:'인간 세 · 지경 계 · 남길 유 · 낳을 산', ex:['ここは世界遺産です。','코코와 세카이이산데스','이곳은 세계유산입니다.']},
+  {cat:'travel', ko:'국립공원', kanji:'国立公園', kana:'こくりつこうえん', pron:'코쿠리츠코-엔', hun:'나라 국 · 설 립 · 공평할 공 · 동산 원', ex:['国立公園を散歩しました。','코쿠리츠코-엔오 산포시마시타','국립공원을 산책했습니다.']},
+  {cat:'travel', ko:'대사관', kanji:'大使館', kana:'たいしかん', pron:'타이시칸', hun:'큰 대 · 하여금 사 · 집 관', ex:['韓国大使館に連絡してください。','칸코쿠타이시칸니 렌라쿠시테 쿠다사이','한국 대사관에 연락해 주세요.']},
+  {cat:'travel', ko:'경찰', kanji:'警察', kana:'けいさつ', pron:'케-사츠', hun:'경계할 경 · 살필 찰', ex:['警察を呼んでください。','케-사츠오 욘데 쿠다사이','경찰을 불러 주세요.']},
+  {cat:'travel', ko:'객실', kanji:'客室', kana:'きゃくしつ', pron:'캬쿠시츠', hun:'손 객 · 집 실', ex:['客室は五階です。','캬쿠시츠와 고카이데스','객실은 5층입니다.']},
+  {cat:'travel', ko:'대욕장', kanji:'大浴場', kana:'だいよくじょう', pron:'다이요쿠조-', hun:'큰 대 · 목욕할 욕 · 마당 장', note:'호텔·료칸의 공용 대형 목욕탕', ex:['大浴場は何時までですか。','다이요쿠조-와 난지마데데스카','대욕장은 몇 시까지입니까?']},
+  {cat:'travel', ko:'구급차', kanji:'救急車', kana:'きゅうきゅうしゃ', pron:'큐-큐-샤', hun:'구원할 구 · 급할 급 · 수레 차', note:'일본도 구급차·소방은 119(한국과 같음)', ex:['救急車を呼んでください。','큐-큐-샤오 욘데 쿠다사이','구급차를 불러 주세요.']},
+  {cat:'travel', ko:'유실물', kanji:'遺失物', kana:'いしつぶつ', pron:'이시츠부츠', hun:'남길 유 · 잃을 실 · 물건 물', note:'말로는 忘れ物(와스레모노)를 더 많이 씀', ex:['遺失物センターはどこですか。','이시츠부츠센타-와 도코데스카','유실물 센터는 어디입니까?']},
+
+  // ── 3차 추가: 생활·사회
+  {cat:'life', ko:'유명', kanji:'有名', kana:'ゆうめい', pron:'유-메-', hun:'있을 유 · 이름 명', ex:['ここは温泉で有名です。','코코와 온센데 유-메-데스','이곳은 온천으로 유명합니다.']},
+  {cat:'life', ko:'중요', kanji:'重要', kana:'じゅうよう', pron:'주-요-', hun:'무거울 중 · 요긴할 요', ex:['これは重要な書類です。','코레와 주-요-나 쇼루이데스','이것은 중요한 서류입니다.']},
+  {cat:'life', ko:'기본', kanji:'基本', kana:'きほん', pron:'키혼', hun:'터 기 · 근본 본', ex:['基本の挨拶を覚えましょう。','키혼노 아이사츠오 오보에마쇼-','기본 인사를 외웁시다.']},
+  {cat:'life', ko:'정보', kanji:'情報', kana:'じょうほう', pron:'조-호-', hun:'뜻 정 · 알릴 보', ex:['観光情報を教えてください。','칸코-조-호-오 오시에테 쿠다사이','관광 정보를 알려 주세요.']},
+  {cat:'life', ko:'성격', kanji:'性格', kana:'せいかく', pron:'세-카쿠', hun:'성품 성 · 격식 격', ex:['彼は明るい性格です。','카레와 아카루이 세-카쿠데스','그는 밝은 성격입니다.']},
+  {cat:'life', ko:'주인', kanji:'主人', kana:'しゅじん', pron:'슈진', hun:'임금 주 · 사람 인', note:'‘남편’이라는 뜻으로도 많이 씀 (主人 = 우리 남편)', ex:['主人は会社員です。','슈진와 카이샤인데스','남편은 회사원입니다.']},
+  {cat:'life', ko:'여성', kanji:'女性', kana:'じょせい', pron:'조세-', hun:'여자 녀 · 성품 성', ex:['女性専用車両です。','조세-센요-샤료-데스','여성 전용 차량입니다.']},
+  {cat:'life', ko:'남성', kanji:'男性', kana:'だんせい', pron:'단세-', hun:'사내 남 · 성품 성', ex:['男性のお客様はこちらへどうぞ。','단세-노 오캬쿠사마와 코치라에 도-조','남성 손님은 이쪽으로 오세요.']},
+  {cat:'life', ko:'가정', kanji:'家庭', kana:'かてい', pron:'카테-', hun:'집 가 · 뜰 정', ex:['家庭料理が好きです。','카테-료-리가 스키데스','가정 요리를 좋아합니다.']},
+  {cat:'life', ko:'숙제', kanji:'宿題', kana:'しゅくだい', pron:'슈쿠다이', hun:'잘 숙 · 제목 제', ex:['宿題が多いです。','슈쿠다이가 오-이데스','숙제가 많습니다.']},
+  {cat:'life', ko:'시험', kanji:'試験', kana:'しけん', pron:'시켄', hun:'시험 시 · 시험 험', ex:['来月日本語の試験があります。','라이게츠 니혼고노 시켄가 아리마스','다음 달 일본어 시험이 있습니다.']},
+  {cat:'life', ko:'연구', kanji:'研究', kana:'けんきゅう', pron:'켄큐-', hun:'갈 연 · 연구할 구', ex:['大学で歴史を研究しています。','다이가쿠데 레키시오 켄큐-시테 이마스','대학에서 역사를 연구하고 있습니다.']},
+  {cat:'life', ko:'번호', kanji:'番号', kana:'ばんごう', pron:'방고-', hun:'차례 번 · 이름 호', ex:['部屋の番号は何番ですか。','헤야노 방고-와 남반데스카','방 번호는 몇 번입니까?']},
+  {cat:'life', ko:'한자', kanji:'漢字', kana:'かんじ', pron:'칸지', hun:'한수 한 · 글자 자', ex:['漢字が読めます。','칸지가 요메마스','한자를 읽을 수 있습니다.']},
+  {cat:'life', ko:'두통', kanji:'頭痛', kana:'ずつう', pron:'즈츠-', hun:'머리 두 · 아플 통', ex:['頭痛がします。','즈츠-가 시마스','두통이 있습니다.']},
+  {cat:'life', ko:'약국', kanji:'薬局', kana:'やっきょく', pron:'약쿄쿠', hun:'약 약 · 판 국', ex:['近くに薬局はありますか。','치카쿠니 약쿄쿠와 아리마스카','근처에 약국이 있습니까?']},
+  {cat:'life', ko:'입원', kanji:'入院', kana:'にゅういん', pron:'뉴-인', hun:'들 입 · 집 원', ex:['父が入院しました。','치치가 뉴-인시마시타','아버지가 입원했습니다.']},
+
+  // ── 3차 추가: 표지판
+  {cat:'sign', ko:'위험', kanji:'危険', kana:'きけん', pron:'키켄', hun:'위태할 위 · 험할 험', ex:['危険ですから入らないでください。','키켄데스카라 하이라나이데 쿠다사이','위험하니 들어가지 마세요.']},
+  {cat:'sign', ko:'일방통행', kanji:'一方通行', kana:'いっぽうつうこう', pron:'입포-츠-코-', hun:'한 일 · 모 방 · 통할 통 · 다닐 행', ex:['この道は一方通行です。','코노 미치와 입포-츠-코-데스','이 길은 일방통행입니다.']},
+  {cat:'sign', ko:'소화기', kanji:'消火器', kana:'しょうかき', pron:'쇼-카키', hun:'사라질 소 · 불 화 · 그릇 기', ex:['消火器はここにあります。','쇼-카키와 코코니 아리마스','소화기는 여기 있습니다.']},
+  {cat:'sign', ko:'휴업', kanji:'休業', kana:'きゅうぎょう', pron:'큐-교-', hun:'쉴 휴 · 업 업', note:'本日休業(혼지츠 큐-교-) = 오늘 휴업', ex:['本日は休業です。','혼지츠와 큐-교-데스','오늘은 휴업입니다.']},
+
+  // ── 3차 추가: 요일·때 / 음식
+  {cat:'time', ko:'주말', kanji:'週末', kana:'しゅうまつ', pron:'슈-마츠', hun:'돌 주 · 끝 말', ex:['週末は混みます。','슈-마츠와 코미마스','주말은 붐빕니다.']},
+  {cat:'time', ko:'연휴', kanji:'連休', kana:'れんきゅう', pron:'렌큐-', hun:'이을 련 · 쉴 휴', ex:['連休に旅行します。','렌큐-니 료코-시마스','연휴에 여행합니다.']},
+  {cat:'food', ko:'정식', kanji:'定食', kana:'ていしょく', pron:'테-쇼쿠', hun:'정할 정 · 먹을 식', ex:['焼き魚定食をください。','야키자카나테-쇼쿠오 쿠다사이','생선구이 정식 주세요.']},
+
+  // ── 서양어에서 온 외래어
+  {cat:'eng', ko:'택시', kanji:'タクシー', kana:'タクシー', pron:'타쿠시-', hun:'', ex:['タクシーを呼んでください。','타쿠시-오 욘데 쿠다사이','택시를 불러 주세요.']},
+  {cat:'eng', ko:'버스', kanji:'バス', kana:'バス', pron:'바스', hun:'', ex:['バス停はどこですか。','바스테-와 도코데스카','버스 정류장은 어디입니까?']},
+  {cat:'eng', ko:'호텔', kanji:'ホテル', kana:'ホテル', pron:'호테루', hun:'', ex:['ホテルまでお願いします。','호테루마데 오네가이시마스','호텔까지 부탁합니다.']},
+  {cat:'eng', ko:'커피', kanji:'コーヒー', kana:'コーヒー', pron:'코-히-', hun:'', ex:['コーヒーを一つください。','코-히-오 히토츠 쿠다사이','커피 하나 주세요.']},
+  {cat:'eng', ko:'주스', kanji:'ジュース', kana:'ジュース', pron:'주-스', hun:'', ex:['オレンジジュースをください。','오렌지주-스오 쿠다사이','오렌지 주스 주세요.']},
+  {cat:'eng', ko:'맥주(비어)', kanji:'ビール', kana:'ビール', pron:'비-루', hun:'', ex:['ビールを二つください。','비-루오 후타츠 쿠다사이','맥주 두 잔 주세요.']},
+  {cat:'eng', ko:'메뉴', kanji:'メニュー', kana:'メニュー', pron:'메뉴-', hun:'', ex:['メニューを見せてください。','메뉴-오 미세테 쿠다사이','메뉴 보여 주세요.']},
+  {cat:'eng', ko:'화장실(토일렛)', kanji:'トイレ', kana:'トイレ', pron:'토이레', hun:'', ex:['トイレはどこですか。','토이레와 도코데스카','화장실은 어디입니까?']},
+  {cat:'eng', ko:'엘리베이터', kanji:'エレベーター', kana:'エレベーター', pron:'에레베-타-', hun:'', ex:['エレベーターはあちらです。','에레베-타-와 아치라데스','엘리베이터는 저쪽입니다.']},
+  {cat:'eng', ko:'에스컬레이터', kanji:'エスカレーター', kana:'エスカレーター', pron:'에스카레-타-', hun:'', ex:['エスカレーターで二階へ行きます。','에스카레-타-데 니카이에 이키마스','에스컬레이터로 2층에 갑니다.']},
+  {cat:'eng', ko:'티켓', kanji:'チケット', kana:'チケット', pron:'치켓토', hun:'', ex:['チケットを買いました。','치켓토오 카이마시타','티켓을 샀습니다.']},
+  {cat:'eng', ko:'여권(패스포트)', kanji:'パスポート', kana:'パスポート', pron:'파스포-토', hun:'', ex:['パスポートを見せてください。','파스포-토오 미세테 쿠다사이','여권을 보여 주세요.']},
+  {cat:'eng', ko:'체크인', kanji:'チェックイン', kana:'チェックイン', pron:'첵쿠인', hun:'', ex:['チェックインは何時からですか。','첵쿠인와 난지카라데스카','체크인은 몇 시부터입니까?']},
+  {cat:'eng', ko:'체크아웃', kanji:'チェックアウト', kana:'チェックアウト', pron:'첵쿠아우토', hun:'', ex:['チェックアウトは十時です。','첵쿠아우토와 주-지데스','체크아웃은 10시입니다.']},
+  {cat:'eng', ko:'로비', kanji:'ロビー', kana:'ロビー', pron:'로비-', hun:'', ex:['ロビーで待っています。','로비-데 맛테 이마스','로비에서 기다리고 있겠습니다.']},
+  {cat:'eng', ko:'카메라', kanji:'カメラ', kana:'カメラ', pron:'카메라', hun:'', ex:['カメラを忘れました。','카메라오 와스레마시타','카메라를 두고 왔습니다.']},
+  {cat:'eng', ko:'스마트폰', kanji:'スマホ', kana:'スマホ', pron:'스마호', hun:'', note:'スマートフォン(스마-토혼)의 줄임말', ex:['スマホを充電したいです。','스마호오 주-덴시타이데스','스마트폰을 충전하고 싶습니다.']},
+  {cat:'eng', ko:'편의점', kanji:'コンビニ', kana:'コンビニ', pron:'콤비니', hun:'', note:'コンビニエンスストア(convenience store)의 줄임말', ex:['コンビニで水を買います。','콤비니데 미즈오 카이마스','편의점에서 물을 삽니다.']},
+  {cat:'eng', ko:'백화점', kanji:'デパート', kana:'デパート', pron:'데파-토', hun:'', note:'デパートメントストア(department store)의 줄임말', ex:['デパートで買い物します。','데파-토데 카이모노시마스','백화점에서 쇼핑합니다.']},
+  {cat:'eng', ko:'슈퍼', kanji:'スーパー', kana:'スーパー', pron:'스-파-', hun:'', ex:['スーパーは何時までですか。','스-파-와 난지마데데스카','슈퍼는 몇 시까지입니까?']},
+  {cat:'eng', ko:'레스토랑', kanji:'レストラン', kana:'レストラン', pron:'레스토랑', hun:'', ex:['いいレストランを教えてください。','이- 레스토랑오 오시에테 쿠다사이','좋은 레스토랑을 알려 주세요.']},
+  {cat:'eng', ko:'카드', kanji:'カード', kana:'カード', pron:'카-도', hun:'', ex:['カードで払えますか。','카-도데 하라에마스카','카드로 낼 수 있습니까?']},
+  {cat:'eng', ko:'서비스', kanji:'サービス', kana:'サービス', pron:'사-비스', hun:'', note:'한국처럼 ‘무료로 덤으로 주는 것’이라는 뜻으로도 씀', ex:['これはサービスです。','코레와 사-비스데스','이건 서비스(무료)입니다.']},
+  {cat:'eng', ko:'아이스크림', kanji:'アイスクリーム', kana:'アイスクリーム', pron:'아이스쿠리-무', hun:'', ex:['アイスクリームが食べたいです。','아이스쿠리-무가 타베타이데스','아이스크림을 먹고 싶습니다.']},
+  {cat:'eng', ko:'케이크', kanji:'ケーキ', kana:'ケーキ', pron:'케-키', hun:'', ex:['ケーキを一つください。','케-키오 히토츠 쿠다사이','케이크 하나 주세요.']},
+  {cat:'eng', ko:'빵', kanji:'パン', kana:'パン', pron:'판', hun:'', note:'영어가 아니라 포르투갈어 pão에서 온 말', ex:['朝はパンを食べます。','아사와 판오 타베마스','아침에는 빵을 먹습니다.']},
+  {cat:'eng', ko:'가이드', kanji:'ガイド', kana:'ガイド', pron:'가이도', hun:'', ex:['日本語のガイドがいます。','니혼고노 가이도가 이마스','일본어 가이드가 있습니다.']},
+  {cat:'eng', ko:'투어', kanji:'ツアー', kana:'ツアー', pron:'츠아-', hun:'', ex:['半日ツアーに参加します。','한니치츠아-니 산카시마스','반나절 투어에 참가합니다.']},
+  {cat:'eng', ko:'맵(지도)', kanji:'マップ', kana:'マップ', pron:'맙푸', hun:'', ex:['駅のマップをもらいました。','에키노 맙푸오 모라이마시타','역 지도를 받았습니다.']},
+  {cat:'eng', ko:'와이파이', kanji:'Wi-Fi', kana:'ワイファイ', pron:'와이파이', hun:'', ex:['Wi-Fiのパスワードは何ですか。','와이파이노 파스와-도와 난데스카','와이파이 비밀번호가 무엇입니까?']},
+];
+
+const FALSE = [
+  {kanji:'大丈夫', kana:'だいじょうぶ', pron:'다이조-부', ko:'대장부(사내)', jp:'괜찮다'},
+  {kanji:'愛人', kana:'あいじん', pron:'아이진', ko:'애인(연인)', jp:'내연 관계의 상대'},
+  {kanji:'工夫', kana:'くふう', pron:'쿠후-', ko:'공부', jp:'궁리·고안'},
+  {kanji:'結構', kana:'けっこう', pron:'켁코-', ko:'결구(짜임새)', jp:'괜찮다·꽤·됐습니다(사양)'},
+  {kanji:'迷惑', kana:'めいわく', pron:'메-와쿠', ko:'미혹(홀림)', jp:'폐·민폐'},
+  {kanji:'遠慮', kana:'えんりょ', pron:'엔료', ko:'원려(먼 앞날을 생각함)', jp:'사양·삼감'},
+  {kanji:'文句', kana:'もんく', pron:'몽쿠', ko:'문구(글귀)', jp:'불평'},
+  {kanji:'我慢', kana:'がまん', pron:'가만', ko:'아만(교만)', jp:'참음'},
+  {kanji:'丁寧', kana:'ていねい', pron:'테-네-', ko:'정녕(틀림없이)', jp:'정중함'},
+];
+
+const CATS = [
+  {id:'all',     label:'전체 보기'},
+  {id:'same',    label:'거의 같음',  title:'거의 똑같이 들리는 단어', desc:'한국어 그대로 말해도 거의 통하는 단어들입니다.'},
+  {id:'batchim', label:'받침 변화',  title:'받침이 모음으로 바뀌는 단어', desc:'ㄱ→く, ㄹ→つ처럼 받침이 일정한 규칙으로 바뀝니다. (‘받침 규칙’ 참고)'},
+  {id:'travel',  label:'여행·관광',  title:'여행·관광 단어', desc:'현장 안내와 이동 중에 바로 쓰는 단어들입니다.'},
+  {id:'life',    label:'생활·사회',  title:'생활·사회·감정 단어', desc:'일상 대화에서 자주 나오는 단어들입니다.'},
+  {id:'time',    label:'요일·때',    title:'요일·때', desc:'요일 이름은 한자가 한국어와 똑같습니다. 曜日(요일)만 ようび로 읽으면 됩니다.'},
+  {id:'sign',    label:'표지판',     title:'표지판·안내문', desc:'역·가게·관광지 간판에서 바로 눈에 띄는 단어들입니다.'},
+  {id:'num',     label:'숫자',       title:'숫자', desc:'한자 숫자는 한국어와 거의 같습니다. 읽는 법이 두 가지인 4·7·9는 따로 표시했습니다.'},
+  {id:'food',    label:'음식·식당',  title:'음식·식당 단어', desc:'식당과 호텔 식사 시간에 바로 쓰는 단어들입니다.'},
+  {id:'loan',    label:'들어온 말',  title:'일본어에서 들어온 말', desc:'한자어는 아니지만 일본어에서 한국어로 들어와 발음이 비슷한 말입니다. 표준어가 따로 있으면 함께 적었습니다.'},
+  {id:'eng',     label:'서양 외래어', title:'서양어에서 온 외래어', desc:'한국어와 일본어가 둘 다 영어 등 서양어에서 빌려 쓴 말입니다. 일본어는 받침이 적어서 모음을 붙여 발음합니다. (택시 → 타쿠시-)'},
+  {id:'rules',   label:'📘 받침 규칙'},
+  {id:'false',   label:'⚠ 주의 단어'},
+];
+const WORD_CATS = CATS.filter(c=>!['all','rules','false'].includes(c.id)).map(c=>c.id);
+
+/* ============================================================
+   상태 (localStorage 접두어: kjsim_01_)
+   ============================================================ */
+const LS_KEY = 'kjsim_01_known';
+let known = new Set();
+try{ known = new Set(JSON.parse(localStorage.getItem(LS_KEY) || '[]')); }catch(e){}
+function saveKnown(){ try{ localStorage.setItem(LS_KEY, JSON.stringify([...known])); }catch(e){} }
+
+let curCat = 'all';
+let query = '';
+let hideMode = false;
+const opened = new Set();
+const keyOf = d => d.kanji + '|' + d.kana;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+
+/* ============================================================
+   화면 그리기
+   ============================================================ */
+function renderSelect(){
+  $('catSel').innerHTML = CATS.map(c=>{
+    let n = '';
+    if(c.id==='all') n = ` (${DATA.length})`;
+    else if(WORD_CATS.includes(c.id)) n = ` (${DATA.filter(d=>d.cat===c.id).length})`;
+    return `<option value="${c.id}" ${c.id===curCat?'selected':''}>${c.label}${n}</option>`;
+  }).join('');
+}
+
+function matches(d){
+  if(!query) return true;
+  const q = query.trim();
+  if(!q) return true;
+  return [d.ko,d.kanji,d.kana,d.pron,...(d.ex||[])].some(v=>v.includes(q));
+}
+
+function itemHTML(d){
+  const k = keyOf(d);
+  const isOpen = opened.has(k), isKnown = known.has(k);
+  const showKanji = d.kanji !== d.kana;
+  return `<div class="item ${isOpen?'open':''} ${isKnown?'known':''}" data-key="${esc(k)}">
+    <div class="row">
+      <span class="ko">${d.ko}${d.note?'<span class="mark">※</span>':''}<span class="dot"></span></span>
+      <span class="kanji jp">${showKanji?d.kanji:'&nbsp;'}</span>
+      <span class="kana jp">${d.kana}</span>
+      <span class="pron">${d.pron}</span>
+      <span class="arr">▶</span>
+    </div>
+    <div class="detail">
+      ${d.hun?`<div class="d-hun">${d.hun}</div>`:''}
+      ${d.note?`<div class="d-note">※ ${d.note}</div>`:''}
+      ${d.ex?`<div class="d-ex"><div class="j jp">${d.ex[0]}</div><div class="p">${d.ex[1]}</div><div class="k">${d.ex[2]}</div></div>`:''}
+      <div class="d-btns">
+        <button class="btn" data-act="speak" data-text="${esc(d.kana.split('・')[0])}">🔊 단어</button>
+        ${d.ex?`<button class="btn" data-act="speak" data-text="${esc(d.ex[0])}">🔊 예문</button>`:''}
+        <button class="btn ok" data-act="known">${isKnown?'✓ 외웠음':'✓ 외움 표시'}</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderWords(){
+  const cats = curCat==='all' ? WORD_CATS : [curCat];
+  let html = '', total = 0;
+  cats.forEach(cid=>{
+    const meta = CATS.find(c=>c.id===cid);
+    const list = DATA.filter(d=>d.cat===cid && matches(d));
+    if(!list.length) return;
+    total += list.length;
+    html += `<section class="sec">
+      <div class="sec-head"><h2>${meta.title}</h2><span class="cnt">${list.length}개</span></div>
+      ${query?'':`<div class="sec-desc">${meta.desc}</div>`}
+      <div class="list">${list.map(itemHTML).join('')}</div></section>`;
+  });
+  if(!total) html = `<div class="empty">검색 결과가 없습니다.</div>`;
+  html += `<div class="foot">
+    <button class="btn" id="resetBtn" style="display:${known.size?'inline-block':'none'}">외움 표시 모두 지우기</button>
+    <div class="reset-confirm" id="resetConfirm">정말 지울까요?
+      <button class="btn yes" id="resetYes">지우기</button><button class="btn" id="resetNo">취소</button></div>
+  </div>`;
+  $('main').innerHTML = html;
+  $('main').classList.toggle('hide-mode', hideMode);
+}
+
+function renderRules(){
+  $('main').innerHTML = `
+  <section class="sec"><div class="sec-head"><h2>받침 변환 규칙</h2></div>
+  <div class="sec-desc">한국어와 일본어 한자음은 같은 옛 중국 발음에서 갈라졌기 때문에, 받침이 일정한 규칙으로 바뀝니다. 이 규칙을 알면 처음 보는 한자어도 발음을 대략 짐작할 수 있습니다.</div>
+  <div class="panel">
+    <table>
+      <tr><th style="width:22%">한국어 받침</th><th style="width:26%">일본어</th><th>예</th></tr>
+      <tr><td><span class="badge">ㄱ</span></td><td class="jp">く / き</td>
+        <td class="ex"><b>약</b>(約)→<span class="jp">やく</span>, <b>족</b>(族)→<span class="jp">ぞく</span>, <b>역</b>(駅)→<span class="jp">えき</span></td></tr>
+      <tr><td><span class="badge">ㄹ</span></td><td class="jp">つ / ち</td>
+        <td class="ex"><b>절</b>(切)→<span class="jp">せつ</span>, <b>실</b>(室)→<span class="jp">しつ</span>, <b>일</b>(一)→<span class="jp">いち</span></td></tr>
+      <tr><td><span class="badge">ㄴ</span> <span class="badge">ㅁ</span></td><td class="jp">ん</td>
+        <td class="ex"><b>전</b>(全)→<span class="jp">ぜん</span>, <b>삼</b>(三)→<span class="jp">さん</span></td></tr>
+      <tr><td><span class="badge">ㅇ</span></td><td>장음 <span class="jp">う / い</span></td>
+        <td class="ex"><b>동</b>(動)→<span class="jp">どう</span>, <b>생</b>(生)→<span class="jp">せい</span>, <b>경</b>(経)→<span class="jp">けい</span></td></tr>
+      <tr><td><span class="badge">ㅂ</span></td><td>주로 장음 <span class="jp">う</span></td>
+        <td class="ex"><b>급</b>(急)→<span class="jp">きゅう</span>, <b>합</b>(合)→<span class="jp">ごう</span></td></tr>
+    </table>
+    <div class="tip">비유하자면, 같은 부모(옛 중국 한자음)에게서 태어난 형제가 서로 다른 동네에서 자라 사투리가 달라진 것과 같습니다. 바뀌는 방식에 규칙이 있어서 한 번 익히면 계속 써먹을 수 있습니다.</div>
+  </div></section>`;
+}
+
+function renderFalse(){
+  $('main').innerHTML = `
+  <section class="sec"><div class="sec-head"><h2>발음은 비슷한데 뜻이 다른 단어</h2><span class="cnt">${FALSE.length}개</span></div>
+  <div class="sec-desc">같은 한자를 쓰지만 뜻이 달라 오해를 부를 수 있는 단어입니다.</div>
+  <div class="panel warn">
+    <table>
+      <tr><th style="width:32%">한자</th><th style="width:30%">한국어 뜻</th><th>일본어 뜻</th></tr>
+      ${FALSE.map(f=>`<tr><td><span class="jp" style="font-size:16px">${f.kanji}</span><br><span class="ex jp">${f.kana}</span> <span class="ex">${f.pron}</span></td>
+        <td>${f.ko}</td><td><b>${f.jp}</b></td></tr>`).join('')}
+    </table>
+    <div class="tip">특히 <b>愛人</b>은 여행 안내 중 연인을 가리키는 뜻으로 쓰면 오해를 살 수 있습니다. 연인은 <span class="jp">恋人(こいびと, 코이비토)</span>라고 합니다.</div>
+  </div></section>`;
+}
+
+function isWordView(){ return curCat!=='rules' && curCat!=='false'; }
+
+function render(){
+  renderSelect();
+  $('row2').style.display = isWordView() ? 'flex' : 'none';
+  $('search').style.visibility = isWordView() ? 'visible' : 'hidden';
+  if(isWordView()) renderWords();
+  else if(curCat==='rules') renderRules();
+  else renderFalse();
+  updateStatus();
+}
+
+function updateStatus(){
+  $('status').textContent = isWordView() ? `외움 ${known.size}/${DATA.length}` : '';
+}
+
+/* ============================================================
+   발음 듣기 (기기에 일본어 음성이 있어야 함)
+   ============================================================ */
+function speak(text){
+  try{
+    if(!('speechSynthesis' in window)){ toast('이 브라우저는 음성 재생을 지원하지 않습니다'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = 0.85;
+    const v = speechSynthesis.getVoices().find(v=>v.lang && v.lang.replace('_','-').startsWith('ja'));
+    if(v) u.voice = v;
+    speechSynthesis.speak(u);
+  }catch(e){ toast('음성 재생에 실패했습니다'); }
+}
+try{ if('speechSynthesis' in window) speechSynthesis.getVoices(); }catch(e){}
+
+let toastTimer;
+function toast(msg){
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 1500);
+}
+
+/* ============================================================
+   이벤트
+   ============================================================ */
+$('catSel').addEventListener('change', e=>{
+  curCat = e.target.value;
+  render();
+  window.scrollTo({top:0});
+});
+
+let searchTimer;
+$('search').addEventListener('input', e=>{
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(()=>{ query = e.target.value; renderWords(); }, 150);
+});
+
+$('hideBtn').addEventListener('click', ()=>{
+  hideMode = !hideMode;
+  opened.clear();
+  $('hideBtn').classList.toggle('on', hideMode);
+  $('hideBtn').textContent = hideMode ? '일본어 보이기' : '일본어 가리기';
+  renderWords();
+  if(hideMode) toast('줄을 누르면 일본어가 보입니다');
+});
+
+$('foldBtn').addEventListener('click', ()=>{
+  opened.clear();
+  document.querySelectorAll('.item.open').forEach(el=>el.classList.remove('open'));
+});
+
+$('main').addEventListener('click', e=>{
+  const t = e.target;
+  if(t.id==='resetBtn'){ $('resetConfirm').style.display='block'; return; }
+  if(t.id==='resetNo'){ $('resetConfirm').style.display='none'; return; }
+  if(t.id==='resetYes'){ known.clear(); saveKnown(); renderWords(); updateStatus(); toast('외움 표시를 모두 지웠습니다'); return; }
+
+  const item = t.closest('.item');
+  if(!item) return;
+  const k = item.dataset.key;
+  const btn = t.closest('[data-act]');
+  if(btn){
+    if(btn.dataset.act==='speak'){ speak(btn.dataset.text); return; }
+    if(btn.dataset.act==='known'){
+      if(known.has(k)){ known.delete(k); toast('외움 표시 해제'); }
+      else { known.add(k); toast('외움 표시'); }
+      saveKnown();
+      item.classList.toggle('known', known.has(k));
+      btn.textContent = known.has(k) ? '✓ 외웠음' : '✓ 외움 표시';
+      const rb = $('resetBtn'); if(rb) rb.style.display = known.size ? 'inline-block' : 'none';
+      updateStatus();
+      return;
+    }
+  }
+  if(t.closest('.row')){
+    if(opened.has(k)) opened.delete(k); else opened.add(k);
+    item.classList.toggle('open', opened.has(k));
+  }
+});
+
+window.addEventListener('scroll', ()=>{
+  $('topBtn').classList.toggle('show', window.scrollY > 600);
+}, {passive:true});
+$('topBtn').addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+render();
+</script>
+</body>
+</html>
